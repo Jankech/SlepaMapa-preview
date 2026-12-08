@@ -10,13 +10,19 @@
     return link;
   };
   function addBadge(card, label, type) {
-    if (card.querySelector(".exercise-card-badge")) return;
+    let group = card.querySelector(".exercise-card-badges");
+    if (!group) {
+      group = document.createElement("span");
+      group.className = "exercise-card-badges";
+      card.classList.add("has-badge");
+      card.append(group);
+    }
+    if (group.querySelector(".is-" + type)) return;
     const badge = document.createElement("span");
     badge.className = "exercise-card-badge is-" + type;
     badge.textContent = label;
     badge.setAttribute("aria-label", type === "hot" ? "Oblíbené cvičení" : "Nové cvičení");
-    card.classList.add("has-badge");
-    card.append(badge);
+    group.append(badge);
   }
   async function load() {
     const popularList = $("popularExercisesList"), newestList = $("newestExercisesList");
@@ -48,7 +54,7 @@
         const item = items.find(entry => entry.url === path);
         if (!item) return;
         if (hotIds.has(item.file)) addBadge(card,"HOT","hot");
-        else if (newIds.has(item.file)) addBadge(card,"NEW","new");
+        if (newIds.has(item.file)) addBadge(card,"NEW","new");
       });
     } catch (error) {
       popularList.replaceChildren();

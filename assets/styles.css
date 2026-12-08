@@ -655,9 +655,9 @@ html:has(body.create-map-page),body.create-map-page{height:auto!important;min-he
 .highlight-tile:hover{border-color:#9bb8c5;background:#f8fbfc}
 .highlight-tile span{overflow:hidden;text-overflow:ellipsis}
 .exercise-card{position:relative}
-.exercise-card-badge{position:absolute;top:9px;right:9px;z-index:1;padding:3px 6px;border-radius:5px;font-size:9px;line-height:1.2;font-weight:850;letter-spacing:.04em}
+.exercise-card-badges{position:absolute;top:9px;right:9px;z-index:1;display:flex;gap:4px}.exercise-card-badge{padding:3px 6px;border-radius:5px;font-size:9px;line-height:1.2;font-weight:850;letter-spacing:.04em}
 .exercise-card-badge.is-hot{background:#fff0df;color:#a94e12}
 .exercise-card-badge.is-new{background:#e2f5ee;color:#176b50}
 .exercise-card.has-badge{padding-top:31px}
-@media(max-width:760px){.home-highlights{grid-template-columns:1fr;gap:14px;padding:0 16px 18px}.highlight-section h2{font-size:17px}.highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.highlight-tile{min-height:44px;padding:9px;font-size:12px}.exercise-card-badge{top:7px;right:7px}.exercise-card.has-badge{padding-top:29px}}
+@media(max-width:760px){.home-highlights{grid-template-columns:1fr;gap:14px;padding:0 16px 18px}.highlight-section h2{font-size:17px}.highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.highlight-tile{min-height:44px;padding:9px;font-size:12px}.exercise-card-badges{top:7px;right:7px}.exercise-card.has-badge{padding-top:29px}}
 @media(max-width:390px){.highlight-grid{grid-template-columns:1fr}}
