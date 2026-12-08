@@ -152,11 +152,11 @@
    });
   });
  }
- function exerciseUrl(file){return '/exercises/'+String(file).split('/').map(encodeURIComponent).join('/');}
+ function exerciseUrl(file){return '/SlepaMapa-preview/exercises/'+String(file).split('/').map(encodeURIComponent).join('/');}
  async function loadRegistry(){
   const forcedFile=window.SLEPAMAPA_EXERCISE_FILE||document.documentElement.dataset.exercise||'';
   if(forcedFile){const select=$('exerciseSelect');const option=document.createElement('option');option.value=forcedFile;option.textContent='Aktuální cvičení';select.appendChild(option);select.value=forcedFile;startExercise();return;}
-  const response=await fetch('/exercises/index.json',{cache:'no-store'});
+  const response=await fetch('/SlepaMapa-preview/exercises/index.json',{cache:'no-store'});
   if(!response.ok)throw new Error('Nelze načíst katalog cvičení (HTTP '+response.status+').');
   const registry=await response.json();exerciseRegistry=registry.exercises||[];
   if(!exerciseRegistry.length)throw new Error('V katalogu není žádné cvičení.');

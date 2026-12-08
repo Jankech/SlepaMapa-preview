@@ -22,7 +22,7 @@
     ]
   ],
   "dataSource": {
-    "url": "/geodata/cesko-okresy-1.geojson",
+    "url": "/SlepaMapa-preview/geodata/cesko-okresy-1.geojson",
     "nameField": "NAZEV_LAU1",
     "idField": "OBJECTID",
     "params": {

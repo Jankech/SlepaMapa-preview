@@ -1,4 +1,4 @@
-name: Sync website to SlepaData-preview
+name: Sync website to SlepaMapa-preview
 
 on:
   push:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   sync:
-    name: Mirror develop to preview repository
+    name: Mirror and prepare GitHub Pages preview
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source website
@@ -32,17 +32,58 @@ jobs:
             echo "::error::Missing SLEPADATA_PREVIEW_TOKEN secret in the source repository."
             exit 1
           fi
-          git clone "https://x-access-token:${PREVIEW_TOKEN}@github.com/Jankech/SlepaMapa-preview.git" target || {
-            echo "::error::Could not clone Jankech/SlepaMapa-preview. Check repository access and that its default branch is main."
-            exit 1
-          }
+          git clone "https://x-access-token:${PREVIEW_TOKEN}@github.com/Jankech/SlepaMapa-preview.git" target
           cd target
           git checkout -B main
 
-      - name: Mirror complete repository contents
+      - name: Mirror complete repository and adapt project-site paths
+        env:
+          PREVIEW_BASE: /SlepaMapa-preview
         run: |
           rsync -a --delete --exclude='.git' source/ target/
           cd target
+
+          # A project GitHub Pages site is hosted below /SlepaMapa-preview/.
+          # Rewrite root-relative local URLs in text assets so navigation,
+          # CSS, scripts and local geodata resolve below that base path.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          base = "/SlepaMapa-preview"
+          text_extensions = {".html", ".js", ".css", ".json", ".xml", ".txt", ".webmanifest"}
+          for path in Path(".").rglob("*"):
+              if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in text_extensions:
+                  continue
+              try:
+                  text = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+
+              # Rewrite quoted root-relative URLs and fetch()/url() path literals.
+              text = re.sub(
+                  r"""(?P<q>["'])/(?!/)(?P<path>(?:assets|exercises|geodata|favicon\.svg|admin\.html|pozadej-o-mapu|api(?:/|\.)|analytics(?:/|\.)|leaderboard(?:/|\.)|cesko|slovensko|evropa|afrika|asie|amerika|svet)(?:[^"']*))(?P=q)""",
+                  lambda m: m.group("q") + base + "/" + m.group("path") + m.group("q"),
+                  text,
+              )
+
+              if path.suffix.lower() == ".html":
+                  # Preview must not compete with production in search engines.
+                  text = re.sub(
+                      r'<meta\\s+name=["\']robots["\']\\s+content=["\'][^"\']*["\']\\s*/?>',
+                      '<meta name="robots" content="noindex,nofollow">',
+                      text,
+                      flags=re.IGNORECASE,
+                  )
+                  if 'name="robots"' not in text.lower():
+                      text = text.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">', 1)
+                  text = text.replace("https://slepa-mapa.cz", "https://jankech.github.io/SlepaMapa-preview")
+              path.write_text(text, encoding="utf-8")
+
+          # Do not let the production custom domain attach to the preview repository.
+          Path("CNAME").unlink(missing_ok=True)
+          PY
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
@@ -50,5 +91,5 @@ jobs:
             echo "Preview repository is already up to date."
             exit 0
           fi
-          git commit -m "Sync website from SlepaMapa develop"
+          git commit -m "Sync and prepare GitHub Pages preview from develop"
           git push origin HEAD:main

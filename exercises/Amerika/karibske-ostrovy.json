@@ -221,7 +221,7 @@
   "seoH1": "Karibské ostrovy – slepá mapa",
   "dataSources": [
     {
-      "url": "/geodata/caribbean-islands-gshhg-2.3.7.geojson",
+      "url": "/SlepaMapa-preview/geodata/caribbean-islands-gshhg-2.3.7.geojson",
       "format": "geojson",
       "nameField": "name"
     }

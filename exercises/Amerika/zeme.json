@@ -22,7 +22,7 @@
     "style": "GREY"
   },
   "dataSource": {
-    "url": "/geodata/amerika-countries.geojson",
+    "url": "/SlepaMapa-preview/geodata/amerika-countries.geojson",
     "format": "geojson",
     "nameField": "name",
     "codeField": "iso3"

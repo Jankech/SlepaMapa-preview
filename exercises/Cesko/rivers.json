@@ -187,7 +187,7 @@
   "geometryType": "mixed",
   "dataSources": [
     {
-      "url": "/geodata/cesko-rivers-1.geojson",
+      "url": "/SlepaMapa-preview/geodata/cesko-rivers-1.geojson",
       "nameField": "NAZ_TOK",
       "idField": "TOK_ID",
       "params": {
@@ -198,7 +198,7 @@
       "format": "geojson"
     },
     {
-      "url": "/geodata/cesko-rivers-2.geojson",
+      "url": "/SlepaMapa-preview/geodata/cesko-rivers-2.geojson",
       "nameField": "NAZEV",
       "idField": "OBJECTID",
       "params": {

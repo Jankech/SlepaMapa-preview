@@ -22,7 +22,7 @@
     "style": "GREY"
   },
   "dataSource": {
-    "url": "/geodata/asie-countries.geojson",
+    "url": "/SlepaMapa-preview/geodata/asie-countries.geojson",
     "format": "geojson",
     "nameField": "name",
     "codeField": "iso3"

@@ -22,7 +22,7 @@
     "style": "GREY"
   },
   "dataSource": {
-    "url": "/geodata/evropa-countries.geojson",
+    "url": "/SlepaMapa-preview/geodata/evropa-countries.geojson",
     "format": "geojson",
     "nameField": "name",
     "codeField": "iso3"

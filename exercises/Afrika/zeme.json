@@ -22,7 +22,7 @@
     "style": "GREY"
   },
   "dataSource": {
-    "url": "/geodata/afrika-countries.geojson",
+    "url": "/SlepaMapa-preview/geodata/afrika-countries.geojson",
     "format": "geojson",
     "nameField": "name",
     "codeField": "iso3"

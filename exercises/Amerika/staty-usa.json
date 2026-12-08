@@ -28,7 +28,7 @@
   },
   "dataSources": [
     {
-      "url": "/geodata/usa-states.geojson",
+      "url": "/SlepaMapa-preview/geodata/usa-states.geojson",
       "format": "geojson",
       "nameField": "NAME",
       "idField": "STATE",
