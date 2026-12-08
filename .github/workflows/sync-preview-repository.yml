@@ -70,7 +70,7 @@ jobs:
               if path.suffix.lower() == ".html":
                   # Preview must not compete with production in search engines.
                   text = re.sub(
-                      r'<meta\\s+name=["\']robots["\']\\s+content=["\'][^"\']*["\']\\s*/?>',
+                      r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*["\']\s*/?>',
                       '<meta name="robots" content="noindex,nofollow">',
                       text,
                       flags=re.IGNORECASE,
