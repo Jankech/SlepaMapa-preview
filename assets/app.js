@@ -257,16 +257,23 @@
   }).filter(Boolean);
   map.getSource('capital-markers')?.setData({type:'FeatureCollection',features:capitalMarkers});
   const polygon=config.geometryType==='polygon';
-  const line=config.geometryType!=='polygon';
+  const mixed=config.geometryType==='mixed';
+  const line=!polygon;
+  const fillEnabled=polygon||mixed;
+  const polygonFilter=polygon
+   ? ['==',['get','item_type'],'region']
+   : ['all',['==',['get','item_type'],'waterbody'],['any',['==',['geometry-type'],'Polygon'],['==',['geometry-type'],'MultiPolygon']]];
   if(map.getLayer('rivers-outline')){
    map.setLayoutProperty('rivers-outline','visibility',polygon?'visible':'none');
    map.setFilter('rivers-outline',['all',['==',['get','item_type'],'region'],['any',['!', ['has','category']],['==',['get','category'],null],['!=',['get','category'],'capital']]]);
   }
   if(map.getLayer('rivers-fill')){
-   map.setLayoutProperty('rivers-fill','visibility',polygon?'visible':'none');
-   map.setFilter('rivers-fill',['all',['==',['get','item_type'],'region'],['any',['!', ['has','category']],['==',['get','category'],null],['!=',['get','category'],'capital']]]);
+   map.setLayoutProperty('rivers-fill','visibility',fillEnabled?'visible':'none');
+   map.setFilter('rivers-fill',polygon
+    ? ['all',polygonFilter,['any',['!', ['has','category']],['==',['get','category'],null],['!=',['get','category'],'capital']]]
+    : polygonFilter);
    map.setPaintProperty('rivers-fill','fill-color',config.baseColors?['match',['get','category'],'mountains',config.baseColors.mountains||'#c8dfbd','water',config.baseColors.water||'#f1c0c0','lowlands',config.baseColors.lowlands||'#e3edb5','#8bd3ee']:'#8bd3ee');
-   map.setPaintProperty('rivers-fill','fill-opacity',polygon?0.55:0);
+   map.setPaintProperty('rivers-fill','fill-opacity',polygon?0.55:mixed?0.42:0);
   }
   if(map.getLayer('rivers-corridor')){
    map.setLayoutProperty('rivers-corridor','visibility',line?'visible':'none');
@@ -276,13 +283,13 @@
    map.setLayoutProperty('rivers-line','visibility',polygon?'none':'visible');
    map.setFilter('rivers-line',['any',['all',['==',['get','item_type'],'river'],['in',['geometry-type'],['literal',['LineString','MultiLineString']]]],['all',['==',['get','item_type'],'waterbody'],['any',['==',['geometry-type'],'Polygon'],['==',['geometry-type'],'MultiPolygon']]],['==',['get','item_type'],'region']]);
   }
-  const polygonFilter=['==',['get','item_type'],'region'];
+  const fillFilter=polygonFilter;
   const lineFilter=['any',['all',['==',['get','item_type'],'river'],['in',['geometry-type'],['literal',['LineString','MultiLineString']]]],['all',['==',['get','item_type'],'waterbody'],['any',['==',['geometry-type'],'Polygon'],['==',['geometry-type'],'MultiPolygon']]]];
-  map.setFilter('river-result-fill',polygon?polygonFilter:['==',['get','item_type'],'__disabled__']);
-  map.setPaintProperty('river-result-fill','fill-opacity',polygon?0.65:0);
+  map.setFilter('river-result-fill',fillEnabled?fillFilter:['==',['get','item_type'],'__disabled__']);
+  map.setPaintProperty('river-result-fill','fill-opacity',polygon?0.65:mixed?0.6:0);
   map.setFilter('river-result-line',polygon?polygonFilter:lineFilter);
-  map.setFilter('river-temp-fill-layer',polygon?polygonFilter:['==',['get','item_type'],'__disabled__']);
-  map.setPaintProperty('river-temp-fill-layer','fill-opacity',polygon?0.5:0);
+  map.setFilter('river-temp-fill-layer',fillEnabled?fillFilter:['==',['get','item_type'],'__disabled__']);
+  map.setPaintProperty('river-temp-fill-layer','fill-opacity',polygon?0.5:mixed?0.48:0);
   map.setFilter('river-temp-line-layer',polygon?polygonFilter:lineFilter);
   ['river-result-lines','river-result-labels','river-temp-line','river-temp-label'].forEach(id=>map.getSource(id)?.setData({type:'FeatureCollection',features:[]}));
   setStatus('Načteno '+new Set(features.map(f=>f.properties.name)).size+' z '+rivers.length+' položek.');
