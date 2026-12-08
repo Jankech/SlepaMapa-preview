@@ -47,7 +47,8 @@
       "seoDescription": "14 krajů České republiky – pojmenování na slepé mapě.",
       "recommendedGrade": null,
       "region": "Česká republika",
-      "itemCount": 14
+      "itemCount": 14,
+      "createdAt": "2026-11-24T09:16:14+01:00"
     },
     {
       "title": "Krajská města",
@@ -65,7 +66,8 @@
       "seoDescription": "Procvičte si krajská města všech 14 krajů České republiky na interaktivní slepé mapě. Praha je sídlem hlavního města i Středočeského kraje, proto jde o 13 různých měst.",
       "recommendedGrade": null,
       "region": "Česká republika",
-      "itemCount": 13
+      "itemCount": 13,
+      "createdAt": "2026-12-02T16:17:38+01:00"
     },
     {
       "title": "Okresy",
@@ -83,7 +85,8 @@
       "seoDescription": "Procvičte si všech 77 okresů České republiky včetně Prahy na interaktivní slepé mapě.",
       "recommendedGrade": null,
       "region": "Česká republika",
-      "itemCount": 77
+      "itemCount": 77,
+      "createdAt": "2026-12-02T16:17:40+01:00"
     },
     {
       "title": "Přírodní oblasti",
@@ -101,7 +104,8 @@
       "seoDescription": "28 přírodních oblastí rozdělených do tří skupin.",
       "recommendedGrade": null,
       "region": "Česká republika",
-      "itemCount": 28
+      "itemCount": 28,
+      "createdAt": "2026-11-25T16:02:33+01:00"
     },
     {
       "title": "Řeky a vodní plochy",
@@ -119,7 +123,8 @@
       "seoDescription": "31 řek a 3 významné vodní plochy – procvičování na slepé mapě.",
       "recommendedGrade": null,
       "region": "Česká republika",
-      "itemCount": 34
+      "itemCount": 34,
+      "createdAt": "2026-11-24T09:10:39+01:00"
     },
     {
       "title": "Kraje",
@@ -137,7 +142,8 @@
       "seoDescription": "Precvičte si všetkých 8 krajov Slovenska na interaktívnej slepej mape. Bezplatné online cvičenie zo zemepisu.",
       "recommendedGrade": null,
       "region": "Slovensko",
-      "itemCount": 8
+      "itemCount": 8,
+      "createdAt": "2026-12-02T16:17:42+01:00"
     },
     {
       "title": "Krajské mestá",
@@ -155,7 +161,8 @@
       "seoDescription": "Precvičte si všetkých 8 krajských miest Slovenska na interaktívnej slepej mape. Bezplatné online cvičenie zo zemepisu.",
       "recommendedGrade": null,
       "region": "Slovensko",
-      "itemCount": 8
+      "itemCount": 8,
+      "createdAt": "2026-12-02T16:17:45+01:00"
     },
     {
       "title": "Rieky",
@@ -173,7 +180,8 @@
       "seoDescription": "Precvičte si významné rieky Slovenska na interaktívnej slepej mape. Naučte sa lokalizovať Dunaj, Váh, Hron a ďalšie rieky.",
       "recommendedGrade": null,
       "region": "Slovensko",
-      "itemCount": 23
+      "itemCount": 23,
+      "createdAt": "2026-12-02T16:17:47+01:00"
     },
     {
       "title": "Hlavní města",
@@ -191,7 +199,8 @@
       "seoDescription": "Procvičte si hlavní města Evropy na interaktivní slepé mapě. Zdarma a bez registrace.",
       "recommendedGrade": null,
       "region": "Evropa",
-      "itemCount": 51
+      "itemCount": 51,
+      "createdAt": "2026-12-02T11:05:14+01:00"
     },
     {
       "title": "Státy",
@@ -209,7 +218,8 @@
       "seoDescription": "Procvičte si státy Evropy na interaktivní slepé mapě. Zdarma a bez registrace.",
       "recommendedGrade": null,
       "region": "Evropa",
-      "itemCount": 45
+      "itemCount": 45,
+      "createdAt": "2026-12-02T11:05:02+01:00"
     },
     {
       "title": "Hlavní města",
@@ -227,7 +237,8 @@
       "seoDescription": "Procvičte si hlavní města Afriky na interaktivní slepé mapě. Zdarma a bez registrace.",
       "recommendedGrade": null,
       "region": "Afrika",
-      "itemCount": 54
+      "itemCount": 54,
+      "createdAt": "2026-12-02T11:35:05+01:00"
     },
     {
       "title": "Státy",
@@ -245,7 +256,8 @@
       "seoDescription": "Procvičte si státy Afriky na interaktivní slepé mapě. Zdarma a bez registrace.",
       "recommendedGrade": null,
       "region": "Afrika",
-      "itemCount": 54
+      "itemCount": 54,
+      "createdAt": "2026-12-02T11:05:02+01:00"
     },
     {
       "title": "Hlavní města",
@@ -263,7 +275,8 @@
       "seoDescription": "Procvičte si hlavní města Asie na interaktivní slepé mapě. Zdarma a bez registrace.",
       "recommendedGrade": null,
       "region": "Asie",
-      "itemCount": 45
+      "itemCount": 45,
+      "createdAt": "2026-12-02T11:35:12+01:00"
     },
     {
       "title": "Státy",
@@ -281,7 +294,8 @@
       "seoDescription": "Procvičte si státy Asie na interaktivní slepé mapě. Zdarma a bez registrace.",
       "recommendedGrade": null,
       "region": "Asie",
-      "itemCount": 48
+      "itemCount": 48,
+      "createdAt": "2026-12-02T11:05:02+01:00"
     },
     {
       "title": "Hlavní města",
@@ -299,7 +313,8 @@
       "seoDescription": "Procvičte si hlavní města Ameriky na interaktivní slepé mapě. Zdarma a bez registrace.",
       "recommendedGrade": null,
       "region": "Amerika",
-      "itemCount": 35
+      "itemCount": 35,
+      "createdAt": "2026-12-02T11:35:15+01:00"
     },
     {
       "title": "Hlavní města států USA",
@@ -317,7 +332,8 @@
       "seoDescription": "Procvičte si hlavní města všech 50 států USA na interaktivní slepé mapě.",
       "recommendedGrade": null,
       "region": "Amerika",
-      "itemCount": 50
+      "itemCount": 50,
+      "createdAt": "2026-12-07T17:02:59+01:00"
     },
     {
       "title": "Karibské ostrovy",
@@ -335,7 +351,8 @@
       "seoDescription": "Procvičte si hlavní ostrovy Karibiku na interaktivní slepé mapě.",
       "recommendedGrade": null,
       "region": "Amerika",
-      "itemCount": 27
+      "itemCount": 27,
+      "createdAt": "2026-12-07T17:02:59+01:00"
     },
     {
       "title": "Státy",
@@ -353,7 +370,8 @@
       "seoDescription": "Procvičte si státy Ameriky na interaktivní slepé mapě. Zdarma a bez registrace.",
       "recommendedGrade": null,
       "region": "Amerika",
-      "itemCount": 35
+      "itemCount": 35,
+      "createdAt": "2026-12-02T11:05:11+01:00"
     },
     {
       "title": "Státy USA",
@@ -371,7 +389,8 @@
       "seoDescription": "Procvičte si všech 50 států USA na interaktivní slepé mapě.",
       "recommendedGrade": null,
       "region": "Amerika",
-      "itemCount": 50
+      "itemCount": 50,
+      "createdAt": "2026-12-02T16:55:13+01:00"
     },
     {
       "title": "Kontinenty",
@@ -389,7 +408,8 @@
       "seoDescription": "Kontinenty – procvičování na přehledové mapě celého světa.",
       "recommendedGrade": null,
       "region": "Svět",
-      "itemCount": 8
+      "itemCount": 8,
+      "createdAt": "2026-12-02T09:11:19+01:00"
     },
     {
       "title": "Oceány",
@@ -407,7 +427,8 @@
       "seoDescription": "5 oceánů – procvičování na slepé mapě.",
       "recommendedGrade": null,
       "region": "Svět",
-      "itemCount": 5
+      "itemCount": 5,
+      "createdAt": "2026-12-02T09:11:21+01:00"
     }
   ]
 }
