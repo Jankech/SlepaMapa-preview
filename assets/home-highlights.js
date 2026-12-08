@@ -35,7 +35,7 @@
       const items = catalog.exercises || [];
       const byFile = new Map(items.map(item => [item.file, item]));
       const newest = items.filter(item => item.createdAt && item.url)
-        .sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,5);
+        .sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,6);
       newestList.replaceChildren(...newest.map(makeTile));
       const summary = window.SlepaMapaApi?.isConfigured()
         ? await window.SlepaMapaApi.get("/summary")
@@ -46,7 +46,7 @@
       }
       const hot = [...counts.entries()].map(([id,sessions]) => ({item:byFile.get(id),sessions}))
         .filter(row => row.item && row.sessions > 0)
-        .sort((a,b) => b.sessions-a.sessions || a.item.title.localeCompare(b.item.title,"cs")).slice(0,5);
+        .sort((a,b) => b.sessions-a.sessions || a.item.title.localeCompare(b.item.title,"cs")).slice(0,6);
       popularList.replaceChildren(...hot.map(row => makeTile(row.item)));
       const hotIds = new Set(hot.map(row => row.item.file));
       const newIds = new Set(newest.map(item => item.file));
