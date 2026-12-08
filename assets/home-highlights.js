@@ -28,25 +28,25 @@
     const popularList = $("popularExercisesList"), newestList = $("newestExercisesList");
     if (!popularList || !newestList) return;
     try {
-      const [catalogResponse, summary] = await Promise.all([
-        fetch("/SlepaMapa-preview/exercises/index.json", {cache:"no-cache"}),
-        window.SlepaMapaApi?.isConfigured() ? window.SlepaMapaApi.get("/summary") : Promise.reject(new Error("Analytics unavailable"))
-      ]);
+      const catalogResponse = await fetch("/SlepaMapa-preview/exercises/index.json", {cache:"no-cache"});
       if (!catalogResponse.ok) throw new Error("Catalog unavailable");
       const catalog = await catalogResponse.json();
       const items = catalog.exercises || [];
       const byId = new Map(items.map(item => [item.id, item]));
+      const newest = items.filter(item => item.createdAt && item.url)
+        .sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,5);
+      newestList.replaceChildren(...newest.map(makeTile));
+      const summary = window.SlepaMapaApi?.isConfigured()
+        ? await window.SlepaMapaApi.get("/summary")
+        : null;
       const counts = new Map();
-      for (const day of summary.daily || []) for (const exercise of day.exercises || []) {
+      for (const day of summary?.daily || []) for (const exercise of day.exercises || []) {
         counts.set(exercise.exercise_id, (counts.get(exercise.exercise_id) || 0) + (Number(exercise.sessions) || 0));
       }
       const hot = [...counts.entries()].map(([id,sessions]) => ({item:byId.get(id),sessions}))
         .filter(row => row.item && row.sessions > 0)
         .sort((a,b) => b.sessions-a.sessions || a.item.title.localeCompare(b.item.title,"cs")).slice(0,5);
-      const newest = items.filter(item => item.createdAt && item.url)
-        .sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,5);
       popularList.replaceChildren(...hot.map(row => makeTile(row.item)));
-      newestList.replaceChildren(...newest.map(makeTile));
       const hotIds = new Set(hot.map(row => row.item.file));
       const newIds = new Set(newest.map(item => item.file));
       document.querySelectorAll("#exerciseCatalog .exercise-card").forEach(card => {
@@ -58,7 +58,6 @@
       });
     } catch (error) {
       popularList.replaceChildren();
-      newestList.replaceChildren();
       console.warn("Homepage highlights unavailable:", error);
     }
   }
