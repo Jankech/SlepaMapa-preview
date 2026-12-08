@@ -91,7 +91,7 @@ def build():
         if config.get("recommendedGrade"):
             description = description.rstrip(".") + f" Doporučeno: {config['recommendedGrade']}."
         items.append({
-            "title": title, "appTitle": config.get("appTitle") or title, "file": rel,
+            "id": config.get("id") or rel.removesuffix(".json"), "title": title, "appTitle": config.get("appTitle") or title, "file": rel,
             "slug": slug, "category": category, "categorySlug": category_slug,
             "route": url_path, "url": url_path, "canonical": BASE + url_path,
             "description": description, "seoTitle": seo_title, "seoH1": seo_h1,

@@ -29,7 +29,7 @@
       if (!catalogResponse.ok) throw new Error("Catalog unavailable");
       const catalog = await catalogResponse.json();
       const items = catalog.exercises || [];
-      const byId = new Map(items.map(item => [item.file.replace(/\\.json$/i, ""), item]));
+      const byId = new Map(items.map(item => [item.id, item]));
       const counts = new Map();
       for (const day of summary.daily || []) for (const exercise of day.exercises || []) {
         counts.set(exercise.exercise_id, (counts.get(exercise.exercise_id) || 0) + (Number(exercise.sessions) || 0));
