@@ -1,0 +1,100 @@
+{
+  "id": "slovakia-regions",
+  "title": "Kraje",
+  "slug": "kraje",
+  "appTitle": "Slepá mapa Slovenska – kraje",
+  "subtitle": "Nájdi a pomenuj všetkých 8 krajov Slovenska.",
+  "description": "Precvičovanie ôsmich krajov Slovenskej republiky na slepej mape.",
+  "seoTitle": "Kraje Slovenska – slepá mapa online | Slepá mapa",
+  "seoH1": "Kraje Slovenska – slepá mapa",
+  "seoDescription": "Precvičte si všetkých 8 krajov Slovenska na interaktívnej slepej mape. Bezplatné online cvičenie zo zemepisu.",
+  "region": "Slovensko",
+  "itemCount": 8,
+  "geometryType": "polygon",
+  "baseMap": {
+    "hideLabels": true
+  },
+  "mapBounds": [
+    [
+      16.8,
+      47.7
+    ],
+    [
+      22.6,
+      49.7
+    ]
+  ],
+  "dataSource": {
+    "url": "../../geodata/slovakia-regions.geojson",
+    "format": "geojson",
+    "nameField": "name",
+    "idField": "code",
+    "codeField": "code"
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "Bratislavský kraj",
+      "code": "SK010",
+      "aliases": [
+        "Bratislavský"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Trnavský kraj",
+      "code": "SK021",
+      "aliases": [
+        "Trnavský"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Trenčiansky kraj",
+      "code": "SK022",
+      "aliases": [
+        "Trenčiansky"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Nitriansky kraj",
+      "code": "SK023",
+      "aliases": [
+        "Nitriansky"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Žilinský kraj",
+      "code": "SK031",
+      "aliases": [
+        "Žilinský"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Banskobystrický kraj",
+      "code": "SK032",
+      "aliases": [
+        "Banskobystrický"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Prešovský kraj",
+      "code": "SK041",
+      "aliases": [
+        "Prešovský"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Košický kraj",
+      "code": "SK042",
+      "aliases": [
+        "Košický"
+      ]
+    }
+  ]
+}

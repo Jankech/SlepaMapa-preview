@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vytvořit nebo navrhnout slepou mapu | Požádej o mapu</title>
+<meta name="description" content="Chcete vytvořit nebo vygenerovat novou slepou mapu? Pošlete nám návrh na mapu, oblast či téma. Pomozte rozšířit online slepé mapy zdarma.">
+<link rel="canonical" href="https://slepa-mapa.cz/pozadej-o-mapu/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Vytvořit nebo navrhnout slepou mapu | Požádej o mapu">
+<meta property="og:description" content="Navrhněte novou slepou mapu: vyberte oblast, téma a místa, která chcete procvičovat.">
+<meta property="og:url" content="https://slepa-mapa.cz/pozadej-o-mapu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slepá mapa">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="request-map-page">
+<header class="home-header">
+ <a class="home-brand" href="/" aria-label="Slepá mapa – úvod"><img src="/favicon.svg" alt="" class="brand-logo"><span><strong>Slepá mapa</strong><small>Interaktivní zeměpis</small></span></a>
+ <a class="text-button" href="/">← Všechna cvičení</a>
+</header>
+<main class="request-page">
+<div class="request-wrap">
+ <a class="request-back" href="/">← Zpět na Slepou mapu</a>
+ <section class="request-hero">
+  <span class="eyebrow">ROZŠIŘUJEME SLEPOU MAPU SPOLEČNĚ</span>
+  <h1>Chceš vytvořit novou slepou mapu?</h1>
+  <p>Chceš vytvořit nebo nechat připravit vlastní slepou mapu? Pošli nám návrh oblasti, regionu nebo zeměpisného tématu. Můžeš navrhnout mapu států, měst, řek, pohoří, krajů i dalších míst. Každý návrh nám pomáhá rozhodnout, jaké nové slepé mapy a interaktivní zeměpisná cvičení připravit.</p>
+ </section>
+ <section class="request-panel">
+  <h2>Jakou slepou mapu máme vytvořit?</h2>
+  <p class="muted">Popiš, jakou mapu chceš vytvořit nebo vygenerovat: uveď oblast, téma a případně konkrétní položky. Návrh je zdarma a nezávazný; jeho odeslání neznamená automatický příslib vytvoření mapy.</p>
+  <form class="request-form" id="mapRequestForm">
+   <label>Oblast nebo region *
+    <input name="area" maxlength="120" required placeholder="Např. Balkán, Jižní Amerika, Morava">
+   </label>
+   <label>Co má mapa procvičovat? *
+    <select name="kind" required>
+     <option value="">Vyber typ mapy</option>
+     <option>Státy a hranice</option><option>Hlavní nebo významná města</option><option>Řeky a vodstvo</option><option>Pohoří a povrch</option><option>Kraje, okresy a regiony</option><option>Jiná zeměpisná témata</option>
+    </select>
+   </label>
+   <label class="full">Konkrétní místa nebo položky
+    <textarea name="items" maxlength="800" placeholder="Např. Dunaj, Sáva, Dráva; případně napiš, že chceš procvičit všechny významné řeky regionu."></textarea>
+    <small>Pokud máš seznam konkrétních míst, vlož ho sem.</small>
+   </label>
+   <label>Pro koho je mapa určena?
+    <select name="audience"><option value="">Nepovinné</option><option>Pro vlastní procvičování</option><option>Pro žáky základní školy</option><option>Pro studenty střední školy</option><option>Pro učitele a výuku</option><option>Jiné</option></select>
+   </label>
+   <label>Kontaktní e-mail
+    <input name="email" type="email" maxlength="120" autocomplete="email" placeholder="Nepovinné – pokud chceš odpověď">
+    <small>E-mail použijeme pouze v souvislosti s tímto návrhem.</small>
+   </label>
+   <label class="full">Další informace
+    <textarea name="notes" maxlength="500" placeholder="Např. jak podrobná má mapa být nebo k čemu ji chceš využít."></textarea>
+   </label>
+   <div class="request-submit">
+    <button type="submit" id="submitRequest">Odeslat návrh zdarma</button>
+    <span class="request-status" id="requestStatus" role="status" aria-live="polite"></span>
+   </div>
+  </form>
+ </section>
+ <section class="request-panel request-faq">
+  <h2>Jak to funguje?</h2>
+  <details><summary>Mohu si nechat vytvořit vlastní slepou mapu?</summary><p>Ano, můžeš nám poslat návrh nové mapy pro vybranou oblast a téma. Návrhy využíváme při plánování dalších interaktivních cvičení; nejde o automatický generátor map na počkání.</p></details>
+  <details><summary>Jak rychle bude mapa hotová?</summary><p>Každý návrh posoudíme podle užitečnosti, dostupnosti geografických dat a časových možností. Nemůžeme slíbit konkrétní termín ani vytvoření každého návrhu.</p></details>
+  <details><summary>Musím uvést e-mail?</summary><p>Ne. E-mail je nepovinný. Pokud ho uvedeš, můžeme tě kontaktovat ohledně návrhu.</p></details>
+  <details><summary>Jaké mapy lze navrhnout nebo nechat vytvořit?</summary><p>Například slepé mapy států, hlavních měst, řek, pohoří, krajů, okresů, ostrovů nebo jiných geografických oblastí. Uveď konkrétní region a co chceš na mapě procvičovat.</p></details>
+ </section>
+ <p class="muted">Slepá mapa · Zeměpisná cvičení zdarma a bez registrace.</p>
+</div>
+</main>
+<script src="/analytics-config.js"></script>
+<script src="/api.js"></script>
+<script>
+(()=>{
+ const form=document.getElementById("mapRequestForm"),button=document.getElementById("submitRequest"),status=document.getElementById("requestStatus");
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const data=new FormData(form);
+  const fields=[
+   ["Oblast / region",data.get("area")],["Typ mapy",data.get("kind")],
+   ["Konkrétní místa",data.get("items")],["Určení",data.get("audience")],
+   ["Kontaktní e-mail",data.get("email")],["Další informace",data.get("notes")]
+  ];
+  const message="NOVÝ NÁVRH NA MAPU\n\n"+fields.filter(([,value])=>String(value||"").trim()).map(([label,value])=>label+": "+String(value).trim()).join("\n");
+  button.disabled=true;status.textContent="Odesílám návrh…";
+  try{
+   await window.SlepaMapaApi.post("/request",{message,created_at:new Date().toISOString(),source:"pozadej-o-mapu"});
+   form.reset();status.textContent="Děkujeme! Návrh mapy byl úspěšně odeslán.";
+  }catch(error){status.textContent="Návrh se nepodařilo odeslat ("+error.message+"). Zkus to prosím znovu."; }
+  finally{button.disabled=false;}
+ });
+})();
+</script>
+</body>
+</html>

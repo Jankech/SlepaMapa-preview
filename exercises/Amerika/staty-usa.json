@@ -1,0 +1,440 @@
+{
+  "id": "usa-states",
+  "title": "Státy USA",
+  "slug": "staty-usa",
+  "appTitle": "Slepá mapa USA – 50 států",
+  "subtitle": "Najdi a pojmenuj všech 50 států USA.",
+  "description": "Procvičte si všech 50 států USA na interaktivní slepé mapě.",
+  "region": "Amerika",
+  "itemCount": 50,
+  "geometryType": "polygon",
+  "map": {
+    "bounds": [
+      [
+        -179.5,
+        17.5
+      ],
+      [
+        -65,
+        72.5
+      ]
+    ],
+    "padding": 28
+  },
+  "baseMap": {
+    "hideLabels": true,
+    "hideWater": true,
+    "style": "GREY"
+  },
+  "dataSources": [
+    {
+      "url": "/geodata/usa-states.geojson",
+      "format": "geojson",
+      "nameField": "NAME",
+      "idField": "STATE",
+      "codeField": "STATE"
+    }
+  ],
+  "items": [
+    {
+      "number": 1,
+      "name": "Alabama",
+      "code": "01",
+      "aliases": [
+        "Alabama"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Aljaška",
+      "code": "02",
+      "aliases": [
+        "Alaska"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Arizona",
+      "code": "04",
+      "aliases": [
+        "Arizona"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Arkansas",
+      "code": "05",
+      "aliases": [
+        "Arkansas"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Kalifornie",
+      "code": "06",
+      "aliases": [
+        "California"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Colorado",
+      "code": "08",
+      "aliases": [
+        "Colorado"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Connecticut",
+      "code": "09",
+      "aliases": [
+        "Connecticut"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Delaware",
+      "code": "10",
+      "aliases": [
+        "Delaware"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Florida",
+      "code": "12",
+      "aliases": [
+        "Florida"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Georgia",
+      "code": "13",
+      "aliases": [
+        "Georgia"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Havaj",
+      "code": "15",
+      "aliases": [
+        "Hawaii"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Idaho",
+      "code": "16",
+      "aliases": [
+        "Idaho"
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Illinois",
+      "code": "17",
+      "aliases": [
+        "Illinois"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Indiana",
+      "code": "18",
+      "aliases": [
+        "Indiana"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Iowa",
+      "code": "19",
+      "aliases": [
+        "Iowa"
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Kansas",
+      "code": "20",
+      "aliases": [
+        "Kansas"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Kentucky",
+      "code": "21",
+      "aliases": [
+        "Kentucky"
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Louisiana",
+      "code": "22",
+      "aliases": [
+        "Louisiana"
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Maine",
+      "code": "23",
+      "aliases": [
+        "Maine"
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Maryland",
+      "code": "24",
+      "aliases": [
+        "Maryland"
+      ]
+    },
+    {
+      "number": 21,
+      "name": "Massachusetts",
+      "code": "25",
+      "aliases": [
+        "Massachusetts"
+      ]
+    },
+    {
+      "number": 22,
+      "name": "Michigan",
+      "code": "26",
+      "aliases": [
+        "Michigan"
+      ]
+    },
+    {
+      "number": 23,
+      "name": "Minnesota",
+      "code": "27",
+      "aliases": [
+        "Minnesota"
+      ]
+    },
+    {
+      "number": 24,
+      "name": "Mississippi",
+      "code": "28",
+      "aliases": [
+        "Mississippi"
+      ]
+    },
+    {
+      "number": 25,
+      "name": "Missouri",
+      "code": "29",
+      "aliases": [
+        "Missouri"
+      ]
+    },
+    {
+      "number": 26,
+      "name": "Montana",
+      "code": "30",
+      "aliases": [
+        "Montana"
+      ]
+    },
+    {
+      "number": 27,
+      "name": "Nebraska",
+      "code": "31",
+      "aliases": [
+        "Nebraska"
+      ]
+    },
+    {
+      "number": 28,
+      "name": "Nevada",
+      "code": "32",
+      "aliases": [
+        "Nevada"
+      ]
+    },
+    {
+      "number": 29,
+      "name": "New Hampshire",
+      "code": "33",
+      "aliases": [
+        "New Hampshire"
+      ]
+    },
+    {
+      "number": 30,
+      "name": "New Jersey",
+      "code": "34",
+      "aliases": [
+        "New Jersey"
+      ]
+    },
+    {
+      "number": 31,
+      "name": "Nové Mexiko",
+      "code": "35",
+      "aliases": [
+        "New Mexico"
+      ]
+    },
+    {
+      "number": 32,
+      "name": "New York",
+      "code": "36",
+      "aliases": [
+        "New York"
+      ]
+    },
+    {
+      "number": 33,
+      "name": "Severní Karolína",
+      "code": "37",
+      "aliases": [
+        "North Carolina"
+      ]
+    },
+    {
+      "number": 34,
+      "name": "Severní Dakota",
+      "code": "38",
+      "aliases": [
+        "North Dakota"
+      ]
+    },
+    {
+      "number": 35,
+      "name": "Ohio",
+      "code": "39",
+      "aliases": [
+        "Ohio"
+      ]
+    },
+    {
+      "number": 36,
+      "name": "Oklahoma",
+      "code": "40",
+      "aliases": [
+        "Oklahoma"
+      ]
+    },
+    {
+      "number": 37,
+      "name": "Oregon",
+      "code": "41",
+      "aliases": [
+        "Oregon"
+      ]
+    },
+    {
+      "number": 38,
+      "name": "Pensylvánie",
+      "code": "42",
+      "aliases": [
+        "Pennsylvania"
+      ]
+    },
+    {
+      "number": 39,
+      "name": "Rhode Island",
+      "code": "44",
+      "aliases": [
+        "Rhode Island"
+      ]
+    },
+    {
+      "number": 40,
+      "name": "Jižní Karolína",
+      "code": "45",
+      "aliases": [
+        "South Carolina"
+      ]
+    },
+    {
+      "number": 41,
+      "name": "Jižní Dakota",
+      "code": "46",
+      "aliases": [
+        "South Dakota"
+      ]
+    },
+    {
+      "number": 42,
+      "name": "Tennessee",
+      "code": "47",
+      "aliases": [
+        "Tennessee"
+      ]
+    },
+    {
+      "number": 43,
+      "name": "Texas",
+      "code": "48",
+      "aliases": [
+        "Texas"
+      ]
+    },
+    {
+      "number": 44,
+      "name": "Utah",
+      "code": "49",
+      "aliases": [
+        "Utah"
+      ]
+    },
+    {
+      "number": 45,
+      "name": "Vermont",
+      "code": "50",
+      "aliases": [
+        "Vermont"
+      ]
+    },
+    {
+      "number": 46,
+      "name": "Virginie",
+      "code": "51",
+      "aliases": [
+        "Virginia"
+      ]
+    },
+    {
+      "number": 47,
+      "name": "Washington",
+      "code": "53",
+      "aliases": [
+        "Washington"
+      ]
+    },
+    {
+      "number": 48,
+      "name": "Západní Virginie",
+      "code": "54",
+      "aliases": [
+        "West Virginia"
+      ]
+    },
+    {
+      "number": 49,
+      "name": "Wisconsin",
+      "code": "55",
+      "aliases": [
+        "Wisconsin"
+      ]
+    },
+    {
+      "number": 50,
+      "name": "Wyoming",
+      "code": "56",
+      "aliases": [
+        "Wyoming"
+      ]
+    }
+  ]
+}

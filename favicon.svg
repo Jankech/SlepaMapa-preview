@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Slepá mapa – globus se zvětšovacím sklem</title>
+<defs><linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#36a9e8"/><stop offset="1" stop-color="#07558a"/></linearGradient></defs>
+<circle cx="55" cy="55" r="46" fill="url(#ocean)" stroke="#d8efff" stroke-width="3"/>
+<g fill="#fff">
+<path d="M25 25l9-8 9 2 4 7-5 5-1 8-7 3-4 9-7-2-3-9-6-4 4-8z"/>
+<path d="M49 48l8-5 8 3 4 8-5 7-1 11-7 13-6-4-2-12-5-8z"/>
+<path d="M73 23l8-5 10 4 5 8-6 7-8-2-4 8-7-3-3-9z"/>
+<path d="M82 58l8-5 8 4 2 8-8 5-5 9-8-4 1-9z"/>
+</g>
+<circle cx="77" cy="70" r="25" fill="#eaf7ff" stroke="#173b57" stroke-width="7"/>
+<circle cx="77" cy="70" r="18" fill="none" stroke="#4aa9d8" stroke-width="2"/>
+<path d="M95 88l21 22" fill="none" stroke="#173b57" stroke-width="11" stroke-linecap="round"/>
+<path d="M95 88l21 22" fill="none" stroke="#4aa9d8" stroke-width="3" stroke-linecap="round"/>
+</svg>

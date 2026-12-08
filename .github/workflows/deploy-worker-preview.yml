@@ -1,0 +1,29 @@
+name: Deploy Cloudflare Worker Preview
+
+on:
+  workflow_dispatch:
+  # Pull-request deployment stays disabled until the dedicated Preview Worker,
+  # KV namespace, secrets and allowed Preview origin have been provisioned.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-worker-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy-preview:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    environment: worker-preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_PREVIEW_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          command: deploy --env preview

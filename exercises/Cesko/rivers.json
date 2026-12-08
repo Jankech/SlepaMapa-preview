@@ -1,0 +1,219 @@
+{
+  "id": "czech-rivers",
+  "appTitle": "Slepá mapa ČR – řeky a vodní plochy",
+  "subtitle": "Procvič si řeky a významné vodní plochy České republiky (č. 11–45).",
+  "description": "31 řek a 3 významné vodní plochy – procvičování na slepé mapě.",
+  "region": "Česká republika",
+  "itemCount": 34,
+  "mapBounds": [
+    [
+      12,
+      48.4
+    ],
+    [
+      18.9,
+      51.2
+    ]
+  ],
+  "items": [
+    {
+      "number": 11,
+      "name": "Vltava"
+    },
+    {
+      "number": 12,
+      "name": "Labe"
+    },
+    {
+      "number": 13,
+      "name": "Morava"
+    },
+    {
+      "number": 14,
+      "name": "Ohře"
+    },
+    {
+      "number": 15,
+      "name": "Sázava"
+    },
+    {
+      "number": 16,
+      "name": "Dyje"
+    },
+    {
+      "number": 17,
+      "name": "Jihlava"
+    },
+    {
+      "number": 18,
+      "name": "Svratka"
+    },
+    {
+      "number": 19,
+      "name": "Jizera"
+    },
+    {
+      "number": 20,
+      "name": "Lužnice"
+    },
+    {
+      "number": 21,
+      "name": "Berounka"
+    },
+    {
+      "number": 22,
+      "name": "Odra"
+    },
+    {
+      "number": 23,
+      "name": "Otava"
+    },
+    {
+      "number": 24,
+      "name": "Opava"
+    },
+    {
+      "number": 25,
+      "name": "Radbuza"
+    },
+    {
+      "number": 26,
+      "name": "Chrudimka"
+    },
+    {
+      "number": 27,
+      "name": "Úhlava"
+    },
+    {
+      "number": 28,
+      "name": "Želivka"
+    },
+    {
+      "number": 29,
+      "name": "Mže"
+    },
+    {
+      "number": 30,
+      "name": "Tichá Orlice"
+    },
+    {
+      "number": 31,
+      "name": "Střela"
+    },
+    {
+      "number": 32,
+      "name": "Ploučnice"
+    },
+    {
+      "number": 33,
+      "name": "Moravice"
+    },
+    {
+      "number": 34,
+      "name": "Oslava"
+    },
+    {
+      "number": 35,
+      "name": "Svitava"
+    },
+    {
+      "number": 36,
+      "name": "Úslava"
+    },
+    {
+      "number": 37,
+      "name": "Divoká Orlice"
+    },
+    {
+      "number": 38,
+      "name": "Blanice (Otava)",
+      "aliases": [
+        "Blanice"
+      ],
+      "matchBounds": [
+        13.7,
+        48.8,
+        14.45,
+        49.5
+      ]
+    },
+    {
+      "number": "38b",
+      "name": "Blanice (Sázava)",
+      "aliases": [
+        "Blanice"
+      ],
+      "matchBounds": [
+        14.45,
+        49.5,
+        15.4,
+        50
+      ]
+    },
+    {
+      "number": 39,
+      "name": "Malše"
+    },
+    {
+      "number": 40,
+      "name": "Doubrava"
+    },
+    {
+      "number": 41,
+      "name": "Černé jezero",
+      "aliases": [
+        "Cerne jezero",
+        "Černé jezero"
+      ]
+    },
+    {
+      "number": 42,
+      "name": "Slapy",
+      "aliases": [
+        "Vodní nádrž Slapy",
+        "vodni nadrz Slapy"
+      ]
+    },
+    {
+      "number": 43,
+      "name": "Orlík",
+      "aliases": [
+        "Orlik",
+        "Vodní nádrž Orlík",
+        "vodni nadrz Orlik"
+      ]
+    }
+  ],
+  "geometryType": "mixed",
+  "dataSources": [
+    {
+      "url": "/geodata/cesko-rivers-1.geojson",
+      "nameField": "NAZ_TOK",
+      "idField": "TOK_ID",
+      "params": {
+        "where": "TYP_CEVT = 1 AND (NAZ_TOK LIKE '%Vltava%' OR NAZ_TOK LIKE '%Labe%' OR NAZ_TOK LIKE '%Morava%' OR NAZ_TOK LIKE '%Ohře%' OR NAZ_TOK LIKE '%Sázava%' OR NAZ_TOK LIKE '%Dyje%' OR NAZ_TOK LIKE '%Jihlava%' OR NAZ_TOK LIKE '%Svratka%' OR NAZ_TOK LIKE '%Jizera%' OR NAZ_TOK LIKE '%Lužnice%' OR NAZ_TOK LIKE '%Berounka%' OR NAZ_TOK LIKE '%Odra%' OR NAZ_TOK LIKE '%Otava%' OR NAZ_TOK LIKE '%Opava%' OR NAZ_TOK LIKE '%Radbuza%' OR NAZ_TOK LIKE '%Chrudimka%' OR NAZ_TOK LIKE '%Úhlava%' OR NAZ_TOK LIKE '%Želivka%' OR NAZ_TOK LIKE '%Mže%' OR NAZ_TOK LIKE '%Tichá Orlice%' OR NAZ_TOK LIKE '%Střela%' OR NAZ_TOK LIKE '%Ploučnice%' OR NAZ_TOK LIKE '%Moravice%' OR NAZ_TOK LIKE '%Oslava%' OR NAZ_TOK LIKE '%Svitava%' OR NAZ_TOK LIKE '%Úslava%' OR NAZ_TOK LIKE '%Divoká Orlice%' OR NAZ_TOK LIKE '%Blanice%' OR NAZ_TOK LIKE '%Malše%' OR NAZ_TOK LIKE '%Doubrava%')",
+        "outFields": "NAZ_TOK,TOK_ID,TYP_CEVT"
+      },
+      "sourceUrl": "https://agrigis.gov.cz/public/rest/services/ISVS_Voda/osy_vodnich_linii/FeatureServer/0/query",
+      "format": "geojson"
+    },
+    {
+      "url": "/geodata/cesko-rivers-2.geojson",
+      "nameField": "NAZEV",
+      "idField": "OBJECTID",
+      "params": {
+        "where": "(NAZEV LIKE '%Černé jezero%' OR NAZEV_ASCII LIKE '%Cerne jezero%' OR NAZEV LIKE '%Slapy%' OR NAZEV_ASCII LIKE '%Slapy%' OR NAZEV LIKE '%Orlík%' OR NAZEV_ASCII LIKE '%Orlik%')",
+        "outFields": "OBJECTID,NAZEV,NAZEV_ASCII,TYP"
+      },
+      "sourceUrl": "https://mapy.geology.cz/arcgis/rest/services/Topografie/ZABAGED_komplet/MapServer/12/query",
+      "format": "geojson"
+    }
+  ],
+  "baseMap": {
+    "style": "LIGHT",
+    "hideLabels": false,
+    "hideWater": false
+  },
+  "title": "Řeky a vodní plochy",
+  "slug": "reky"
+}

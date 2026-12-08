@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin – Slepá mapa</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#18212b;background:#f3f6f8}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 48px}
+main{max-width:1000px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:25px;margin:0;color:#173b57}header p{margin:4px 0 0;color:#647282;font-size:13px}
+a,.button{display:inline-block;border:0;border-radius:9px;padding:10px 14px;background:#174d70;color:white;text-decoration:none;font:inherit;font-weight:650;cursor:pointer}
+#status{padding:12px 14px;background:#fff;border:1px solid #dce5ec;border-radius:10px;color:#526170;margin-bottom:16px}
+.exercise-category{border-top:1px solid #e8edf1;padding:12px 0}.exercise-category:first-child{border-top:0;padding-top:0}.exercise-category>summary{margin:0;color:#173b57;font-size:15px;font-weight:700;cursor:pointer;list-style-position:inside}.exercise-category[open]>summary{margin-bottom:8px}.exercise-admin-item{padding:9px 0;border-top:1px solid #eef1f4}.exercise-admin-item:first-child{border-top:0}.exercise-admin-item strong{display:block;color:#173b57}.exercise-admin-item p{margin:3px 0;color:#647282;font-size:12px}.exercise-admin-item details{margin-top:5px;font-size:12px;color:#526170}.exercise-admin-item ol{margin:6px 0;padding-left:22px;columns:2}.exercise-admin-item li{padding:2px 0;break-inside:avoid}@media(max-width:600px){.exercise-admin-item ol{columns:1}}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.card{background:#fff;border:1px solid #dce5ec;border-radius:12px;padding:16px;min-width:0}
+.card span{display:block;color:#647282;font-size:12px}.card strong{display:block;color:#173b57;font-size:28px;margin-top:5px;font-variant-numeric:tabular-nums}
+section{background:#fff;border:1px solid #dce5ec;border-radius:12px;padding:16px;margin-top:14px}
+.cleanup-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.cleanup-controls label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#647282;min-width:170px}.cleanup-controls input,.cleanup-controls select{font:inherit;padding:9px;border:1px solid #cbd6df;border-radius:8px;min-height:40px}.danger{background:#a83232}.cleanup-result{margin-top:10px;font-size:13px;color:#526170}
+h2{font-size:17px;color:#173b57;margin:0 0 12px}
+.table-wrap{overflow-x:auto}
+.charts{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.chart{min-width:0;background:#fff;border:1px solid #e3eaf0;border-radius:10px;padding:14px}
+.chart h3{font-size:14px;margin:0 0 5px;color:#173b57}
+.chart-note{font-size:11px;color:#718091;margin-bottom:12px}
+.bars{height:190px;display:flex;align-items:flex-end;gap:4px;padding:8px 2px 0;border-bottom:1px solid #dce5ec}
+.bar-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.bar{width:100%;max-width:28px;min-height:2px;background:#3985ad;border-radius:4px 4px 0 0;position:relative}.bar.stacked{display:flex;flex-direction:column-reverse;background:transparent;overflow:hidden;gap:1px}.bar-segment{width:100%;min-height:2px;flex:1 1 0}
+.bar-col[role="button"]{cursor:pointer;border-radius:6px 6px 0 0}.bar-col[role="button"]:focus-visible{outline:2px solid #174d70;outline-offset:2px}.bar-col.selected .bar{outline:2px solid #173b57;outline-offset:1px}.bar-col.selected .bar-label{font-weight:800;color:#173b57}
+.bar-value{font-size:9px;color:#647282;line-height:1}
+.bar-label{font-size:9px;color:#647282;white-space:nowrap}
+.chart-legend{display:flex;justify-content:space-between;font-size:10px;color:#718091;margin-top:8px}
+@media(max-width:750px){.charts{grid-template-columns:1fr}.bars{height:165px}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #e8edf1;white-space:nowrap}
+th{font-size:12px;color:#647282;font-weight:700}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:#647282;font-size:12px;line-height:1.5}
+@media(max-width:650px){body{padding:16px 10px 32px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.card strong{font-size:24px}section{padding:12px}h1{font-size:22px}}
+
+#leaderboardGroups table{min-width:520px}#leaderboardGroups tbody tr{cursor:pointer}#leaderboardGroups tbody tr:hover{background:#f3f7fa}#leaderboardGroups tbody tr:focus-within{outline:2px solid #3985ad}#leaderboardDetail{border-top:1px solid #e8edf1;padding-top:14px}#leaderboardDetail h3{margin:0 0 10px;color:#173b57;font-size:16px}#leaderboardDetail .detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}@media(max-width:600px){#leaderboardGroups table{font-size:12px}#leaderboardGroups th,#leaderboardGroups td{padding:9px 6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1>Administrace Slepé mapy</h1><p>Analytika používání cvičení</p></div>
+ <div style="display:flex;gap:8px"><button class="button" id="refresh">Obnovit</button><a href="./">Zpět do aplikace</a></div>
+</header>
+<div class="muted" style="margin:-12px 0 16px">Slepá mapa · verze 1.3.6</div>
+<div id="status" role="status">Načítám statistiky…</div>
+
+<div class="cards">
+ <div class="card"><span>Celkem relací</span><strong id="sessions">—</strong></div>
+ <div class="card"><span>Dokončená cvičení</span><strong id="completed">—</strong></div>
+ <div class="card"><span>Právě / nedokončené relace</span><strong id="progress">—</strong></div>
+ <div class="card"><span>Unikátní návštěvníci tento měsíc</span><strong id="visitors">—</strong></div>
+ <div class="card"><span>Průměrná délka relace</span><strong id="averageDuration">—</strong></div>
+</div>
+<section>
+ <h2>Aktivita v čase</h2>
+ <p class="muted" style="margin:-4px 0 12px">Počty zahájených relací podle místního času v Nizozemsku (Europe/Amsterdam).</p>
+ <div class="charts">
+  <div class="chart"><h3>Relace po dnech</h3><div class="chart-note">Posledních 30 dní</div><div class="bars" id="dailyChart" aria-label="Počet relací po dnech"></div><div class="chart-legend"><span id="dailyFrom">—</span><span id="dailyTo">—</span></div></div>
+  <div class="chart"><h3>Relace podle hodiny</h3><div class="chart-note" id="hourlyNote">Vyber den v grafu vlevo</div><div class="bars" id="hourlyChart" aria-label="Počet relací podle hodiny"></div><div class="chart-legend"><span>00:00</span><span>23:00</span></div></div>
+ </div>
+</section>
+<section>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Statistiky podle cvičení</h2><button class="button" id="clearDayFilter" type="button" hidden>Zrušit filtr dne</button></div><p class="muted" id="dayFilterNote" hidden></p>
+ <div class="table-wrap">
+ <table>
+  <thead><tr><th>Cvičení</th><th>Relace</th><th>Dokončené relace</th><th>Míra dokončení</th><th>Pokusy</th><th>Chyby</th><th>Chybovost</th></tr></thead>
+  <tbody id="exerciseRows"><tr><td colspan="7" class="muted">Načítám…</td></tr></tbody>
+ </table>
+ </div>
+</section>
+<section>
+ <h2>Přehled cvičení</h2>
+ <p class="muted" style="margin:-4px 0 12px">Interní přehled všech cvičení, jejich popisů a položek v datových souborech.</p>
+ <div id="exerciseOverview" class="muted">Načítám přehled cvičení…</div>
+</section>
+<section id="leaderboardAdmin">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+  <h2 style="margin:0">Žebříček</h2>
+  <button class="button" id="loadLeaderboards" type="button">Načíst žebříček</button>
+ </div>
+ <p class="muted">Přehled uložených TOP 10 podle cvičení. Pro zobrazení je potřeba Admin token ze sekce níže.</p>
+ <div id="leaderboardGroups" class="table-wrap muted" role="status">Klikni na „Načíst žebříček“.</div>
+ <div id="leaderboardDetail" style="margin-top:16px" hidden></div>
+</section>
+<section>
+ <h2>Vymazání historie</h2>
+ <p class="muted">Vymaže analytické relace i výsledky žebříčku. Lze zvolit test, den nebo jejich kombinaci. Žebříček se filtruje podle data vytvoření výsledku. Akci nelze vrátit zpět.</p>
+ <div class="cleanup-controls">
+  <label>Cvičení / test<select id="deleteExercise"><option value="">Všechny testy</option></select></label>
+  <label>Den (čas Nizozemsko)<input id="deleteDate" type="date"></label>
+  <label>Admin token<input id="adminToken" type="password" autocomplete="off" placeholder="Cloudflare ADMIN_TOKEN"></label>
+  <button class="button danger" id="deleteHistory">Vymazat vybrané záznamy</button>
+ </div>
+ <div class="cleanup-result" id="deleteResult" role="status"></div>
+</section>
+<section>
+ <h2>O datech</h2>
+ <p class="muted">Statistiky vycházejí z relací zaznamenaných aplikací. Nedokončené relace se započítávají také. Unikátní návštěvníci jsou orientační měsíční počet podle rotujícího pseudonymního otisku IP; nejde o přesné měření osob. Data relací se uchovávají 180 dní.</p>
+ <p class="muted">Tato stránka není uvedena v běžné navigaci. Samotná skrytá adresa ale není zabezpečení heslem – kdokoli, kdo adresu zná, ji může otevřít.</p>
+</section>
+</main>
+<script src="./analytics-config.js"></script>
+<script src="./api.js"></script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ async function loadExerciseOverview(){
+  const host=$("exerciseOverview");
+  try{
+   const response=await fetch("./exercises/index.json",{cache:"no-store"});
+   if(!response.ok)throw new Error("HTTP "+response.status);
+   const catalog=await response.json();host.replaceChildren();
+   for(const category of catalog.categories||[]){
+    const items=(catalog.exercises||[]).filter(item=>item.category===category.id);
+    if(!items.length)continue;
+    const group=document.createElement("details");group.className="exercise-category";
+    const heading=document.createElement("summary");heading.textContent=category.title+" · "+items.length+" cvičení";group.appendChild(heading);
+    for(const item of items){
+     const row=document.createElement("div");row.className="exercise-admin-item";
+     const title=document.createElement("strong");title.textContent=item.title;row.appendChild(title);
+     const desc=document.createElement("p");desc.textContent=item.description||"Bez popisu";row.appendChild(desc);
+     const meta=document.createElement("p");meta.textContent=(item.region||category.title)+(item.itemCount?" · "+item.itemCount+" položek":"");row.appendChild(meta);
+     const details=document.createElement("details");const summary=document.createElement("summary");summary.textContent="Zobrazit položky";details.appendChild(summary);
+     details.addEventListener("toggle",async()=>{
+      if(!details.open||details.dataset.loaded)return;
+      details.dataset.loaded="loading";const list=document.createElement("ol");
+      try{
+       const dataResponse=await fetch("./exercises/"+item.file,{cache:"no-store"});
+       if(!dataResponse.ok)throw new Error("HTTP "+dataResponse.status);
+       const config=await dataResponse.json();
+       (config.items||[]).forEach((entry,index)=>{const li=document.createElement("li");li.textContent=(entry.number??index+1)+". "+entry.name;list.appendChild(li);});
+       if(!list.children.length){const li=document.createElement("li");li.textContent="Žádné položky";list.appendChild(li);}
+      }catch(error){const li=document.createElement("li");li.textContent="Položky se nepodařilo načíst: "+error.message;list.appendChild(li);}
+      details.appendChild(list);details.dataset.loaded="true";
+     });
+     row.appendChild(details);group.appendChild(row);
+    }
+    host.appendChild(group);
+   }
+   if(!host.children.length)host.textContent="V katalogu nejsou žádná cvičení.";
+  }catch(error){host.textContent="Přehled cvičení se nepodařilo načíst: "+error.message;}
+ }
+ const api=window.SlepaMapaApi;
+ const number=n=>new Intl.NumberFormat("cs-CZ").format(Number(n)||0);
+ const percent=(a,b)=>b?Math.round(a/b*100)+" %":"—";
+ function visitorColor(id){
+  let hash=2166136261;
+  for(let i=0;i<id.length;i++){hash^=id.charCodeAt(i);hash=Math.imul(hash,16777619);}
+  return "hsl("+((hash>>>0)%360)+" 66% 52%)";
+ }
+ function drawStackedBars(id,items,label,visitors,onSelect,selectedKey){
+  const host=$(id);host.replaceChildren();
+  const total=item=>(visitors(item)||[]).reduce((sum,v)=>sum+(Number(v.count)||0),0);const max=Math.max(1,...items.map(total));
+  items.forEach(item=>{
+   const ids=visitors(item)||[],amount=total(item),col=document.createElement("div");col.className="bar-col";
+   if(onSelect){col.setAttribute("role","button");col.tabIndex=0;col.setAttribute("aria-label",label(item)+": "+number(amount)+" relací od "+number(ids.length)+" návštěvníků. Zobrazit hodiny");if(item.date===selectedKey)col.classList.add("selected");const activate=()=>onSelect(item);col.addEventListener("click",activate);col.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();}});}
+   const bar=document.createElement("div");bar.className="bar stacked";
+   bar.style.height=Math.max(amount?3:0,amount/max*100)+"%";
+   ids.forEach(visitor=>{const segment=document.createElement("div");segment.className="bar-segment";segment.style.flex=String(Math.max(1,Number(visitor.count)||0));segment.style.background=visitorColor(visitor.id);segment.title=number(visitor.count)+" relací";bar.appendChild(segment);});
+   bar.title=label(item)+": "+number(amount)+" relací od "+number(ids.length)+" unikátních návštěvníků";
+   const count=document.createElement("span");count.className="bar-value";count.textContent=amount?number(amount):"";
+   const caption=document.createElement("span");caption.className="bar-label";caption.textContent=label(item);
+   col.append(count,bar,caption);host.appendChild(col);
+  });
+  if(!items.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Zatím nejsou dostupná časová data.";host.appendChild(empty);}
+ }
+
+ const dateTime=value=>{const date=new Date(value||"");return Number.isNaN(date.getTime())?"—":new Intl.DateTimeFormat("cs-CZ",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Amsterdam"}).format(date);};
+ const duration=value=>{const seconds=Math.max(0,Number(value)||0),minutes=Math.floor(seconds/60),rest=seconds%60;return minutes?minutes+" min "+rest+" s":rest+" s";};
+ async function loadLeaderboards(){
+  const host=$("leaderboardGroups"),detail=$("leaderboardDetail"),token=$("adminToken").value.trim(),button=$("loadLeaderboards");
+  detail.hidden=true;detail.replaceChildren();
+  if(!token){host.textContent="Nejprve zadej Admin token v sekci Vymazání historie.";return;}
+  button.disabled=true;host.textContent="Načítám žebříčky…";
+  try{
+   const data=await api.get("/admin/leaderboards",{headers:{"X-Admin-Token":token}});
+   const groups=Array.isArray(data.groups)?data.groups:[];
+   if(!groups.length){host.textContent="Zatím nejsou uložené žádné výsledky žebříčku.";return;}
+   groups.sort((x,y)=>String(y.latest_at||"").localeCompare(String(x.latest_at||"")));
+   const table=document.createElement("table"),thead=document.createElement("thead"),headRow=document.createElement("tr");
+   ["Cvičení","Režim","Počet výsledků","Poslední záznam"].forEach(label=>{const th=document.createElement("th");th.textContent=label;headRow.appendChild(th);});
+   thead.appendChild(headRow);table.appendChild(thead);
+   const tbody=document.createElement("tbody");
+   groups.forEach(group=>{
+    const tr=document.createElement("tr");tr.tabIndex=0;tr.setAttribute("role","button");tr.setAttribute("aria-label","Otevřít žebříček "+(group.exercise_title||group.exercise_id));
+    const values=[group.exercise_title||group.exercise_id,group.mode==="identify"?"Klikni a pojmenuj":"Klikni a najdi",number(group.count),dateTime(group.latest_at)];
+    values.forEach((value,index)=>{const td=document.createElement("td");td.textContent=value;if(index===2)td.className="num";tr.appendChild(td);});
+    const open=()=>showLeaderboard(group,token,detail);
+    tr.addEventListener("click",open);tr.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});
+    tbody.appendChild(tr);
+   });
+   table.appendChild(tbody);host.replaceChildren(table);
+  }catch(error){host.textContent=(error.message.includes("401")||error.message.includes("Unauthorized"))?"Admin token není správný nebo vypršel.":"Žebříček se nepodařilo načíst: "+error.message;}
+  finally{button.disabled=false;}
+ }
+ async function showLeaderboard(group,token,host){
+  host.hidden=false;host.replaceChildren();
+  const heading=document.createElement("div");heading.className="detail-head";
+  const title=document.createElement("h3");title.textContent=(group.exercise_title||group.exercise_id)+" · "+(group.mode==="identify"?"Klikni a pojmenuj":"Klikni a najdi");
+  const close=document.createElement("button");close.type="button";close.className="button";close.textContent="Zavřít";close.addEventListener("click",()=>{host.hidden=true;host.replaceChildren();});
+  heading.append(title,close);host.appendChild(heading);
+  const loading=document.createElement("p");loading.className="muted";loading.textContent="Načítám TOP 10…";host.appendChild(loading);
+  try{
+   const query=new URLSearchParams({exercise_id:group.exercise_id,mode:group.mode});
+   const data=await api.get("/leaderboard?"+query.toString());
+   const entries=Array.isArray(data.entries)?data.entries:[];
+   host.replaceChildren(heading);
+   if(!entries.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Pro toto cvičení nejsou aktuálně uložené výsledky.";host.appendChild(empty);return;}
+   const table=document.createElement("table"),thead=document.createElement("thead"),tr=document.createElement("tr");
+   ["#","Přezdívka","Chyby","Čas","Uloženo"].forEach(label=>{const th=document.createElement("th");th.textContent=label;tr.appendChild(th);});
+   thead.appendChild(tr);table.appendChild(thead);
+   const tbody=document.createElement("tbody");
+   entries.forEach((entry,index)=>{const row=document.createElement("tr");[index+1,entry.name,number(entry.errors),duration(entry.duration_seconds),dateTime(entry.created_at)].forEach((value,i)=>{const td=document.createElement("td");td.textContent=String(value??"—");if(i===0||i===2||i===3)td.className="num";row.appendChild(td);});tbody.appendChild(row);});
+   table.appendChild(tbody);const wrap=document.createElement("div");wrap.className="table-wrap";wrap.appendChild(table);host.appendChild(wrap);
+  }catch(error){host.replaceChildren(heading);const message=document.createElement("p");message.className="muted";message.textContent="Výsledky se nepodařilo načíst: "+error.message;host.appendChild(message);}
+ }
+ async function load(){
+  $("status").textContent="Načítám statistiky…";$("refresh").disabled=true;
+  if(!api?.isConfigured()){$("status").textContent="Chybí URL analytického Workeru v analytics-config.js."; $("refresh").disabled=false;return;}
+  try{
+   const data=await api.get("/summary");
+   $("sessions").textContent=number(data.sessions);
+   $("completed").textContent=number(data.completed);
+   $("progress").textContent=number(data.in_progress);
+   $("visitors").textContent=number(data.unique_visitors_monthly);
+   const avg=Number(data.average_duration_seconds)||0;const mins=Math.floor(avg/60),secs=avg%60;$("averageDuration").textContent=avg? (mins?mins+" min ":"")+secs+" s":"—";
+   const exerciseSelect=$("deleteExercise"),previousExercise=exerciseSelect.value;
+   exerciseSelect.replaceChildren(new Option("Všechny testy",""));
+   (data.exercises||[]).sort((a,b)=>a.title.localeCompare(b.title,"cs")).forEach(item=>exerciseSelect.add(new Option(item.title,item.exercise_id)));
+   if([...exerciseSelect.options].some(option=>option.value===previousExercise))exerciseSelect.value=previousExercise;
+   let selectedDay=null;
+   const renderExerciseRows=(items)=>{
+    const rows=$("exerciseRows");rows.replaceChildren();
+    if(!items?.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.className="muted";td.textContent="Pro vybraný den nejsou zaznamenaná žádná cvičení.";tr.appendChild(td);rows.appendChild(tr);return;}
+    [...items].sort((a,b)=>b.sessions-a.sessions).forEach(item=>{const tr=document.createElement("tr");const values=[item.title||item.exercise_id,item.sessions,item.completed,percent(item.completed,item.sessions),item.attempts,item.errors,percent(item.errors,item.attempts)];values.forEach((value,index)=>{const td=document.createElement("td");td.textContent=index===0?value:(index===3||index===6?value:number(value));if(index>0)td.className="num";tr.appendChild(td);});rows.appendChild(tr);});
+   };
+   const applyDayFilter=()=>{
+    const note=$("dayFilterNote"),button=$("clearDayFilter");
+    if(!selectedDay){note.hidden=true;button.hidden=true;renderExerciseRows(data.exercises||[]);return;}
+    const day=(data.daily||[]).find(item=>item.date===selectedDay);
+    note.hidden=false;note.textContent="Filtr: "+new Intl.DateTimeFormat("cs-CZ",{dateStyle:"full",timeZone:"Europe/Amsterdam"}).format(new Date(selectedDay+"T12:00:00"));
+    button.hidden=false;renderExerciseRows(day?.exercises||[]);
+   };
+   $("clearDayFilter").onclick=()=>{selectedDay=null;renderDaily();applyDayFilter();$("hourlyNote").textContent="Vyber den v grafu vlevo";$("hourlyChart").replaceChildren();const hint=document.createElement("p");hint.className="muted";hint.textContent="Klikni na sloupec konkrétního dne a zobrazí se hodinový rozpad.";$("hourlyChart").appendChild(hint);};
+   const renderDaily=()=>drawStackedBars("dailyChart",data.daily||[],item=>item.date.slice(8,10),item=>item.visitors||[],item=>{
+    selectedDay=item.date;renderDaily();applyDayFilter();
+    $("hourlyNote").textContent=new Intl.DateTimeFormat("cs-CZ",{dateStyle:"full",timeZone:"Europe/Amsterdam"}).format(new Date(item.date+"T12:00:00"));
+    drawStackedBars("hourlyChart",item.hourly.map((visitors,hour)=>({hour,visitors})),hour=>String(hour.hour).padStart(2,"0"),hour=>hour.visitors||[],null);
+   },selectedDay);
+   renderDaily();
+   $("dailyFrom").textContent=data.daily?.length?data.daily[0].date:"Zatím bez dat";
+   $("dailyTo").textContent=data.daily?.length?data.daily[data.daily.length-1].date:"";
+   $("hourlyChart").replaceChildren();
+   const hint=document.createElement("p");hint.className="muted";hint.textContent="Klikni na sloupec konkrétního dne a zobrazí se hodinový rozpad."; $("hourlyChart").appendChild(hint);
+   applyDayFilter();
+   $("status").textContent="Aktualizováno: "+new Intl.DateTimeFormat("cs-CZ",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
+  }catch(error){$("status").textContent="Statistiky se nepodařilo načíst ("+error.message+"). Ověř dostupnost analytického Workeru.";}
+  finally{$("refresh").disabled=false;}
+ }
+ $("deleteHistory").addEventListener("click",async()=>{
+  const token=$("adminToken").value.trim(),exercise_id=$("deleteExercise").value,date=$("deleteDate").value;
+  const result=$("deleteResult");
+  if(!token){result.textContent="Zadej Admin token.";return;}
+  if(!exercise_id&&!date){result.textContent="Vyber alespoň konkrétní test nebo den. Mazání celé historie není povoleno.";return;}
+  const filter=(exercise_id?"test: "+$("deleteExercise").selectedOptions[0].text:"všechny testy")+(date?", den: "+date:"");
+  if(!confirm("Opravdu vymazat analytické relace i záznamy žebříčku pro "+filter+"?"))return;
+  const button=$("deleteHistory");button.disabled=true;result.textContent="Počítám záznamy…";
+  try{
+   const call=async action=>{
+    return api.post("/delete",{action,exercise_id,date},{adminToken:token});
+   };
+   const preview=await call("preview");
+   if(!preview.sessions&&!preview.leaderboard){result.textContent="Pro vybraný filtr nebyly nalezeny žádné záznamy.";return;}
+   if(!confirm("Nalezeno "+number(preview.sessions)+" relací a "+number(preview.leaderboard)+" výsledků žebříčku. Trvale smazat oba typy záznamů?"))return;
+   const deleted=await call("delete");
+   result.textContent="Vymazáno: "+number(deleted.sessions)+" relací a "+number(deleted.leaderboard)+" výsledků žebříčku.";
+   await load();
+  }catch(error){result.textContent="Mazání se nepodařilo: "+error.message;}
+  finally{button.disabled=false;}
+ });
+ $("refresh").addEventListener("click",load);$("loadLeaderboards").addEventListener("click",loadLeaderboards);loadExerciseOverview();load();
+})();
+</script>
+</body>
+</html>

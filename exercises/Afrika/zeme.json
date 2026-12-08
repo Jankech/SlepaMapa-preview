@@ -1,0 +1,425 @@
+{
+  "id": "afrika-countries",
+  "appTitle": "Slepá mapa – státy: Afrika",
+  "subtitle": "Najdi a pojmenuj státy Afrika.",
+  "description": "Státy Afrika – procvičování na slepé mapě.",
+  "region": "Afrika",
+  "itemCount": 54,
+  "geometryType": "polygon",
+  "mapBounds": [
+    [
+      -20,
+      -36
+    ],
+    [
+      55,
+      38
+    ]
+  ],
+  "baseMap": {
+    "hideLabels": true,
+    "hideWater": true,
+    "style": "GREY"
+  },
+  "dataSource": {
+    "url": "/geodata/afrika-countries.geojson",
+    "format": "geojson",
+    "nameField": "name",
+    "codeField": "iso3"
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "Alžírsko",
+      "aliases": [
+        "Algeria"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Angola",
+      "aliases": [
+        "Angola"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Benin",
+      "aliases": [
+        "Benin"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Botswana",
+      "aliases": [
+        "Botswana"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Burkina Faso",
+      "aliases": [
+        "Burkina Faso"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Burundi",
+      "aliases": [
+        "Burundi"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Kapverdy",
+      "aliases": [
+        "Cabo Verde",
+        "Cape Verde"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Kamerun",
+      "aliases": [
+        "Cameroon"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Středoafrická republika",
+      "aliases": [
+        "Central African Republic"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Čad",
+      "aliases": [
+        "Chad"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Komory",
+      "aliases": [
+        "Comoros"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Konžská republika",
+      "aliases": [
+        "Republic of the Congo"
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Demokratická republika Kongo",
+      "aliases": [
+        "Democratic Republic of the Congo",
+        "Dem. Rep. Congo",
+        "Democratic Republic of Congo",
+        "DR Congo",
+        "DRC",
+        "Congo, The Democratic Republic of the"
+      ],
+      "code": "COD"
+    },
+    {
+      "number": 14,
+      "name": "Pobřeží slonoviny",
+      "aliases": [
+        "Ivory Coast",
+        "Cote d'Ivoire",
+        "Côte d'Ivoire"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Džibutsko",
+      "aliases": [
+        "Djibouti"
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Egypt",
+      "aliases": [
+        "Egypt"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Rovníková Guinea",
+      "aliases": [
+        "Equatorial Guinea"
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Eritrea",
+      "aliases": [
+        "Eritrea"
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Eswatini",
+      "aliases": [
+        "Eswatini",
+        "Swaziland"
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Etiopie",
+      "aliases": [
+        "Ethiopia"
+      ]
+    },
+    {
+      "number": 21,
+      "name": "Gabon",
+      "aliases": [
+        "Gabon"
+      ]
+    },
+    {
+      "number": 22,
+      "name": "Gambie",
+      "aliases": [
+        "Gambia",
+        "The Gambia"
+      ]
+    },
+    {
+      "number": 23,
+      "name": "Ghana",
+      "aliases": [
+        "Ghana"
+      ]
+    },
+    {
+      "number": 24,
+      "name": "Guinea",
+      "aliases": [
+        "Guinea"
+      ]
+    },
+    {
+      "number": 25,
+      "name": "Guinea-Bissau",
+      "aliases": [
+        "Guinea-Bissau"
+      ]
+    },
+    {
+      "number": 26,
+      "name": "Keňa",
+      "aliases": [
+        "Kenya"
+      ]
+    },
+    {
+      "number": 27,
+      "name": "Lesotho",
+      "aliases": [
+        "Lesotho"
+      ]
+    },
+    {
+      "number": 28,
+      "name": "Libérie",
+      "aliases": [
+        "Liberia"
+      ]
+    },
+    {
+      "number": 29,
+      "name": "Libye",
+      "aliases": [
+        "Libya"
+      ]
+    },
+    {
+      "number": 30,
+      "name": "Madagaskar",
+      "aliases": [
+        "Madagascar"
+      ]
+    },
+    {
+      "number": 31,
+      "name": "Malawi",
+      "aliases": [
+        "Malawi"
+      ]
+    },
+    {
+      "number": 32,
+      "name": "Mali",
+      "aliases": [
+        "Mali"
+      ]
+    },
+    {
+      "number": 33,
+      "name": "Mauritánie",
+      "aliases": [
+        "Mauritania"
+      ]
+    },
+    {
+      "number": 34,
+      "name": "Mauricius",
+      "aliases": [
+        "Mauritius"
+      ]
+    },
+    {
+      "number": 35,
+      "name": "Maroko",
+      "aliases": [
+        "Morocco"
+      ]
+    },
+    {
+      "number": 36,
+      "name": "Mosambik",
+      "aliases": [
+        "Mozambique"
+      ]
+    },
+    {
+      "number": 37,
+      "name": "Namibie",
+      "aliases": [
+        "Namibia"
+      ]
+    },
+    {
+      "number": 38,
+      "name": "Niger",
+      "aliases": [
+        "Niger"
+      ]
+    },
+    {
+      "number": 39,
+      "name": "Nigérie",
+      "aliases": [
+        "Nigeria"
+      ]
+    },
+    {
+      "number": 40,
+      "name": "Rwanda",
+      "aliases": [
+        "Rwanda"
+      ]
+    },
+    {
+      "number": 41,
+      "name": "Svatý Tomáš a Princův ostrov",
+      "aliases": [
+        "Sao Tome and Principe",
+        "São Tomé and Príncipe"
+      ]
+    },
+    {
+      "number": 42,
+      "name": "Senegal",
+      "aliases": [
+        "Senegal"
+      ]
+    },
+    {
+      "number": 43,
+      "name": "Seychely",
+      "aliases": [
+        "Seychelles"
+      ]
+    },
+    {
+      "number": 44,
+      "name": "Sierra Leone",
+      "aliases": [
+        "Sierra Leone"
+      ]
+    },
+    {
+      "number": 45,
+      "name": "Somálsko",
+      "aliases": [
+        "Somalia"
+      ]
+    },
+    {
+      "number": 46,
+      "name": "Jihoafrická republika",
+      "aliases": [
+        "South Africa"
+      ]
+    },
+    {
+      "number": 47,
+      "name": "Jižní Súdán",
+      "aliases": [
+        "South Sudan"
+      ]
+    },
+    {
+      "number": 48,
+      "name": "Súdán",
+      "aliases": [
+        "Sudan"
+      ]
+    },
+    {
+      "number": 49,
+      "name": "Tanzanie",
+      "aliases": [
+        "Tanzania",
+        "United Republic of Tanzania"
+      ]
+    },
+    {
+      "number": 50,
+      "name": "Togo",
+      "aliases": [
+        "Togo"
+      ]
+    },
+    {
+      "number": 51,
+      "name": "Tunisko",
+      "aliases": [
+        "Tunisia"
+      ]
+    },
+    {
+      "number": 52,
+      "name": "Uganda",
+      "aliases": [
+        "Uganda"
+      ]
+    },
+    {
+      "number": 53,
+      "name": "Zambie",
+      "aliases": [
+        "Zambia"
+      ]
+    },
+    {
+      "number": 54,
+      "name": "Zimbabwe",
+      "aliases": [
+        "Zimbabwe"
+      ]
+    }
+  ],
+  "title": "Státy",
+  "slug": "staty"
+}

@@ -1,0 +1,284 @@
+{
+  "id": "amerika-countries",
+  "appTitle": "Slepá mapa – státy: Amerika",
+  "subtitle": "Najdi a pojmenuj státy Amerika.",
+  "description": "Státy Amerika – procvičování na slepé mapě.",
+  "region": "Amerika",
+  "itemCount": 35,
+  "geometryType": "polygon",
+  "mapBounds": [
+    [
+      -170,
+      -58
+    ],
+    [
+      -30,
+      84
+    ]
+  ],
+  "baseMap": {
+    "hideLabels": true,
+    "hideWater": true,
+    "style": "GREY"
+  },
+  "dataSource": {
+    "url": "/geodata/amerika-countries.geojson",
+    "format": "geojson",
+    "nameField": "name",
+    "codeField": "iso3"
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "Antigua a Barbuda",
+      "aliases": [
+        "Antigua and Barbuda"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Argentina",
+      "aliases": [
+        "Argentina"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Bahamy",
+      "aliases": [
+        "Bahamas",
+        "The Bahamas"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Barbados",
+      "aliases": [
+        "Barbados"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Belize",
+      "aliases": [
+        "Belize"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Bolívie",
+      "aliases": [
+        "Bolivia",
+        "Plurinational State of Bolivia"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Brazílie",
+      "aliases": [
+        "Brazil"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Kanada",
+      "aliases": [
+        "Canada"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Chile",
+      "aliases": [
+        "Chile"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Kolumbie",
+      "aliases": [
+        "Colombia"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Kostarika",
+      "aliases": [
+        "Costa Rica"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Kuba",
+      "aliases": [
+        "Cuba"
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Dominika",
+      "aliases": [
+        "Dominica"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Dominikánská republika",
+      "aliases": [
+        "Dominican Republic"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Ekvádor",
+      "aliases": [
+        "Ecuador"
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Salvador",
+      "aliases": [
+        "El Salvador"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Grenada",
+      "aliases": [
+        "Grenada"
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Guatemala",
+      "aliases": [
+        "Guatemala"
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Guyana",
+      "aliases": [
+        "Guyana"
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Haiti",
+      "aliases": [
+        "Haiti"
+      ]
+    },
+    {
+      "number": 21,
+      "name": "Honduras",
+      "aliases": [
+        "Honduras"
+      ]
+    },
+    {
+      "number": 22,
+      "name": "Jamajka",
+      "aliases": [
+        "Jamaica"
+      ]
+    },
+    {
+      "number": 23,
+      "name": "Mexiko",
+      "aliases": [
+        "Mexico"
+      ]
+    },
+    {
+      "number": 24,
+      "name": "Nikaragua",
+      "aliases": [
+        "Nicaragua"
+      ]
+    },
+    {
+      "number": 25,
+      "name": "Panama",
+      "aliases": [
+        "Panama"
+      ]
+    },
+    {
+      "number": 26,
+      "name": "Paraguay",
+      "aliases": [
+        "Paraguay"
+      ]
+    },
+    {
+      "number": 27,
+      "name": "Peru",
+      "aliases": [
+        "Peru"
+      ]
+    },
+    {
+      "number": 28,
+      "name": "Svatý Kryštof a Nevis",
+      "aliases": [
+        "Saint Kitts and Nevis"
+      ]
+    },
+    {
+      "number": 29,
+      "name": "Svatá Lucie",
+      "aliases": [
+        "Saint Lucia"
+      ]
+    },
+    {
+      "number": 30,
+      "name": "Svatý Vincenc a Grenadiny",
+      "aliases": [
+        "Saint Vincent and the Grenadines"
+      ]
+    },
+    {
+      "number": 31,
+      "name": "Surinam",
+      "aliases": [
+        "Suriname"
+      ]
+    },
+    {
+      "number": 32,
+      "name": "Trinidad a Tobago",
+      "aliases": [
+        "Trinidad and Tobago"
+      ]
+    },
+    {
+      "number": 33,
+      "name": "Spojené státy americké",
+      "aliases": [
+        "United States",
+        "United States of America",
+        "USA"
+      ]
+    },
+    {
+      "number": 34,
+      "name": "Uruguay",
+      "aliases": [
+        "Uruguay"
+      ]
+    },
+    {
+      "number": 35,
+      "name": "Venezuela",
+      "aliases": [
+        "Venezuela",
+        "Venezuela, Bolivarian Republic of"
+      ]
+    }
+  ],
+  "title": "Státy",
+  "slug": "staty"
+}

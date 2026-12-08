@@ -1,0 +1,92 @@
+{
+  "id": "world-oceans",
+  "appTitle": "Slepá mapa světa – oceány",
+  "subtitle": "Najdi a pojmenuj pět světových oceánů.",
+  "description": "5 oceánů – procvičování na slepé mapě.",
+  "region": "Svět",
+  "itemCount": 5,
+  "geometryType": "polygon",
+  "previewColors": {
+    "ocean": "#55a8d1"
+  },
+  "baseColors": {
+    "mountains": "#55a8d1",
+    "water": "#55a8d1",
+    "lowlands": "#55a8d1"
+  },
+  "baseMap": {
+    "hideLabels": true,
+    "hideWater": true,
+    "style": "GREY"
+  },
+  "dataSource": {
+    "url": "https://services.arcgis.com/bDAhvQYMG4WL8O5o/ArcGIS/rest/services/World_Ocean_Boundaries/FeatureServer/0/query",
+    "nameField": "name",
+    "idField": "FID",
+    "params": {
+      "where": "1=1",
+      "outFields": "FID,name"
+    }
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "Tichý oceán",
+      "category": "ocean",
+      "aliases": [
+        "Pacific Ocean",
+        "North Pacific Ocean",
+        "South Pacific Ocean"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Atlantský oceán",
+      "category": "ocean",
+      "aliases": [
+        "Atlantic Ocean",
+        "North Atlantic Ocean",
+        "South Atlantic Ocean"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Indický oceán",
+      "category": "ocean",
+      "aliases": [
+        "Indian Ocean"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Severní ledový oceán",
+      "category": "ocean",
+      "aliases": [
+        "Arctic Ocean"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Jižní oceán",
+      "category": "ocean",
+      "aliases": [
+        "Southern Ocean"
+      ]
+    }
+  ],
+  "map": {
+    "bounds": [
+      [
+        -180,
+        -85
+      ],
+      [
+        180,
+        85
+      ]
+    ],
+    "padding": 24
+  },
+  "title": "Oceány",
+  "slug": "oceany"
+}

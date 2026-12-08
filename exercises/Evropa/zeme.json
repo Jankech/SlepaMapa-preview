@@ -1,0 +1,356 @@
+{
+  "id": "evropa-countries",
+  "appTitle": "Slepá mapa – státy: Evropa",
+  "subtitle": "Najdi a pojmenuj státy Evropa.",
+  "description": "Státy Evropa – procvičování na slepé mapě.",
+  "region": "Evropa",
+  "itemCount": 45,
+  "geometryType": "polygon",
+  "mapBounds": [
+    [
+      -25,
+      34
+    ],
+    [
+      45,
+      72
+    ]
+  ],
+  "baseMap": {
+    "hideLabels": true,
+    "hideWater": true,
+    "style": "GREY"
+  },
+  "dataSource": {
+    "url": "/geodata/evropa-countries.geojson",
+    "format": "geojson",
+    "nameField": "name",
+    "codeField": "iso3"
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "Albánie",
+      "aliases": [
+        "Albania"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Andorra",
+      "aliases": [
+        "Andorra"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Rakousko",
+      "aliases": [
+        "Austria"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Bělorusko",
+      "aliases": [
+        "Belarus"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Belgie",
+      "aliases": [
+        "Belgium"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Bosna a Hercegovina",
+      "aliases": [
+        "Bosnia and Herzegovina"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Bulharsko",
+      "aliases": [
+        "Bulgaria"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Chorvatsko",
+      "aliases": [
+        "Croatia"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Česko",
+      "aliases": [
+        "Czechia",
+        "Czech Republic"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Dánsko",
+      "aliases": [
+        "Denmark"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Estonsko",
+      "aliases": [
+        "Estonia"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Finsko",
+      "aliases": [
+        "Finland"
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Francie",
+      "aliases": [
+        "France"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Německo",
+      "aliases": [
+        "Germany"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Řecko",
+      "aliases": [
+        "Greece"
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Maďarsko",
+      "aliases": [
+        "Hungary"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Island",
+      "aliases": [
+        "Iceland"
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Irsko",
+      "aliases": [
+        "Ireland"
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Itálie",
+      "aliases": [
+        "Italy"
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Kosovo",
+      "aliases": [
+        "Kosovo"
+      ]
+    },
+    {
+      "number": 21,
+      "name": "Lotyšsko",
+      "aliases": [
+        "Latvia"
+      ]
+    },
+    {
+      "number": 22,
+      "name": "Lichtenštejnsko",
+      "aliases": [
+        "Liechtenstein"
+      ]
+    },
+    {
+      "number": 23,
+      "name": "Litva",
+      "aliases": [
+        "Lithuania"
+      ]
+    },
+    {
+      "number": 24,
+      "name": "Lucembursko",
+      "aliases": [
+        "Luxembourg"
+      ]
+    },
+    {
+      "number": 25,
+      "name": "Malta",
+      "aliases": [
+        "Malta"
+      ]
+    },
+    {
+      "number": 26,
+      "name": "Moldavsko",
+      "aliases": [
+        "Moldova",
+        "Republic of Moldova"
+      ]
+    },
+    {
+      "number": 27,
+      "name": "Monako",
+      "aliases": [
+        "Monaco"
+      ]
+    },
+    {
+      "number": 28,
+      "name": "Černá Hora",
+      "aliases": [
+        "Montenegro"
+      ]
+    },
+    {
+      "number": 29,
+      "name": "Nizozemsko",
+      "aliases": [
+        "Netherlands"
+      ]
+    },
+    {
+      "number": 30,
+      "name": "Severní Makedonie",
+      "aliases": [
+        "North Macedonia"
+      ]
+    },
+    {
+      "number": 31,
+      "name": "Norsko",
+      "aliases": [
+        "Norway"
+      ]
+    },
+    {
+      "number": 32,
+      "name": "Polsko",
+      "aliases": [
+        "Poland"
+      ]
+    },
+    {
+      "number": 33,
+      "name": "Portugalsko",
+      "aliases": [
+        "Portugal"
+      ]
+    },
+    {
+      "number": 34,
+      "name": "Rumunsko",
+      "aliases": [
+        "Romania"
+      ]
+    },
+    {
+      "number": 35,
+      "name": "Rusko",
+      "aliases": [
+        "Russia",
+        "Russian Federation"
+      ]
+    },
+    {
+      "number": 36,
+      "name": "San Marino",
+      "aliases": [
+        "San Marino"
+      ]
+    },
+    {
+      "number": 37,
+      "name": "Srbsko",
+      "aliases": [
+        "Serbia",
+        "Republic of Serbia"
+      ]
+    },
+    {
+      "number": 38,
+      "name": "Slovensko",
+      "aliases": [
+        "Slovakia"
+      ]
+    },
+    {
+      "number": 39,
+      "name": "Slovinsko",
+      "aliases": [
+        "Slovenia"
+      ]
+    },
+    {
+      "number": 40,
+      "name": "Španělsko",
+      "aliases": [
+        "Spain"
+      ]
+    },
+    {
+      "number": 41,
+      "name": "Švédsko",
+      "aliases": [
+        "Sweden"
+      ]
+    },
+    {
+      "number": 42,
+      "name": "Švýcarsko",
+      "aliases": [
+        "Switzerland"
+      ]
+    },
+    {
+      "number": 43,
+      "name": "Ukrajina",
+      "aliases": [
+        "Ukraine"
+      ]
+    },
+    {
+      "number": 44,
+      "name": "Spojené království",
+      "aliases": [
+        "United Kingdom",
+        "UK",
+        "Great Britain"
+      ]
+    },
+    {
+      "number": 45,
+      "name": "Vatikán",
+      "aliases": [
+        "Vatican City",
+        "Vatican"
+      ]
+    }
+  ],
+  "title": "Státy",
+  "slug": "staty"
+}

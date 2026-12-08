@@ -1,0 +1,36 @@
+name: Download Slovak river geometry
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - 'scripts/download-slovakia-rivers.mjs'
+      - '.github/workflows/download-slovakia-rivers.yml'
+      - 'exercises/Slovensko/rieky.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: slovakia-rivers-develop
+  cancel-in-progress: false
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+          persist-credentials: true
+      - name: Download and prepare local GeoJSON
+        run: node scripts/download-slovakia-rivers.mjs
+      - name: Commit local river geometry
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add geodata/slovakia-rivers.geojson
+          if git diff --cached --quiet; then
+            echo "River GeoJSON is already up to date."
+          else
+            git commit -m "Add local Slovakia river geometry"
+            git push origin HEAD:develop
+          fi

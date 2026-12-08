@@ -1,0 +1,66 @@
+name: Build exercise catalog
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - "exercises/**/*.json"
+      - "scripts/build-exercise-catalog.py"
+      - "index.html"
+      - "templates/**"
+      - "assets/**"
+      - ".github/workflows/build-exercise-catalog.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: exercise-catalog-develop
+  cancel-in-progress: false
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate build scripts
+        run: |
+          python -c "import ast; ast.parse(open('scripts/build-exercise-catalog.py', encoding='utf-8').read())"
+          node --check assets/app.js
+          node --check assets/catalog.js
+          node --check analytics.js
+          node --check leaderboard.js
+          node --check worker/src/index.js
+          node --check scripts/download-slovakia-rivers.mjs
+          for file in scripts/*.py; do
+            python -c "import ast,sys; ast.parse(open(sys.argv[1], encoding='utf-8').read())" "$file"
+          done
+      - name: Generate and commit catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin develop
+            git reset --hard origin/develop
+            python scripts/build-exercise-catalog.py
+            git add -A
+            # A second consecutive build must not modify any generated output.
+            python scripts/build-exercise-catalog.py
+            git diff --exit-code
+            git add -A
+            if git diff --cached --quiet; then
+              echo "Catalog is already up to date."
+              exit 0
+            fi
+            git commit -m "Build exercise catalog [skip ci]"
+            if git push origin develop; then
+              exit 0
+            fi
+            echo "Concurrent develop update detected; retrying from latest branch."
+          done
+          echo "Could not update catalog after three attempts."
+          exit 1

@@ -1,0 +1,129 @@
+{
+  "id": "slovakia-rivers",
+  "title": "Rieky",
+  "slug": "rieky",
+  "appTitle": "Slepá mapa Slovenska – rieky",
+  "subtitle": "Nájdi a pomenuj najvýznamnejšie rieky Slovenska.",
+  "description": "Precvičovanie významných riek Slovenska na slepej mape.",
+  "seoTitle": "Rieky Slovenska – slepá mapa online | Slepá mapa",
+  "seoH1": "Rieky Slovenska – slepá mapa",
+  "seoDescription": "Precvičte si významné rieky Slovenska na interaktívnej slepej mape. Naučte sa lokalizovať Dunaj, Váh, Hron a ďalšie rieky.",
+  "region": "Slovensko",
+  "itemCount": 23,
+  "geometryType": "line",
+  "mapBounds": [
+    [
+      16.8,
+      47.7
+    ],
+    [
+      22.6,
+      49.7
+    ]
+  ],
+  "baseMap": {
+    "hideLabels": true,
+    "hideWater": true,
+    "style": "GREY"
+  },
+  "dataSource": {
+    "url": "../../geodata/slovakia-rivers.geojson",
+    "format": "geojson",
+    "nameField": "name",
+    "idField": "objectid"
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "Dunaj"
+    },
+    {
+      "number": 2,
+      "name": "Váh"
+    },
+    {
+      "number": 3,
+      "name": "Hron"
+    },
+    {
+      "number": 4,
+      "name": "Ipeľ"
+    },
+    {
+      "number": 5,
+      "name": "Nitra"
+    },
+    {
+      "number": 6,
+      "name": "Hornád"
+    },
+    {
+      "number": 7,
+      "name": "Bodrog"
+    },
+    {
+      "number": 8,
+      "name": "Tisa"
+    },
+    {
+      "number": 9,
+      "name": "Morava"
+    },
+    {
+      "number": 10,
+      "name": "Orava"
+    },
+    {
+      "number": 11,
+      "name": "Kysuca"
+    },
+    {
+      "number": 12,
+      "name": "Poprad"
+    },
+    {
+      "number": 13,
+      "name": "Torysa"
+    },
+    {
+      "number": 14,
+      "name": "Topľa"
+    },
+    {
+      "number": 15,
+      "name": "Laborec"
+    },
+    {
+      "number": 16,
+      "name": "Ondava"
+    },
+    {
+      "number": 17,
+      "name": "Slaná"
+    },
+    {
+      "number": 18,
+      "name": "Rimava"
+    },
+    {
+      "number": 19,
+      "name": "Turiec"
+    },
+    {
+      "number": 20,
+      "name": "Myjava"
+    },
+    {
+      "number": 21,
+      "name": "Belá"
+    },
+    {
+      "number": 22,
+      "name": "Čierny Váh"
+    },
+    {
+      "number": 23,
+      "name": "Biely Váh"
+    }
+  ]
+}

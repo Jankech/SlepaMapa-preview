@@ -1,0 +1,123 @@
+{
+  "id": "world-continents",
+  "appTitle": "Slepá mapa světa – kontinenty",
+  "subtitle": "Najdi a pojmenuj kontinenty a Austrálii na mapě světa.",
+  "description": "Kontinenty – procvičování na přehledové mapě celého světa.",
+  "region": "Svět",
+  "itemCount": 8,
+  "geometryType": "polygon",
+  "previewColors": {
+    "continent": "#8eb6d5"
+  },
+  "baseColors": {
+    "mountains": "#8eb6d5",
+    "water": "#8eb6d5",
+    "lowlands": "#8eb6d5"
+  },
+  "baseMap": {
+    "hideLabels": true,
+    "hideWater": true,
+    "style": "GREY"
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "Severní Amerika",
+      "category": "continent",
+      "aliases": [
+        "North America"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Jižní Amerika",
+      "category": "continent",
+      "aliases": [
+        "South America"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Evropa",
+      "category": "continent",
+      "aliases": [
+        "Europe"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Afrika",
+      "category": "continent",
+      "aliases": [
+        "Africa"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Asie",
+      "category": "continent",
+      "aliases": [
+        "Asia"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Oceánie",
+      "category": "continent",
+      "aliases": [
+        "Oceania"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Austrálie",
+      "category": "continent",
+      "aliases": [
+        "Australia"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Antarktida",
+      "category": "continent",
+      "aliases": [
+        "Antarctica"
+      ]
+    }
+  ],
+  "map": {
+    "bounds": [
+      [
+        -180,
+        -85
+      ],
+      [
+        180,
+        85
+      ]
+    ],
+    "padding": 24
+  },
+  "dataSources": [
+    {
+      "url": "https://services1.arcgis.com/7uJv7I3kgh2y7Pe0/ArcGIS/rest/services/Map_ARG_WFL1/FeatureServer/1/query",
+      "nameField": "CONTINENT",
+      "idField": "OBJECTID",
+      "params": {
+        "where": "1=1",
+        "outFields": "OBJECTID,CONTINENT"
+      }
+    },
+    {
+      "url": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/ArcGIS/rest/services/World_Countries/FeatureServer/0/query",
+      "nameField": "COUNTRY",
+      "idField": "OBJECTID",
+      "params": {
+        "where": "COUNTRY = 'Australia'",
+        "outFields": "OBJECTID,COUNTRY"
+      }
+    }
+  ],
+  "title": "Kontinenty",
+  "slug": "kontinenty"
+}

@@ -1,0 +1,11 @@
+GSHHG 2.3.7 — Caribbean coastline data
+
+Source: Global Self-consistent Hierarchical High-resolution Geography (GSHHG), version 2.3.7, released 15 June 2017.
+Original source: https://www.soest.hawaii.edu/pwessel/gshhg/
+Package: gshhg-shp-2.3.7.zip
+Source data: GSHHS_f_L1 shapefile (full resolution, level 1 shorelines).
+This GeoJSON is a geographically filtered and simplified subset for the SlepáMapa Caribbean Islands exercise.
+
+GSHHG is distributed under the GNU Lesser General Public License (LGPL), version 3 or later.
+The original GSHHG license grants permission to use, copy, modify, and distribute the data and documentation for any purpose, provided the copyright and permission notice are retained in supporting documentation. The GSHHG name must not be used in advertising or publicity without prior written permission. The data are provided “as is”, without warranty or support.
+The complete LGPL text is provided in COPYING.LESSERv3.

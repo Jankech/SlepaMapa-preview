@@ -1,0 +1,60 @@
+{
+  "id": "example-region",
+  "appTitle": "Slepá mapa – název cvičení",
+  "subtitle": "Krátký pokyn pro procvičování.",
+  "description": "Popis cvičení v seznamu.",
+  "region": "Svět / Evropa / Afrika / Česká republika",
+  "itemCount": 2,
+  "geometryType": "polygon",
+  "map": {
+    "bounds": [
+      [
+        5,
+        45
+      ],
+      [
+        25,
+        55
+      ]
+    ],
+    "padding": 35
+  },
+  "baseMap": {
+    "style": "GREY",
+    "hideLabels": true,
+    "hideWater": true
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "První oblast",
+      "aliases": [
+        "First area"
+      ],
+      "matchBounds": [
+        5,
+        45,
+        25,
+        55
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Druhá oblast",
+      "aliases": [
+        "Second area"
+      ]
+    }
+  ],
+  "dataSources": [
+    {
+      "url": "https://example.org/arcgis/rest/services/Example/FeatureServer/0/query",
+      "nameField": "NAME",
+      "idField": "OBJECTID",
+      "params": {
+        "where": "1=1",
+        "outFields": "OBJECTID,NAME"
+      }
+    }
+  ]
+}

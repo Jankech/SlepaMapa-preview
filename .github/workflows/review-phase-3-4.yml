@@ -1,0 +1,95 @@
+name: Review Phase 3–4 checks
+
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - "scripts/**"
+      - "geodata/**"
+      - "exercises/**"
+      - "worker/**"
+      - "tests/**"
+      - ".github/workflows/review-phase-3-4.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-phase-3-4-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  geodata:
+    name: Geodata validation and optimization preview
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install geometry dependency
+        run: python -m pip install "shapely==2.2.0"
+      - name: Compile geodata tools
+        run: python -m py_compile scripts/*.py
+      - name: Run geodata helper tests
+        run: python -m unittest discover -s tests
+      - name: Validate downloaded data and exercise coverage
+        run: python scripts/validate_geodata.py
+      - name: Generate optimization candidates (source data is untouched)
+        run: python scripts/optimize_geojson.py --input-dir geodata --output-dir geodata-preview/optimized --original-dir geodata-preview/original --report geodata-preview/report.json --tolerance 0.00005 --precision 5
+      - name: Upload per-file size, geometry and visual comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geodata-optimization-preview
+          path: geodata-preview/
+          if-no-files-found: warn
+          retention-days: 14
+
+  worker:
+    name: Worker syntax and deployment-boundary checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Worker JavaScript syntax
+        run: node --check worker/src/index.js
+      - name: Run Worker security and request-protection tests
+        working-directory: worker
+        run: npm test
+      - name: Validate Wrangler production config
+        working-directory: worker
+        run: npx --yes wrangler@latest deploy --dry-run
+      - name: Verify Preview isolation config (placeholder or provisioned values)
+        working-directory: worker
+        run: |
+          python - <<'PY'
+          import re
+          import tomllib
+          from pathlib import Path
+
+          config = tomllib.loads(Path("wrangler.toml").read_text(encoding="utf-8"))
+          preview = config["env"]["preview"]
+          production_kv = config["kv_namespaces"][0]["id"]
+          preview_kv = preview["kv_namespaces"][0]["id"]
+          assert config["name"] != preview["name"], "Preview must use a separate Worker name"
+          assert preview_kv != production_kv, "Preview must never share production KV"
+          assert preview_kv == "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID" or re.fullmatch(r"[0-9a-fA-F]{32}", preview_kv), "Preview KV ID must be provisioned or remain an explicit placeholder"
+          production_origin = config.get("vars", {}).get("ALLOWED_ORIGINS", "")
+          preview_origin = preview.get("vars", {}).get("ALLOWED_ORIGINS", "")
+          assert preview_origin.startswith("https://") and preview_origin != production_origin, "Preview needs its own HTTPS origin"
+          production_limits = {str(item["namespace_id"]) for item in config.get("ratelimits", [])}
+          preview_limits = {str(item["namespace_id"]) for item in preview.get("ratelimits", [])}
+          assert preview_limits and production_limits.isdisjoint(preview_limits), "Preview rate-limit namespace must be separate"
+          PY
+      - name: Verify production deployment is main-only
+        shell: bash
+        run: |
+          grep -A5 '^  push:' .github/workflows/deploy-worker.yml | grep -q '      - main'
+          ! grep -q '      - develop' .github/workflows/deploy-worker.yml

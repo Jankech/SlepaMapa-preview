@@ -1,0 +1,32 @@
+name: Worker tests
+
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - "worker/**"
+      - ".github/workflows/test-worker.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "worker/**"
+      - ".github/workflows/test-worker.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Worker tests
+        working-directory: worker
+        run: npm test

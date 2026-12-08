@@ -1,0 +1,229 @@
+{
+  "id": "caribbean-islands",
+  "title": "Karibské ostrovy",
+  "slug": "karibske-ostrovy",
+  "appTitle": "Slepá mapa Karibiku – ostrovy",
+  "subtitle": "Najdi a pojmenuj hlavní ostrovy Karibiku.",
+  "description": "Procvičte si hlavní ostrovy Karibiku na interaktivní slepé mapě.",
+  "region": "Amerika",
+  "itemCount": 27,
+  "geometryType": "polygon",
+  "map": {
+    "bounds": [
+      [
+        -85,
+        8
+      ],
+      [
+        -58,
+        28
+      ]
+    ],
+    "padding": 36
+  },
+  "baseMap": {
+    "hideLabels": true,
+    "hideWater": false,
+    "style": "GREY"
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "Kuba",
+      "aliases": [
+        "Cuba"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Hispaniola",
+      "aliases": [
+        "Hispaniola"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Jamajka",
+      "aliases": [
+        "Jamaica"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Portoriko",
+      "aliases": [
+        "Puerto Rico"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Bahamy",
+      "aliases": [
+        "The Bahamas"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Kajmanské ostrovy",
+      "aliases": [
+        "Cayman Islands"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Turks a Caicos",
+      "aliases": [
+        "Turks and Caicos Islands"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Panenské ostrovy",
+      "aliases": [
+        "Virgin Islands"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Anguilla",
+      "aliases": [
+        "Anguilla"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Svatý Martin",
+      "aliases": [
+        "Saint Martin"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Svatý Bartoloměj",
+      "aliases": [
+        "Saint Barthélemy"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Svatý Kryštof",
+      "aliases": [
+        "Saint Kitts"
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Nevis",
+      "aliases": [
+        "Nevis"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Antigua",
+      "aliases": [
+        "Antigua"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Barbuda",
+      "aliases": [
+        "Barbuda"
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Guadeloupe",
+      "aliases": [
+        "Guadeloupe"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Dominika",
+      "aliases": [
+        "Dominica"
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Martinik",
+      "aliases": [
+        "Martinique"
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Svatá Lucie",
+      "aliases": [
+        "Saint Lucia"
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Svatý Vincenc",
+      "aliases": [
+        "Saint Vincent"
+      ]
+    },
+    {
+      "number": 21,
+      "name": "Grenadiny",
+      "aliases": [
+        "Grenadines"
+      ]
+    },
+    {
+      "number": 22,
+      "name": "Grenada",
+      "aliases": [
+        "Grenada"
+      ]
+    },
+    {
+      "number": 23,
+      "name": "Aruba",
+      "aliases": [
+        "Aruba"
+      ]
+    },
+    {
+      "number": 24,
+      "name": "Curaçao",
+      "aliases": [
+        "Curaçao"
+      ]
+    },
+    {
+      "number": 25,
+      "name": "Bonaire",
+      "aliases": [
+        "Bonaire"
+      ]
+    },
+    {
+      "number": 26,
+      "name": "Trinidad",
+      "aliases": [
+        "Trinidad"
+      ]
+    },
+    {
+      "number": 27,
+      "name": "Tobago",
+      "aliases": [
+        "Tobago"
+      ]
+    }
+  ],
+  "seoTitle": "Karibské ostrovy – slepá mapa online | Slepá mapa",
+  "seoH1": "Karibské ostrovy – slepá mapa",
+  "dataSources": [
+    {
+      "url": "/geodata/caribbean-islands-gshhg-2.3.7.geojson",
+      "format": "geojson",
+      "nameField": "name"
+    }
+  ]
+}

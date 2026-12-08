@@ -1,0 +1,345 @@
+{
+  "id": "czech-districts",
+  "title": "Okresy",
+  "slug": "okresy",
+  "appTitle": "Slepá mapa ČR – okresy",
+  "subtitle": "Najdi a pojmenuj všech 77 okresů České republiky včetně Prahy.",
+  "description": "Procvičování všech 77 okresů České republiky včetně hlavního města Prahy.",
+  "seoTitle": "Okresy České republiky – slepá mapa online | Slepá mapa",
+  "seoH1": "Okresy České republiky – slepá mapa",
+  "seoDescription": "Procvičte si všech 77 okresů České republiky včetně Prahy na interaktivní slepé mapě.",
+  "region": "Česká republika",
+  "itemCount": 77,
+  "geometryType": "polygon",
+  "mapBounds": [
+    [
+      12,
+      48.4
+    ],
+    [
+      18.9,
+      51.2
+    ]
+  ],
+  "dataSource": {
+    "url": "/geodata/cesko-okresy-1.geojson",
+    "nameField": "NAZEV_LAU1",
+    "idField": "OBJECTID",
+    "params": {
+      "where": "1=1",
+      "outFields": "OBJECTID,KOD_LAU1,NAZEV_LAU1"
+    },
+    "sourceUrl": "https://ags.vuv.cz/arcgis/rest/services/vyhledavani/vyhledavani/MapServer/3/query",
+    "format": "geojson"
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "Benešov"
+    },
+    {
+      "number": 2,
+      "name": "Beroun"
+    },
+    {
+      "number": 3,
+      "name": "Blansko"
+    },
+    {
+      "number": 4,
+      "name": "Brno-město"
+    },
+    {
+      "number": 5,
+      "name": "Brno-venkov"
+    },
+    {
+      "number": 6,
+      "name": "Bruntál"
+    },
+    {
+      "number": 7,
+      "name": "Břeclav"
+    },
+    {
+      "number": 8,
+      "name": "Česká Lípa"
+    },
+    {
+      "number": 9,
+      "name": "České Budějovice"
+    },
+    {
+      "number": 10,
+      "name": "Český Krumlov"
+    },
+    {
+      "number": 11,
+      "name": "Děčín"
+    },
+    {
+      "number": 12,
+      "name": "Domažlice"
+    },
+    {
+      "number": 13,
+      "name": "Frýdek-Místek"
+    },
+    {
+      "number": 14,
+      "name": "Havlíčkův Brod"
+    },
+    {
+      "number": 15,
+      "name": "Hodonín"
+    },
+    {
+      "number": 16,
+      "name": "Hradec Králové"
+    },
+    {
+      "number": 17,
+      "name": "Cheb"
+    },
+    {
+      "number": 18,
+      "name": "Chomutov"
+    },
+    {
+      "number": 19,
+      "name": "Chrudim"
+    },
+    {
+      "number": 20,
+      "name": "Jablonec nad Nisou"
+    },
+    {
+      "number": 21,
+      "name": "Jeseník"
+    },
+    {
+      "number": 22,
+      "name": "Jičín"
+    },
+    {
+      "number": 23,
+      "name": "Jihlava"
+    },
+    {
+      "number": 24,
+      "name": "Jindřichův Hradec"
+    },
+    {
+      "number": 25,
+      "name": "Karlovy Vary"
+    },
+    {
+      "number": 26,
+      "name": "Karviná"
+    },
+    {
+      "number": 27,
+      "name": "Kladno"
+    },
+    {
+      "number": 28,
+      "name": "Klatovy"
+    },
+    {
+      "number": 29,
+      "name": "Kolín"
+    },
+    {
+      "number": 30,
+      "name": "Kroměříž"
+    },
+    {
+      "number": 31,
+      "name": "Kutná Hora"
+    },
+    {
+      "number": 32,
+      "name": "Liberec"
+    },
+    {
+      "number": 33,
+      "name": "Litoměřice"
+    },
+    {
+      "number": 34,
+      "name": "Louny"
+    },
+    {
+      "number": 35,
+      "name": "Mělník"
+    },
+    {
+      "number": 36,
+      "name": "Mladá Boleslav"
+    },
+    {
+      "number": 37,
+      "name": "Most"
+    },
+    {
+      "number": 38,
+      "name": "Náchod"
+    },
+    {
+      "number": 39,
+      "name": "Nový Jičín"
+    },
+    {
+      "number": 40,
+      "name": "Nymburk"
+    },
+    {
+      "number": 41,
+      "name": "Olomouc"
+    },
+    {
+      "number": 42,
+      "name": "Opava"
+    },
+    {
+      "number": 43,
+      "name": "Ostrava-město"
+    },
+    {
+      "number": 44,
+      "name": "Pardubice"
+    },
+    {
+      "number": 45,
+      "name": "Pelhřimov"
+    },
+    {
+      "number": 46,
+      "name": "Písek"
+    },
+    {
+      "number": 47,
+      "name": "Plzeň-jih"
+    },
+    {
+      "number": 48,
+      "name": "Plzeň-město"
+    },
+    {
+      "number": 49,
+      "name": "Plzeň-sever"
+    },
+    {
+      "number": 50,
+      "name": "Praha"
+    },
+    {
+      "number": 51,
+      "name": "Praha-východ"
+    },
+    {
+      "number": 52,
+      "name": "Praha-západ"
+    },
+    {
+      "number": 53,
+      "name": "Prachatice"
+    },
+    {
+      "number": 54,
+      "name": "Prostějov"
+    },
+    {
+      "number": 55,
+      "name": "Přerov"
+    },
+    {
+      "number": 56,
+      "name": "Příbram"
+    },
+    {
+      "number": 57,
+      "name": "Rakovník"
+    },
+    {
+      "number": 58,
+      "name": "Rokycany"
+    },
+    {
+      "number": 59,
+      "name": "Rychnov nad Kněžnou"
+    },
+    {
+      "number": 60,
+      "name": "Semily"
+    },
+    {
+      "number": 61,
+      "name": "Sokolov"
+    },
+    {
+      "number": 62,
+      "name": "Strakonice"
+    },
+    {
+      "number": 63,
+      "name": "Svitavy"
+    },
+    {
+      "number": 64,
+      "name": "Šumperk"
+    },
+    {
+      "number": 65,
+      "name": "Tábor"
+    },
+    {
+      "number": 66,
+      "name": "Tachov"
+    },
+    {
+      "number": 67,
+      "name": "Teplice"
+    },
+    {
+      "number": 68,
+      "name": "Třebíč"
+    },
+    {
+      "number": 69,
+      "name": "Trutnov"
+    },
+    {
+      "number": 70,
+      "name": "Uherské Hradiště"
+    },
+    {
+      "number": 71,
+      "name": "Ústí nad Labem"
+    },
+    {
+      "number": 72,
+      "name": "Ústí nad Orlicí"
+    },
+    {
+      "number": 73,
+      "name": "Vsetín"
+    },
+    {
+      "number": 74,
+      "name": "Vyškov"
+    },
+    {
+      "number": 75,
+      "name": "Zlín"
+    },
+    {
+      "number": 76,
+      "name": "Znojmo"
+    },
+    {
+      "number": 77,
+      "name": "Žďár nad Sázavou"
+    }
+  ]
+}

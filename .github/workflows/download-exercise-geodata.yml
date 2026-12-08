@@ -1,0 +1,55 @@
+name: Download and localize exercise geodata
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - "exercises/Cesko/regions.json"
+      - "exercises/Cesko/rivers.json"
+      - "exercises/Cesko/okresy.json"
+      - "scripts/geodata_common.py"
+      - "scripts/validate_geodata.py"
+      - "scripts/download-exercise-geodata.py"
+      - "scripts/localize-czech-rivers.py"
+      - "scripts/localize-czech-districts.py"
+      - ".github/workflows/download-exercise-geodata.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exercise-geodata-develop
+  cancel-in-progress: false
+
+jobs:
+  geodata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Download and validate remote sources
+        run: |
+          python -c "import ast; ast.parse(open('scripts/download-exercise-geodata.py', encoding='utf-8').read())"
+          python -c "import ast; ast.parse(open('scripts/localize-czech-rivers.py', encoding='utf-8').read())"
+          python -c "import ast; ast.parse(open('scripts/localize-czech-districts.py', encoding='utf-8').read())"
+          python scripts/download-exercise-geodata.py
+          python scripts/localize-czech-rivers.py
+          python scripts/localize-czech-districts.py
+          python scripts/validate_geodata.py
+      - name: Commit local GeoJSON and updated exercise configs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "All exercise data sources are already local."
+            exit 0
+          fi
+          git add geodata exercises
+          git commit -m "Localize exercise geodata"
+          git push origin HEAD:develop
