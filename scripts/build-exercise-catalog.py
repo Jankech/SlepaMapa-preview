@@ -2,6 +2,7 @@
 """Build a deterministic crawlable catalog and one static page per exercise."""
 import json
 import re
+import subprocess
 import unicodedata
 from html import escape
 from pathlib import Path
@@ -22,6 +23,20 @@ def slugify(value):
 
 def text(value):
     return escape(str(value or ""), quote=True)
+
+def created_at(path, config):
+    """Use the original Git add timestamp, not later edits to an exercise."""
+    try:
+        result = subprocess.run(
+            ["git", "log", "--follow", "--diff-filter=A", "--format=%aI", "--", path.relative_to(ROOT).as_posix()],
+            cwd=ROOT, check=True, capture_output=True, text=True,
+        )
+        dates = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+        if dates:
+            return dates[-1]
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return config.get("createdAt") or None
 
 def replace_div_contents(source, div_id, replacement):
     marker = re.search(r'<div\b[^>]*\bid=["\']' + re.escape(div_id) + r'["\'][^>]*>', source)
@@ -82,6 +97,7 @@ def build():
             "description": description, "seoTitle": seo_title, "seoH1": seo_h1,
             "seoDescription": description, "recommendedGrade": config.get("recommendedGrade"),
             "region": region, "itemCount": config.get("itemCount", len(config.get("items", []))),
+            "createdAt": created_at(path, config),
         })
 
     rank = {name:i for i,name in enumerate(ORDER)}
