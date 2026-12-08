@@ -20,7 +20,8 @@
     if (group.querySelector(".is-" + type)) return;
     const badge = document.createElement("span");
     badge.className = "exercise-card-badge is-" + type;
-    badge.textContent = label;
+    badge.textContent = type === "hot" ? "🔥" : "✨";
+    badge.title = label;
     badge.setAttribute("aria-label", type === "hot" ? "Oblíbené cvičení" : "Nové cvičení");
     group.append(badge);
   }

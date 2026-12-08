@@ -62,7 +62,7 @@ jobs:
 
               # Rewrite quoted root-relative URLs and fetch()/url() path literals.
               text = re.sub(
-                  r"""(?P<q>["'])/(?!/)(?P<path>(?:assets|exercises|geodata|favicon\.svg|admin\.html|pozadej-o-mapu|api(?:/|\.)|analytics(?:/|\.)|leaderboard(?:/|\.)|cesko|slovensko|evropa|afrika|asie|amerika|svet)(?:[^"']*))(?P=q)""",
+                  r"""(?P<q>["'])/(?!/)(?P<path>(?:assets|exercises|geodata|favicon\.svg|admin\.html|pozadej-o-mapu|api(?:/|\.)|analytics(?:/|\.)|analytics-config\.js|leaderboard(?:/|\.)|cesko|slovensko|evropa|afrika|asie|amerika|svet)(?:[^"']*))(?P=q)""",
                   lambda m: m.group("q") + base + "/" + m.group("path") + m.group("q"),
                   text,
               )
