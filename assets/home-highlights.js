@@ -32,7 +32,7 @@
       if (!catalogResponse.ok) throw new Error("Catalog unavailable");
       const catalog = await catalogResponse.json();
       const items = catalog.exercises || [];
-      const byId = new Map(items.map(item => [item.id, item]));
+      const byFile = new Map(items.map(item => [item.file, item]));
       const newest = items.filter(item => item.createdAt && item.url)
         .sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,5);
       newestList.replaceChildren(...newest.map(makeTile));
@@ -43,7 +43,7 @@
       for (const day of summary?.daily || []) for (const exercise of day.exercises || []) {
         counts.set(exercise.exercise_id, (counts.get(exercise.exercise_id) || 0) + (Number(exercise.sessions) || 0));
       }
-      const hot = [...counts.entries()].map(([id,sessions]) => ({item:byId.get(id),sessions}))
+      const hot = [...counts.entries()].map(([id,sessions]) => ({item:byFile.get(id),sessions}))
         .filter(row => row.item && row.sessions > 0)
         .sort((a,b) => b.sessions-a.sessions || a.item.title.localeCompare(b.item.title,"cs")).slice(0,5);
       popularList.replaceChildren(...hot.map(row => makeTile(row.item)));
