@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: europe-rivers-develop
   cancel-in-progress: false
@@ -35,3 +36,7 @@ jobs:
             git pull --rebase origin develop
             git push origin HEAD:develop
           fi
+      - name: Refresh GitHub Pages preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sync-preview-repository.yml --ref develop
