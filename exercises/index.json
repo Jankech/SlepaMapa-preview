@@ -212,6 +212,26 @@
       "createdAt": "2026-12-02T11:05:14+01:00"
     },
     {
+      "id": "europe-lakes",
+      "title": "Jezera",
+      "appTitle": "Slepá mapa Evropy – velká jezera",
+      "file": "Evropa/jezera.json",
+      "slug": "jezera",
+      "category": "Evropa",
+      "categorySlug": "evropa",
+      "route": "/SlepaMapa-preview/evropa/jezera/",
+      "url": "/SlepaMapa-preview/evropa/jezera/",
+      "canonical": "https://slepa-mapa.cz/evropa/jezera/",
+      "description": "Procvičte si polohu Ladožského, Oněžského, Ženevského, Bodamského a dalších významných evropských jezer.",
+      "seoTitle": "Velká jezera Evropy – slepá mapa online | Slepá mapa",
+      "seoH1": "Velká jezera Evropy – slepá mapa",
+      "seoDescription": "Procvičte si polohu Ladožského, Oněžského, Ženevského, Bodamského a dalších významných evropských jezer.",
+      "recommendedGrade": null,
+      "region": "Evropa",
+      "itemCount": 10,
+      "createdAt": "2026-12-09T05:00:46+01:00"
+    },
+    {
       "id": "evropa-countries",
       "title": "Státy",
       "appTitle": "Slepá mapa – státy: Evropa",
