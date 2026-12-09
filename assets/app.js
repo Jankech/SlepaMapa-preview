@@ -292,7 +292,7 @@
   map.setPaintProperty('river-temp-fill-layer','fill-opacity',polygon?0.5:mixed?0.48:0);
   map.setFilter('river-temp-line-layer',polygon?polygonFilter:lineFilter);
   ['river-result-lines','river-result-labels','river-temp-line','river-temp-label'].forEach(id=>map.getSource(id)?.setData({type:'FeatureCollection',features:[]}));
-  setStatus('Načteno '+new Set(features.map(f=>f.properties.name)).size+' z '+rivers.length+' položek.');
+  const preciseCount=new Set(features.filter(f=>!f.properties?.approximate).map(f=>f.properties.name)).size;const approximateCount=new Set(features.filter(f=>f.properties?.approximate).map(f=>f.properties.name)).size;setStatus('Načteno '+preciseCount+' přesných z '+rivers.length+' položek.'+(approximateCount?' '+approximateCount+' s náhradní geometrií.':''));
   map.fitBounds(config.map?.bounds||config.mapBounds||[[12.0,48.4],[18.9,51.2]],{padding:config.map?.padding??35});
   randomTarget();
  }
