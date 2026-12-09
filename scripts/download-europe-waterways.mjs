@@ -94,41 +94,54 @@ async function fetchSeaVoX() {
 }
 
 async function fetchOsmLines() {
-  const wanted = [...lineItems].flatMap(name => [...(aliases.get(name) || [])]);
-  const regex = wanted.map(value => value.replaceAll('(', '\\(').replaceAll(')', '\\)')).join('|');
-  const query = '[out:json][timeout:180];(' +
-    'way["waterway"="canal"]["name"~"^(' + regex + ')$",i](-25,34,72,65);' +
-    'way["natural"="strait"]["name"~"^(' + regex + ')$",i](-25,34,72,65);' +
-    ');out tags geom;';
   const endpoints = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
-  let data = null, lastError = null;
-  for (const endpoint of endpoints) {
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {'user-agent':'SlepaMapa/1.0 (https://slepa-mapa.cz)','accept':'application/json','content-type':'application/x-www-form-urlencoded'},
-        body: new URLSearchParams({data:query}),
-        signal: AbortSignal.timeout(210000)
-      });
-      if (!response.ok) throw new Error(endpoint + ' HTTP ' + response.status + ': ' + (await response.text()).slice(0,600));
-      data = await response.json();
-      if (!Array.isArray(data.elements)) throw new Error('Invalid Overpass JSON response.');
-      console.log('OSM canal/strait ways: ' + data.elements.length + ' from ' + endpoint);
-      break;
-    } catch (error) {
-      lastError = error;
-      console.warn(String(error));
-    }
-  }
-  if (!data) throw new Error('All Overpass endpoints failed: ' + lastError);
+  const lineItemsList = items.filter(item => lineItems.has(item.name));
   const reverse = new Map();
   for (const [canonical, values] of aliases) for (const value of values) reverse.set(value,canonical);
-  for (const element of data.elements) {
-    if (element.type !== 'way' || !Array.isArray(element.geometry) || element.geometry.length < 2) continue;
-    const canonical = reverse.get(normalize(element.tags?.name));
-    if (!canonical || !lineItems.has(canonical)) continue;
-    found.get(canonical).push(element.geometry.map(point => [point.lon,point.lat]));
-  }
+  let cursor = 0;
+  const workers = Array.from({length: 3}, async () => {
+    while (cursor < lineItemsList.length) {
+      const item = lineItemsList[cursor++];
+      const names = [...(aliases.get(item.name) || [])];
+      if (!names.length) {
+        console.warn('No OSM aliases configured for ' + item.name);
+        continue;
+      }
+      const pattern = names.map(value => value.replaceAll('(', '\\(').replaceAll(')', '\\)')).join('|');
+      const tag = item.category === 'canal' ? '["waterway"="canal"]' : '["natural"="strait"]';
+      const query = '[out:json][timeout:60];way' + tag + '["name"~"(' + pattern + ')",i](-25,34,72,65);out tags geom;';
+      let lines = [], lastError = null;
+      for (const endpoint of endpoints) {
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {'user-agent':'SlepaMapa/1.0 (https://slepa-mapa.cz)','accept':'application/json','content-type':'application/x-www-form-urlencoded'},
+            body: new URLSearchParams({data:query}),
+            signal: AbortSignal.timeout(70000)
+          });
+          if (!response.ok) throw new Error(endpoint + ' HTTP ' + response.status);
+          const data = await response.json();
+          if (!Array.isArray(data.elements)) throw new Error('Invalid Overpass JSON response.');
+          lines = data.elements
+            .filter(element => element.type === 'way' && Array.isArray(element.geometry) && element.geometry.length >= 2)
+            .filter(element => reverse.get(normalize(element.tags?.name)) === item.name)
+            .map(element => element.geometry.map(point => [point.lon,point.lat]));
+          if (lines.length) break;
+          lastError = new Error('No matching named OSM ways for ' + item.name);
+        } catch (error) {
+          lastError = error;
+          console.warn(item.name + ' via ' + endpoint + ': ' + String(error));
+        }
+      }
+      if (lines.length) {
+        found.get(item.name).push(...lines);
+        console.log(item.name + ': ' + lines.length + ' OSM line segments.');
+      } else {
+        console.warn('No OSM line geometry for ' + item.name + '; configured map fallback remains available. ' + String(lastError || ''));
+      }
+    }
+  });
+  await Promise.all(workers);
 }
 
 await fetchSeaVoX();
