@@ -34,8 +34,9 @@ add('Bělomořsko-baltský průplav', ['White Sea Baltic Canal','White Sea Balti
 add('Göta kanál', ['Gota Canal','Göta Canal']);
 
 const found = new Map(items.map(item => [item.name, []]));
-const polygonItems = new Set(items.filter(item => item.category === 'sea' || item.category === 'strait').map(item => item.name));
-const lineItems = new Set(items.filter(item => item.category === 'canal').map(item => item.name));
+// Sea areas come from SeaVoX polygons; straits and canals are OSM lines.
+const polygonItems = new Set(items.filter(item => item.category === 'sea').map(item => item.name));
+const lineItems = new Set(items.filter(item => item.category !== 'sea').map(item => item.name));
 
 function collectGeometry(target, geometry) {
   if (!geometry) return;
@@ -73,13 +74,21 @@ async function fetchSeaVoX() {
 
 async function fetchOsmLines() {
   const wanted = [...lineItems].flatMap(name => [...(aliases.get(name) || [])]);
-  const regex = wanted.map(value => value.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&')).join('|');
-  const query = '[out:json][timeout:180];(way["waterway"="canal"]["name"~"^(' + regex + ')$",i](-25,34,72,65);way["natural"="strait"]["name"~"^(' + regex + ')$",i](-25,34,72,65););out tags geom;';
+  const regex = wanted.map(value => value.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')).join('|');
+  const query = '[out:json][timeout:180];(' +
+    'way["waterway"="canal"]["name"~"^(' + regex + ')$",i](-25,34,72,65);' +
+    'way["natural"="strait"]["name"~"^(' + regex + ')$",i](-25,34,72,65);' +
+    ');out tags geom;';
   const endpoints = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
   let data = null, lastError = null;
   for (const endpoint of endpoints) {
     try {
-      const response = await fetch(endpoint,{method:'POST',headers:{'user-agent':'SlepaMapa/1.0 (https://slepa-mapa.cz)','accept':'application/json','content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(210000)});
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {'user-agent':'SlepaMapa/1.0 (https://slepa-mapa.cz)','accept':'application/json','content-type':'application/x-www-form-urlencoded'},
+        body: new URLSearchParams({data:query}),
+        signal: AbortSignal.timeout(210000)
+      });
       if (!response.ok) throw new Error(endpoint + ' HTTP ' + response.status + ': ' + (await response.text()).slice(0,600));
       data = await response.json();
       if (!Array.isArray(data.elements)) throw new Error('Invalid Overpass JSON response.');
