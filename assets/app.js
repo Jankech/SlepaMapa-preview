@@ -304,7 +304,7 @@
    const layerId=(layer.id||'').toLowerCase();
    const isAppLayer=layerId.startsWith('rivers-')||layerId.startsWith('river-');
    const isWaterSource=['water_lines','water_polygons','waterway'].includes(sourceLayer);
-   const isWaterLayer=!isAppLayer&&/(^|[_-])(water|waterway|river|canal|stream)([_-]|$)/.test(layerId);
+   const isWaterLayer=!isAppLayer&&/(^|[_-])(water|waterway|river|canal|stream|sea|seas|ocean|oceans|marine|coast|coastline)([_-]|$)/.test(layerId);
    const isWaterGeometry=(isWaterSource||isWaterLayer)&&!/(label|symbol|text)/.test(layerId)&&!/(label)/.test(sourceLayer);
    const isAppLabel=layerId==='river-result-labels-layer'||layerId==='river-temp-label-layer';
    const layout=layer.layout||{};
