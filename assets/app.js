@@ -298,19 +298,32 @@
  }
  function applyBaseMapSettings(config){
   if(!map||!map.isStyleLoaded?.())return;
-  const hideLabels=!!config?.baseMap?.hideLabels,hideWater=!!config?.baseMap?.hideWater;
+  const hideLabels=!!config?.baseMap?.hideLabels;
   for(const layer of map.getStyle().layers||[]){
    const sourceLayer=(layer['source-layer']||'').toLowerCase();
    const layerId=(layer.id||'').toLowerCase();
    const isAppLayer=layerId.startsWith('rivers-')||layerId.startsWith('river-');
-   const isWater=['water_lines','water_polygons','water_label','waterway','waterway_label'].includes(sourceLayer)||
-     (!isAppLayer&&/(^|[_-])(water|waterway|river|canal|stream)([_-]|$)/.test(layerId));
+   const isWaterSource=['water_lines','water_polygons','waterway'].includes(sourceLayer);
+   const isWaterLayer=!isAppLayer&&/(^|[_-])(water|waterway|river|canal|stream)([_-]|$)/.test(layerId);
+   const isWaterGeometry=(isWaterSource||isWaterLayer)&&!/(label|symbol|text)/.test(layerId)&&!/(label)/.test(sourceLayer);
    const isAppLabel=layerId==='river-result-labels-layer'||layerId==='river-temp-label-layer';
    const layout=layer.layout||{};
    const isLabel=layer.type==='symbol'||layout['text-field']!==undefined||layout['icon-image']!==undefined;
-   if((hideLabels&&isLabel&&!isAppLabel)||(hideWater&&isWater)){
-    try{map.setLayoutProperty(layer.id,'visibility','none');}catch(e){}
-   }
+   try{
+    if(isWaterGeometry){
+     // Keep natural water visible and consistently blue at every zoom level.
+     map.setLayoutProperty(layer.id,'visibility','visible');
+     if(layer.type==='fill'){
+      map.setPaintProperty(layer.id,'fill-color','#a9dff2');
+      map.setPaintProperty(layer.id,'fill-opacity',0.95);
+     }else if(layer.type==='line'){
+      map.setPaintProperty(layer.id,'line-color','#68b9df');
+      map.setPaintProperty(layer.id,'line-opacity',1);
+     }
+    }else if(hideLabels&&isLabel&&!isAppLabel){
+     map.setLayoutProperty(layer.id,'visibility','none');
+    }
+   }catch(e){}
   }
  }
  function normalized(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('cs').replace(/[^a-z0-9]/g,'');}
