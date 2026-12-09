@@ -1,0 +1,127 @@
+import fs from 'node:fs/promises';
+
+const config = JSON.parse(await fs.readFile('exercises/Evropa/more-prulivy-pruplavy.json', 'utf8'));
+const items = config.items;
+const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const aliases = new Map();
+const add = (name, values) => aliases.set(name, new Set(values.map(normalize)));
+
+add('Severní moře', ['North Sea']);
+add('Baltské moře', ['Baltic Sea']);
+add('Norské moře', ['Norwegian Sea']);
+add('Barentsovo moře', ['Barents Sea']);
+add('Bílé moře', ['White Sea']);
+add('Irské moře', ['Irish Sea']);
+add('Středozemní moře', ['Mediterranean Sea']);
+add('Jaderské moře', ['Adriatic Sea']);
+add('Egejské moře', ['Aegean Sea']);
+add('Černé moře', ['Black Sea']);
+add('Azovské moře', ['Sea of Azov','Azov Sea']);
+add('Lamanšský průliv', ['English Channel','La Manche','Channel']);
+add('Gibraltarský průliv', ['Strait of Gibraltar','Gibraltar Strait']);
+add('Bospor', ['Bosporus','Bosphorus']);
+add('Dardanely', ['Dardanelles']);
+add('Øresund', ['Oresund','The Sound']);
+add('Skagerrak', ['Skagerrak']);
+add('Kattegat', ['Kattegat']);
+add('Messinský průliv', ['Strait of Messina','Messina Strait']);
+add('Kerčský průliv', ['Kerch Strait','Strait of Kerch']);
+add('Sicilský průliv', ['Strait of Sicily','Sicily Channel']);
+add('Kielský průplav', ['Kiel Canal','Kiel Canal (Nord-Ostsee-Kanal)','Nord-Ostsee-Kanal']);
+add('Korintský průplav', ['Corinth Canal']);
+add('Volžsko-donský průplav', ['Volga Don Canal','Volga-Don Canal']);
+add('Bělomořsko-baltský průplav', ['White Sea Baltic Canal','White Sea Baltic Waterway','Belomor Canal']);
+add('Göta kanál', ['Gota Canal','Göta Canal']);
+
+const found = new Map(items.map(item => [item.name, []]));
+const polygonItems = new Set(items.filter(item => item.category === 'sea' || item.category === 'strait').map(item => item.name));
+const lineItems = new Set(items.filter(item => item.category === 'canal').map(item => item.name));
+
+function collectGeometry(target, geometry) {
+  if (!geometry) return;
+  if (geometry.type === 'Polygon') target.push(...geometry.coordinates);
+  else if (geometry.type === 'MultiPolygon') target.push(...geometry.coordinates);
+}
+
+async function fetchSeaVoX() {
+  const url = new URL('https://geo.vliz.be/geoserver/MarineRegions/wfs');
+  url.search = new URLSearchParams({
+    service:'WFS', version:'2.0.0', request:'GetFeature',
+    typeNames:'MarineRegions:seavox_v18',
+    outputFormat:'application/json', srsName:'EPSG:4326',
+    bbox:'-25,34,65,72,EPSG:4326', count:'10000'
+  });
+  const response = await fetch(url, {headers:{'user-agent':'SlepaMapa/1.0 (https://slepa-mapa.cz)','accept':'application/json'},signal:AbortSignal.timeout(180000)});
+  if (!response.ok) throw new Error('Marine Regions SeaVoX WFS HTTP ' + response.status + ': ' + (await response.text()).slice(0,800));
+  const data = await response.json();
+  if (!Array.isArray(data.features)) throw new Error('Marine Regions SeaVoX response is not GeoJSON.');
+  let matched = 0;
+  for (const feature of data.features) {
+    if (!feature.geometry || !['Polygon','MultiPolygon'].includes(feature.geometry.type)) continue;
+    const props = feature.properties || {};
+    const names = ['sub_region','level_4','level_3','level_2','level_1','region'].map(key => props[key]).filter(Boolean).map(normalize);
+    for (const item of items.filter(entry => polygonItems.has(entry.name))) {
+      const expected = aliases.get(item.name);
+      if (names.some(name => expected.has(name))) {
+        collectGeometry(found.get(item.name), feature.geometry);
+        matched++;
+      }
+    }
+  }
+  console.log('SeaVoX features: ' + data.features.length + '; matching polygon records: ' + matched);
+}
+
+async function fetchOsmLines() {
+  const wanted = [...lineItems].flatMap(name => [...(aliases.get(name) || [])]);
+  const regex = wanted.map(value => value.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&')).join('|');
+  const query = '[out:json][timeout:180];(way["waterway"="canal"]["name"~"^(' + regex + ')$",i](-25,34,72,65);way["natural"="strait"]["name"~"^(' + regex + ')$",i](-25,34,72,65););out tags geom;';
+  const endpoints = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+  let data = null, lastError = null;
+  for (const endpoint of endpoints) {
+    try {
+      const response = await fetch(endpoint,{method:'POST',headers:{'user-agent':'SlepaMapa/1.0 (https://slepa-mapa.cz)','accept':'application/json','content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(210000)});
+      if (!response.ok) throw new Error(endpoint + ' HTTP ' + response.status + ': ' + (await response.text()).slice(0,600));
+      data = await response.json();
+      if (!Array.isArray(data.elements)) throw new Error('Invalid Overpass JSON response.');
+      console.log('OSM canal/strait ways: ' + data.elements.length + ' from ' + endpoint);
+      break;
+    } catch (error) {
+      lastError = error;
+      console.warn(String(error));
+    }
+  }
+  if (!data) throw new Error('All Overpass endpoints failed: ' + lastError);
+  const reverse = new Map();
+  for (const [canonical, values] of aliases) for (const value of values) reverse.set(value,canonical);
+  for (const element of data.elements) {
+    if (element.type !== 'way' || !Array.isArray(element.geometry) || element.geometry.length < 2) continue;
+    const canonical = reverse.get(normalize(element.tags?.name));
+    if (!canonical || !lineItems.has(canonical)) continue;
+    found.get(canonical).push(element.geometry.map(point => [point.lon,point.lat]));
+  }
+}
+
+await fetchSeaVoX();
+await fetchOsmLines();
+
+const features = [];
+for (const item of items) {
+  const geometries = found.get(item.name);
+  if (!geometries.length) {
+    console.warn('No precise local geometry found yet: ' + item.name);
+    continue;
+  }
+  if (polygonItems.has(item.name)) {
+    features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'waterbody',source:'SeaVoX v18 / Marine Regions'},geometry:{type:'MultiPolygon',coordinates:geometries}});
+  } else {
+    features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'river',source:'© OpenStreetMap contributors'},geometry:geometries.length===1?{type:'LineString',coordinates:geometries[0]}:{type:'MultiLineString',coordinates:geometries}});
+  }
+}
+if (!features.length) throw new Error('No matching waterway geometries were downloaded; refusing to write an empty file.');
+await fs.mkdir('geodata',{recursive:true});
+const target='geodata/europe-waterways.geojson', temporary=target+'.tmp';
+await fs.writeFile(temporary,JSON.stringify({type:'FeatureCollection',name:'European seas, straits and canals',attribution:'SeaVoX v18 (Marine Regions); © OpenStreetMap contributors',features}));
+await fs.rename(temporary,target);
+const missing=items.filter(item=>!found.get(item.name).length).map(item=>item.name);
+console.log('Saved precise local geometry for ' + features.length + '/' + items.length + ' items.');
+if (missing.length) console.warn('Still missing precise geometries: ' + missing.join(', '));

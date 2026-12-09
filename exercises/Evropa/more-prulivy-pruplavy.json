@@ -1739,5 +1739,11 @@
         ]
       }
     }
-  ]
+  ],
+  "dataSource": {
+    "url": "../../geodata/europe-waterways.geojson",
+    "format": "geojson",
+    "nameField": "name",
+    "idField": "objectid"
+  }
 }
