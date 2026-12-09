@@ -1,0 +1,118 @@
+{
+  "id": "europe-lakes",
+  "title": "Jezera",
+  "slug": "jezera",
+  "appTitle": "Slepá mapa Evropy – velká jezera",
+  "subtitle": "Najdi a pojmenuj 10 významných evropských jezer.",
+  "description": "Procvičte si polohu 10 významných evropských jezer na interaktivní slepé mapě.",
+  "seoTitle": "Velká jezera Evropy – slepá mapa online | Slepá mapa",
+  "seoH1": "Velká jezera Evropy – slepá mapa",
+  "seoDescription": "Procvičte si polohu Ladožského, Oněžského, Ženevského, Bodamského a dalších významných evropských jezer.",
+  "region": "Evropa",
+  "itemCount": 10,
+  "geometryType": "polygon",
+  "mapBounds": [
+    [
+      -25,
+      34
+    ],
+    [
+      65,
+      72
+    ]
+  ],
+  "baseMap": {
+    "style": "GREY",
+    "hideLabels": true,
+    "hideWater": true
+  },
+  "dataSource": {
+    "url": "/SlepaMapa-preview/geodata/europe-lakes.geojson",
+    "format": "geojson",
+    "nameField": "name",
+    "idField": "objectid",
+    "sourceUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "Ladožské jezero",
+      "aliases": [
+        "Lake Ladoga",
+        "Ladoga"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Oněžské jezero",
+      "aliases": [
+        "Lake Onega",
+        "Onega"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Vänern",
+      "aliases": [
+        "Vanern",
+        "Lake Vanern"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Vättern",
+      "aliases": [
+        "Vattern",
+        "Lake Vattern"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Saimaa",
+      "aliases": [
+        "Lake Saimaa"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Čudské jezero",
+      "aliases": [
+        "Lake Peipus",
+        "Peipus",
+        "Peipsi"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Ženevské jezero",
+      "aliases": [
+        "Lake Geneva",
+        "Lac Léman",
+        "Lac Leman",
+        "Genfersee"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Bodamské jezero",
+      "aliases": [
+        "Lake Constance",
+        "Bodensee"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Balaton",
+      "aliases": [
+        "Lake Balaton"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Loch Ness",
+      "aliases": [
+        "Loch Ness"
+      ]
+    }
+  ]
+}

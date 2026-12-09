@@ -1,0 +1,36 @@
+name: Download European lake geometry
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - 'scripts/download-europe-lakes.mjs'
+      - '.github/workflows/download-europe-lakes.yml'
+      - 'exercises/Evropa/jezera.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: europe-lakes-develop
+  cancel-in-progress: false
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+          persist-credentials: true
+      - name: Download and validate local GeoJSON
+        run: node scripts/download-europe-lakes.mjs
+      - name: Commit local lake geometry
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add geodata/europe-lakes.geojson
+          if git diff --cached --quiet; then
+            echo "European lake GeoJSON is already up to date."
+          else
+            git commit -m "Add local European lake geometry"
+            git push origin HEAD:develop
+          fi
