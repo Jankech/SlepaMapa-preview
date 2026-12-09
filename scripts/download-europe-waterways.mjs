@@ -118,7 +118,7 @@ async function fetchOsmLines() {
             method: 'POST',
             headers: {'user-agent':'SlepaMapa/1.0 (https://slepa-mapa.cz)','accept':'application/json','content-type':'application/x-www-form-urlencoded'},
             body: new URLSearchParams({data:query}),
-            signal: AbortSignal.timeout(70000)
+            signal: AbortSignal.timeout(15000)
           });
           if (!response.ok) throw new Error(endpoint + ' HTTP ' + response.status);
           const data = await response.json();
