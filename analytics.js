@@ -74,39 +74,137 @@
   window.addEventListener("pagehide", () => close("abandoned"));
   window.addEventListener("beforeunload", () => close("abandoned"));
 
-  function sendReport(path, text) {
+  function createReportDialog() {
+    const dialog = document.createElement("dialog");
+    dialog.id = "slepaReportDialog";
+    dialog.style.cssText = "width:min(92vw,520px);max-width:520px;border:1px solid #d5dee7;border-radius:16px;padding:0;box-shadow:0 18px 60px rgba(0,0,0,.24);color:#173b57";
+    const form = document.createElement("form");
+    form.method = "dialog";
+    form.style.cssText = "display:grid;gap:14px;padding:22px;font:inherit";
+    const title = document.createElement("h2");
+    title.style.cssText = "font-size:20px;margin:0";
+    const description = document.createElement("p");
+    description.style.cssText = "margin:0;color:#526779;font-size:14px";
+    const messageLabel = document.createElement("label");
+    messageLabel.textContent = "Zpráva *";
+    messageLabel.style.cssText = "display:grid;gap:6px;font-weight:650";
+    const message = document.createElement("textarea");
+    message.name = "message";
+    message.required = true;
+    message.maxLength = 2000;
+    message.rows = 5;
+    message.placeholder = "Popiš, co se stalo nebo co bychom mohli zlepšit…";
+    message.style.cssText = "box-sizing:border-box;width:100%;padding:11px;border:1px solid #cbd5df;border-radius:9px;font:inherit;resize:vertical";
+    messageLabel.appendChild(message);
+    const emailLabel = document.createElement("label");
+    emailLabel.textContent = "E-mail (nepovinné)";
+    emailLabel.style.cssText = "display:grid;gap:6px;font-weight:650";
+    const email = document.createElement("input");
+    email.name = "email";
+    email.type = "email";
+    email.maxLength = 120;
+    email.autocomplete = "email";
+    email.placeholder = "vas@email.cz";
+    email.style.cssText = "box-sizing:border-box;width:100%;padding:11px;border:1px solid #cbd5df;border-radius:9px;font:inherit";
+    emailLabel.appendChild(email);
+    const privacy = document.createElement("small");
+    privacy.textContent = "E-mail můžeš vyplnit, pokud chceš odpověď. Bez něj lze zprávu odeslat také.";
+    privacy.style.cssText = "margin-top:-8px;color:#607487;line-height:1.45";
+    const status = document.createElement("p");
+    status.setAttribute("role", "status");
+    status.style.cssText = "margin:0;font-size:13px;color:#a33";
+    const actions = document.createElement("div");
+    actions.style.cssText = "display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap";
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.textContent = "Zrušit";
+    cancel.style.cssText = "padding:10px 15px;border:1px solid #cbd5df;border-radius:9px;background:#fff;color:#173b57;font:inherit";
+    const submit = document.createElement("button");
+    submit.type = "submit";
+    submit.textContent = "Odeslat";
+    submit.style.cssText = "padding:10px 16px;border:0;border-radius:9px;background:#173b57;color:#fff;font:inherit;font-weight:650";
+    actions.append(cancel, submit);
+    form.append(title, description, messageLabel, emailLabel, privacy, status, actions);
+    dialog.appendChild(form);
+    document.body.appendChild(dialog);
+
+    let active = null;
+    cancel.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!form.reportValidity() || !active) return;
+      submit.disabled = true;
+      status.textContent = "Odesílám…";
+      try {
+        await active.send(message.value.trim().slice(0, 2000), email.value.trim());
+        dialog.close();
+        active.onSuccess?.();
+      } catch (error) {
+        status.textContent = "Zprávu se nepodařilo odeslat: " + (error?.message || "zkus to prosím znovu.");
+      } finally {
+        submit.disabled = false;
+      }
+    });
+    return (options) => {
+      active = options;
+      title.textContent = options.title;
+      description.textContent = options.description || "Zprávu můžeš odeslat i bez e-mailu.";
+      message.value = "";
+      email.value = "";
+      status.textContent = "";
+      submit.disabled = false;
+      dialog.showModal();
+      message.focus();
+    };
+  }
+
+  const openReportDialog = createReportDialog();
+
+  async function sendReport(path, text, email = "") {
     const exercise = window.__slepaExerciseContext?.() || {};
     const map = window.__slepaMapContext?.() || {};
     const data = {
       message: text,
+      email: email.trim(),
       exercise_id: exercise.id || $("exerciseSelect")?.value || "",
       exercise_title: exercise.title || $("exerciseSelect")?.selectedOptions?.[0]?.textContent || "",
       mode: $("modeSelect")?.value || "find",
-      version: $("appVersion")?.textContent || "",
+      version: $("appVersion")?.textContent || $("setupVersion")?.textContent || "",
       map_center: map.center || null,
       map_zoom: map.zoom ?? null,
       created_at: new Date().toISOString()
     };
-    post(path, data).then(() => {});
+    return api.post(path, data);
   }
 
   $("requestExerciseButton")?.addEventListener("click", () => {
-    const message = window.prompt("Jaké nové cvičení bys chtěl(a) přidat? Napiš oblast a konkrétní typ (např. řeky Asie, pohoří Evropy):");
-    if (message?.trim()) post("/request", {
-      message: message.trim().slice(0, 2000),
-      created_at: new Date().toISOString(),
-      version: $("setupVersion")?.textContent || ""
+    openReportDialog({
+      title: "Navrhnout nové cvičení",
+      description: "Napiš, jaké nové cvičení bys chtěl(a) přidat (např. řeky Asie nebo pohoří Evropy).",
+      send: (message, email) => sendReport("/request", message, email),
+      onSuccess: () => { if ($("setupStatus")) $("setupStatus").textContent = "Děkujeme za návrh nového cvičení."; }
     });
   });
 
   $("feedbackButton")?.addEventListener("click", () => {
-    const message = window.prompt("Co bys chtěl(a) zlepšit? Zpětná vazba (max. 2000 znaků):");
-    if (message?.trim()) sendReport("/feedback", message.trim().slice(0, 2000));
+    openReportDialog({
+      title: "Zpětná vazba",
+      description: "Co bys chtěl(a) zlepšit? E-mail je nepovinný.",
+      send: (message, email) => sendReport("/feedback", message, email),
+      onSuccess: () => { if ($("feedback")) $("feedback").textContent = "Děkujeme za zpětnou vazbu."; }
+    });
   });
 
   document.addEventListener("click", event => {
     if (event.target?.id !== "reportIssueButton") return;
-    const message = window.prompt("Popiš problém na mapě (max. 2000 znaků):");
-    if (message?.trim()) sendReport("/issue", message.trim().slice(0, 2000));
+    openReportDialog({
+      title: "Nahlásit problém",
+      description: "Popiš problém na mapě. E-mail je nepovinný; můžeš ho uvést, pokud chceš odpověď.",
+      send: (message, email) => sendReport("/issue", message, email),
+      onSuccess: () => { if ($("feedback")) $("feedback").textContent = "Děkujeme za nahlášení problému."; }
+    });
   });
 })();

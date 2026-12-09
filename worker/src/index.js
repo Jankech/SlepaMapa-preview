@@ -35,8 +35,10 @@ export default {
     if (["/feedback", "/issue", "/request"].includes(url.pathname) && request.method === "POST") {
       let b; try { b = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, headers); }
       const message = typeof b?.message === "string" ? b.message.trim() : "";
+      const email = typeof b?.email === "string" ? b.email.trim() : "";
       const kind = url.pathname === "/issue" ? "issue" : url.pathname === "/request" ? "request" : "feedback";
       if (!message || message.length > 2000) return json({ error: "Message must contain 1–2000 characters" }, 400, headers);
+      if (email.length > 120 || (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))) return json({ error: "Invalid email address" }, 400, headers);
       const id = crypto.randomUUID();
       const ip = request.headers.get("CF-Connecting-IP") || "";
       const month = new Date().toISOString().slice(0,7);
@@ -45,7 +47,7 @@ export default {
         ip_hash = await hmacHex(env.IP_HASH_SECRET, month + ":" + ip);
       }
       const record = {
-        id, type: kind, message,
+        id, type: kind, message, email,
         exercise_id: typeof b?.exercise_id === "string" ? b.exercise_id.slice(0,160) : "",
         exercise_title: typeof b?.exercise_title === "string" ? b.exercise_title.slice(0,160) : "",
         mode: ["find","identify"].includes(b?.mode) ? b.mode : "",

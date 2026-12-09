@@ -228,3 +228,44 @@ test("scheduled daily report does not send at the other seasonal cron hour", asy
     globalThis.fetch = originalFetch;
   }
 });
+
+
+test("feedback accepts an optional reply email and stores it with the message", async () => {
+  let stored = null;
+  const response = await worker.fetch(request("/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "Řeka chybí", email: "tester@example.test" }),
+  }), {
+    ALLOWED_ORIGINS: ORIGIN,
+    SESSIONS: { put: async (key, value) => { stored = { key, record: JSON.parse(value) }; } },
+  });
+  assert.equal(response.status, 201);
+  assert.equal(stored.record.email, "tester@example.test");
+  assert.equal(stored.record.message, "Řeka chybí");
+});
+
+test("feedback email is optional and invalid email addresses are rejected", async () => {
+  let stored = false;
+  const optionalResponse = await worker.fetch(request("/issue", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "Test bez e-mailu" }),
+  }), {
+    ALLOWED_ORIGINS: ORIGIN,
+    SESSIONS: { put: async () => { stored = true; } },
+  });
+  assert.equal(optionalResponse.status, 201);
+  assert.equal(stored, true);
+
+  const invalidResponse = await worker.fetch(request("/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "Test", email: "not-an-email" }),
+  }), {
+    ALLOWED_ORIGINS: ORIGIN,
+    SESSIONS: { put: async () => { throw new Error("must not store invalid email"); } },
+  });
+  assert.equal(invalidResponse.status, 400);
+  assert.equal((await invalidResponse.json()).error, "Invalid email address");
+});
