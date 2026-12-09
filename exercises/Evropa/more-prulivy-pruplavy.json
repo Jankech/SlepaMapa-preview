@@ -1745,5 +1745,6 @@
     "format": "geojson",
     "nameField": "name",
     "idField": "objectid"
-  }
+  },
+  "hidden": true
 }

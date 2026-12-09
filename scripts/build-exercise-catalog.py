@@ -68,6 +68,8 @@ def build():
         if path.name.startswith("_") or path.name == "index.json":
             continue
         config = json.loads(path.read_text(encoding="utf-8"))
+        if config.get("hidden"):
+            continue
         category = path.parent.name
         rel = path.relative_to(EXERCISES).as_posix()
         region = config.get("region") or LABELS.get(category, category)
