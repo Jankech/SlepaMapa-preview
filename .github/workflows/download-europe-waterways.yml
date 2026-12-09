@@ -32,5 +32,6 @@ jobs:
             echo "European waterway GeoJSON is already up to date."
           else
             git commit -m "Add local European sea and waterway geometry"
+            git pull --rebase origin develop
             git push origin HEAD:develop
           fi
