@@ -35,7 +35,7 @@ add('Göta kanál', ['Gota Canal','Göta Canal']);
 
 const found = new Map(items.map(item => [item.name, []]));
 // Sea areas come from SeaVoX polygons; straits and canals are OSM lines.
-const polygonItems = new Set(items.filter(item => item.category === 'sea').map(item => item.name));
+const polygonItems = new Set(items.filter(item => item.category === 'sea' || item.category === 'strait').map(item => item.name));
 const lineItems = new Set(items.filter(item => item.category !== 'sea').map(item => item.name));
 
 function collectGeometry(target, geometry) {
@@ -120,9 +120,9 @@ for (const item of items) {
     console.warn('No precise local geometry found yet: ' + item.name);
     continue;
   }
-  if (polygonItems.has(item.name)) {
+  if (polygonItems.has(item.name) && geometries.length) {
     features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'waterbody',source:'SeaVoX v18 / Marine Regions'},geometry:{type:'MultiPolygon',coordinates:geometries}});
-  } else {
+  } else if (lineItems.has(item.name) && geometries.length) {
     features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'river',source:'© OpenStreetMap contributors'},geometry:geometries.length===1?{type:'LineString',coordinates:geometries[0]}:{type:'MultiLineString',coordinates:geometries}});
   }
 }
