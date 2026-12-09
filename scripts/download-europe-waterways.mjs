@@ -34,6 +34,7 @@ add('Bělomořsko-baltský průplav', ['White Sea Baltic Canal','White Sea Balti
 add('Göta kanál', ['Gota Canal','Göta Canal']);
 
 const found = new Map(items.map(item => [item.name, []]));
+const foundLines = new Map(items.map(item => [item.name, []]));
 // Sea areas come from SeaVoX polygons; straits and canals are OSM lines.
 const polygonItems = new Set(items.filter(item => item.category === 'sea' || item.category === 'strait').map(item => item.name));
 const lineItems = new Set(items.filter(item => item.category !== 'sea').map(item => item.name));
@@ -134,7 +135,7 @@ async function fetchOsmLines() {
         }
       }
       if (lines.length) {
-        found.get(item.name).push(...lines);
+        foundLines.get(item.name).push(...lines);
         console.log(item.name + ': ' + lines.length + ' OSM line segments.');
       } else {
         console.warn('No OSM line geometry for ' + item.name + '; configured map fallback remains available. ' + String(lastError || ''));
@@ -149,15 +150,14 @@ await fetchOsmLines();
 
 const features = [];
 for (const item of items) {
-  const geometries = found.get(item.name);
-  if (!geometries.length) {
+  const polygons = found.get(item.name);
+  const lines = foundLines.get(item.name);
+  if (polygonItems.has(item.name) && polygons.length) {
+    features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'waterbody',source:'SeaVoX v18 / Marine Regions'},geometry:{type:'MultiPolygon',coordinates:polygons}});
+  } else if (lineItems.has(item.name) && lines.length) {
+    features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'river',source:'© OpenStreetMap contributors'},geometry:lines.length===1?{type:'LineString',coordinates:lines[0]}:{type:'MultiLineString',coordinates:lines}});
+  } else {
     console.warn('No precise local geometry found yet: ' + item.name);
-    continue;
-  }
-  if (polygonItems.has(item.name) && geometries.length) {
-    features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'waterbody',source:'SeaVoX v18 / Marine Regions'},geometry:{type:'MultiPolygon',coordinates:geometries}});
-  } else if (lineItems.has(item.name) && geometries.length) {
-    features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'river',source:'© OpenStreetMap contributors'},geometry:geometries.length===1?{type:'LineString',coordinates:geometries[0]}:{type:'MultiLineString',coordinates:geometries}});
   }
 }
 if (!features.length) throw new Error('No matching waterway geometries were downloaded; refusing to write an empty file.');
@@ -165,6 +165,6 @@ await fs.mkdir('geodata',{recursive:true});
 const target='geodata/europe-waterways.geojson', temporary=target+'.tmp';
 await fs.writeFile(temporary,JSON.stringify({type:'FeatureCollection',name:'European seas, straits and canals',attribution:'SeaVoX v18 (Marine Regions); © OpenStreetMap contributors',features}));
 await fs.rename(temporary,target);
-const missing=items.filter(item=>!found.get(item.name).length).map(item=>item.name);
+const missing=items.filter(item=>!found.get(item.name).length&&!foundLines.get(item.name).length).map(item=>item.name);
 console.log('Saved precise local geometry for ' + features.length + '/' + items.length + ' items.');
 if (missing.length) console.warn('Still missing precise geometries: ' + missing.join(', '));
