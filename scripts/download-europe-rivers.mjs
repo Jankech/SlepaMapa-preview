@@ -34,9 +34,8 @@ let data = null, lastError = null;
 for (const endpoint of endpoints) {
   for (let attempt = 1; attempt <= 3 && !data; attempt++) {
     try {
-      const url = new URL(endpoint); url.searchParams.set('data', query);
-      const response = await fetch(url, {headers:{'user-agent':'SlepaMapa/1.0 (https://slepa-mapa.cz)','accept':'application/json'},signal:AbortSignal.timeout(270000)});
-      if (!response.ok) throw new Error(endpoint + ': HTTP ' + response.status);
+      const response = await fetch(endpoint, {method:'POST',headers:{'user-agent':'SlepaMapa/1.0 (https://slepa-mapa.cz)','accept':'application/json','content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(270000)});
+      if (!response.ok) { const detail = (await response.text()).slice(0,1200); throw new Error(endpoint + ': HTTP ' + response.status + ' – ' + detail); }
       const result = await response.json();
       if (!Array.isArray(result.elements)) throw new Error(endpoint + ': invalid Overpass response');
       data = result; console.log('Downloaded ' + data.elements.length + ' river segments from ' + endpoint);
