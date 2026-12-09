@@ -1,0 +1,117 @@
+{
+  "id": "europe-rivers",
+  "title": "Řeky",
+  "slug": "reky",
+  "appTitle": "Slepá mapa Evropy – hlavní řeky",
+  "subtitle": "Najdi a pojmenuj 20 nejvýznamnějších evropských řek.",
+  "description": "Procvičte si polohu 20 hlavních evropských řek na interaktivní slepé mapě.",
+  "seoTitle": "Hlavní řeky Evropy – slepá mapa online | Slepá mapa",
+  "seoH1": "Hlavní řeky Evropy – slepá mapa",
+  "seoDescription": "Procvičte si polohu 20 hlavních evropských řek na interaktivní slepé mapě. Zdarma a bez registrace.",
+  "region": "Evropa",
+  "itemCount": 20,
+  "geometryType": "line",
+  "mapBounds": [
+    [
+      -25,
+      34
+    ],
+    [
+      65,
+      72
+    ]
+  ],
+  "baseMap": {
+    "style": "GREY",
+    "hideLabels": true,
+    "hideWater": true
+  },
+  "dataSource": {
+    "url": "../../geodata/europe-rivers.geojson",
+    "format": "geojson",
+    "nameField": "name",
+    "idField": "objectid"
+  },
+  "items": [
+    {
+      "number": 1,
+      "name": "Volha"
+    },
+    {
+      "number": 2,
+      "name": "Dunaj"
+    },
+    {
+      "number": 3,
+      "name": "Rýn"
+    },
+    {
+      "number": 4,
+      "name": "Dněpr"
+    },
+    {
+      "number": 5,
+      "name": "Don"
+    },
+    {
+      "number": 6,
+      "name": "Ural"
+    },
+    {
+      "number": 7,
+      "name": "Labe"
+    },
+    {
+      "number": 8,
+      "name": "Visla"
+    },
+    {
+      "number": 9,
+      "name": "Odra"
+    },
+    {
+      "number": 10,
+      "name": "Rhôna"
+    },
+    {
+      "number": 11,
+      "name": "Loira"
+    },
+    {
+      "number": 12,
+      "name": "Seina"
+    },
+    {
+      "number": 13,
+      "name": "Pád"
+    },
+    {
+      "number": 14,
+      "name": "Tajo"
+    },
+    {
+      "number": 15,
+      "name": "Ebro"
+    },
+    {
+      "number": 16,
+      "name": "Temže"
+    },
+    {
+      "number": 17,
+      "name": "Něva"
+    },
+    {
+      "number": 18,
+      "name": "Severní Dvina"
+    },
+    {
+      "number": 19,
+      "name": "Pečora"
+    },
+    {
+      "number": 20,
+      "name": "Tisa"
+    }
+  ]
+}

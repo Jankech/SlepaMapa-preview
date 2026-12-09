@@ -1,0 +1,36 @@
+name: Download European river geometry
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - 'scripts/download-europe-rivers.mjs'
+      - '.github/workflows/download-europe-rivers.yml'
+      - 'exercises/Evropa/reky.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: europe-rivers-develop
+  cancel-in-progress: false
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+          persist-credentials: true
+      - name: Download and prepare local GeoJSON
+        run: node scripts/download-europe-rivers.mjs
+      - name: Commit local river geometry
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add geodata/europe-rivers.geojson
+          if git diff --cached --quiet; then
+            echo "European river GeoJSON is already up to date."
+          else
+            git commit -m "Add local European river geometry"
+            git push origin HEAD:develop
+          fi
