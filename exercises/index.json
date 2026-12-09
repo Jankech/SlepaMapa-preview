@@ -232,6 +232,26 @@
       "createdAt": "2026-12-02T11:05:02+01:00"
     },
     {
+      "id": "europe-rivers",
+      "title": "Řeky",
+      "appTitle": "Slepá mapa Evropy – hlavní řeky",
+      "file": "Evropa/reky.json",
+      "slug": "reky",
+      "category": "Evropa",
+      "categorySlug": "evropa",
+      "route": "/SlepaMapa-preview/evropa/reky/",
+      "url": "/SlepaMapa-preview/evropa/reky/",
+      "canonical": "https://slepa-mapa.cz/evropa/reky/",
+      "description": "Procvičte si polohu 20 hlavních evropských řek na interaktivní slepé mapě. Zdarma a bez registrace.",
+      "seoTitle": "Hlavní řeky Evropy – slepá mapa online | Slepá mapa",
+      "seoH1": "Hlavní řeky Evropy – slepá mapa",
+      "seoDescription": "Procvičte si polohu 20 hlavních evropských řek na interaktivní slepé mapě. Zdarma a bez registrace.",
+      "recommendedGrade": null,
+      "region": "Evropa",
+      "itemCount": 20,
+      "createdAt": "2026-12-09T04:55:51+01:00"
+    },
+    {
       "id": "africa-capitals",
       "title": "Hlavní města",
       "appTitle": "Slepá mapa Afrika – hlavní města",
