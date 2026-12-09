@@ -4,7 +4,7 @@ const config = JSON.parse(await fs.readFile('exercises/Evropa/reky.json', 'utf8'
 const items = config.items;
 const bbox = '(34,-25,72,65)';
 const aliases = new Map();
-const normalize = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const add = (canonical, names) => names.forEach(name => aliases.set(normalize(name), canonical));
 add('Volha', ['Volga','Volha']);
 add('Dunaj', ['Danube','Donau','Dunaj']);
@@ -27,8 +27,12 @@ add('Severní Dvina', ['Northern Dvina','Severnaya Dvina','Severnaja Dvina','Nor
 add('Pečora', ['Pechora','Pečora']);
 add('Tisa', ['Tisza','Tisa']);
 
-const patterns = [...new Set([...aliases.keys()].filter(Boolean))].map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-const query = '[out:json][timeout:240];way["waterway"="river"]["name"~"(?i)^(' + patterns.join('|') + ')$"]' + bbox + ';out tags geom;';
+const rawAliases = [...new Set([
+  'Volga','Volha','Danube','Donau','Dunaj','Rhine','Rhein','Rýn','Dnieper','Dnipro','Dnepr','Dněpr','Don','Ural','Elbe','Labe','Vistula','Weichsel','Wisla','Visla','Rhone','Rhôna','Rhône','Loire','Loira','Seine','Seina','Po','Pád','Tagus','Tajo','Tejo','Ebro','Thames','Temže','Neva','Něva','Northern Dvina','Severnaya Dvina','Severnaja Dvina','North Dvina','Severní Dvina','Pechora','Pečora','Tisza','Tisa'
+])];
+const escapeRegex = value => value.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
+const patterns = rawAliases.map(escapeRegex);
+const query = '[out:json][timeout:240];way["waterway"="river"]["name"~"^(' + patterns.join('|') + ')$",i]' + bbox + ';out tags geom;';
 const endpoints = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
 let data = null, lastError = null;
 for (const endpoint of endpoints) {
