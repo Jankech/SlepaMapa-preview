@@ -17,20 +17,20 @@ add('Jaderské moře', ['Adriatic Sea']);
 add('Egejské moře', ['Aegean Sea']);
 add('Černé moře', ['Black Sea']);
 add('Azovské moře', ['Sea of Azov','Azov Sea']);
-add('Lamanšský průliv', ['English Channel','La Manche','Channel']);
-add('Gibraltarský průliv', ['Strait of Gibraltar','Gibraltar Strait']);
-add('Bospor', ['Bosporus','Bosphorus']);
-add('Dardanely', ['Dardanelles']);
+add('Lamanšský průliv', ['English Channel','La Manche','Channel','La Manche Channel']);
+add('Gibraltarský průliv', ['Strait of Gibraltar','Gibraltar Strait','Estrecho de Gibraltar']);
+add('Bospor', ['Bosporus','Bosphorus','Istanbul Bogazi','İstanbul Boğazı','Bosphorus Strait']);
+add('Dardanely', ['Dardanelles','Canakkale Bogazi','Çanakkale Boğazı']);
 add('Øresund', ['Oresund','The Sound']);
 add('Skagerrak', ['Skagerrak']);
 add('Kattegat', ['Kattegat']);
-add('Messinský průliv', ['Strait of Messina','Messina Strait']);
-add('Kerčský průliv', ['Kerch Strait','Strait of Kerch']);
-add('Sicilský průliv', ['Strait of Sicily','Sicily Channel']);
-add('Kielský průplav', ['Kiel Canal','Kiel Canal (Nord-Ostsee-Kanal)','Nord-Ostsee-Kanal']);
-add('Korintský průplav', ['Corinth Canal']);
+add('Messinský průliv', ['Strait of Messina','Messina Strait','Stretto di Messina']);
+add('Kerčský průliv', ['Kerch Strait','Strait of Kerch','Kerchenskiy Proliv']);
+add('Sicilský průliv', ['Strait of Sicily','Sicily Channel','Canale di Sicilia']);
+add('Kielský průplav', ['Kiel Canal','Kiel Canal (Nord-Ostsee-Kanal)','Nord-Ostsee-Kanal','NOK']);
+add('Korintský průplav', ['Corinth Canal','Kanal Korinthou']);
 add('Volžsko-donský průplav', ['Volga Don Canal','Volga-Don Canal']);
-add('Bělomořsko-baltský průplav', ['White Sea Baltic Canal','White Sea Baltic Waterway','Belomor Canal']);
+add('Bělomořsko-baltský průplav', ['White Sea Baltic Canal','White Sea Baltic Waterway','Belomor Canal','White Sea Canal','White Sea – Baltic Canal']);
 add('Göta kanál', ['Gota Canal','Göta Canal']);
 
 const found = new Map(items.map(item => [item.name, []]));
@@ -109,7 +109,7 @@ async function fetchOsmLines() {
       }
       const pattern = names.map(value => value.replaceAll('(', '\\(').replaceAll(')', '\\)')).join('|');
       const tag = item.category === 'canal' ? '["waterway"="canal"]' : '["natural"="strait"]';
-      const query = '[out:json][timeout:60];way' + tag + '["name"~"(' + pattern + ')",i](-25,34,72,65);out tags geom;';
+      const query = '[out:json][timeout:60];way' + tag + '["name"~"(' + pattern + ')",i](34,-25,72,65);out tags geom;';
       let lines = [], lastError = null;
       for (const endpoint of endpoints) {
         try {
