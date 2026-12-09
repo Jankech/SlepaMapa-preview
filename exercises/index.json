@@ -232,26 +232,6 @@
       "createdAt": "2026-12-09T05:00:46+01:00"
     },
     {
-      "id": "europe-seas-straits-canals",
-      "title": "Moře, průlivy a průplavy",
-      "appTitle": "Slepá mapa Evropy – moře, průlivy a průplavy",
-      "file": "Evropa/more-prulivy-pruplavy.json",
-      "slug": "more-prulivy-pruplavy",
-      "category": "Evropa",
-      "categorySlug": "evropa",
-      "route": "/SlepaMapa-preview/evropa/more-prulivy-pruplavy/",
-      "url": "/SlepaMapa-preview/evropa/more-prulivy-pruplavy/",
-      "canonical": "https://slepa-mapa.cz/evropa/more-prulivy-pruplavy/",
-      "description": "Procvičte si evropská moře, průlivy včetně Lamanšského průlivu a významné umělé průplavy.",
-      "seoTitle": "Moře, průlivy a průplavy Evropy – slepá mapa online | Slepá mapa",
-      "seoH1": "Moře, průlivy a průplavy Evropy – slepá mapa",
-      "seoDescription": "Procvičte si evropská moře, průlivy včetně Lamanšského průlivu a významné umělé průplavy.",
-      "recommendedGrade": null,
-      "region": "Evropa",
-      "itemCount": 26,
-      "createdAt": "2026-12-09T13:24:03+01:00"
-    },
-    {
       "id": "evropa-countries",
       "title": "Státy",
       "appTitle": "Slepá mapa – státy: Evropa",
