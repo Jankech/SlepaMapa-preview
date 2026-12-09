@@ -45,6 +45,27 @@ function collectGeometry(target, geometry) {
 }
 
 async function fetchSeaVoX() {
+  // Reuse the already committed high-resolution SeaVoX polygons. This avoids
+  // repeatedly downloading a 36 MB WFS response when only line features change.
+  try {
+    const existing = JSON.parse(await fs.readFile('geodata/europe-waterways.geojson', 'utf8'));
+    if (Array.isArray(existing.features) && existing.features.length) {
+      let reused = 0;
+      for (const feature of existing.features) {
+        const name = feature.properties?.name;
+        if (name && polygonItems.has(name) && feature.geometry && ['Polygon','MultiPolygon'].includes(feature.geometry.type)) {
+          collectGeometry(found.get(name), feature.geometry);
+          reused++;
+        }
+      }
+      if (reused) {
+        console.log('Reused ' + reused + ' existing SeaVoX polygon geometries.');
+        return;
+      }
+    }
+  } catch (error) {
+    console.warn('No reusable local SeaVoX polygons; downloading source data: ' + String(error));
+  }
   const url = new URL('https://geo.vliz.be/geoserver/MarineRegions/wfs');
   url.search = new URLSearchParams({
     service:'WFS', version:'2.0.0', request:'GetFeature',
