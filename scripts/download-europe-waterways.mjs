@@ -35,13 +35,15 @@ add('Göta kanál', ['Gota Canal','Göta Canal']);
 
 const found = new Map(items.map(item => [item.name, []]));
 const foundLines = new Map(items.map(item => [item.name, []]));
+const polygonSources = new Map();
+const lineSources = new Map();
 // Sea areas come from SeaVoX polygons; straits and canals are OSM lines.
 const polygonItems = new Set(items.filter(item => item.category === 'sea' || item.category === 'strait').map(item => item.name));
 const lineItems = new Set(items.filter(item => item.category !== 'sea').map(item => item.name));
 
 function collectGeometry(target, geometry) {
   if (!geometry) return;
-  if (geometry.type === 'Polygon') target.push(...geometry.coordinates);
+  if (geometry.type === 'Polygon') target.push(geometry.coordinates);
   else if (geometry.type === 'MultiPolygon') target.push(...geometry.coordinates);
 }
 
@@ -56,6 +58,7 @@ async function fetchSeaVoX() {
         const name = feature.properties?.name;
         if (name && polygonItems.has(name) && feature.geometry && ['Polygon','MultiPolygon'].includes(feature.geometry.type)) {
           collectGeometry(found.get(name), feature.geometry);
+          polygonSources.set(name, feature.properties?.source || 'SeaVoX v18 / Marine Regions');
           reused++;
         }
       }
@@ -87,6 +90,7 @@ async function fetchSeaVoX() {
       const expected = aliases.get(item.name);
       if (names.some(name => expected.has(name))) {
         collectGeometry(found.get(item.name), feature.geometry);
+        polygonSources.set(item.name, 'SeaVoX v18 / Marine Regions');
         matched++;
       }
     }
@@ -94,9 +98,61 @@ async function fetchSeaVoX() {
   console.log('SeaVoX features: ' + data.features.length + '; matching polygon records: ' + matched);
 }
 
+async function fetchNaturalEarthMarine() {
+  const url = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson';
+  const response = await fetch(url, {headers:{'user-agent':'SlepaMapa/1.0 (https://slepa-mapa.cz)','accept':'application/geo+json, application/json'},signal:AbortSignal.timeout(90000)});
+  if (!response.ok) throw new Error('Natural Earth marine polygons HTTP ' + response.status);
+  const data = await response.json();
+  const reverse = new Map();
+  for (const [canonical, values] of aliases) for (const value of values) reverse.set(value,canonical);
+  let added = 0;
+  for (const feature of data.features || []) {
+    if (!feature.geometry || !['Polygon','MultiPolygon'].includes(feature.geometry.type)) continue;
+    const props = feature.properties || {};
+    const canonical = ['name','namealt','name_en','name_fr','name_de']
+      .map(key => props[key]).filter(Boolean).map(normalize).map(name => reverse.get(name)).find(Boolean);
+    if (!canonical || !polygonItems.has(canonical) || found.get(canonical).length) continue;
+    collectGeometry(found.get(canonical), feature.geometry);
+    polygonSources.set(canonical, 'Natural Earth 1:10m (CC0)');
+    added++;
+    console.log('Natural Earth marine polygon: ' + canonical + ' (' + props.name + ')');
+  }
+  console.log('Natural Earth added ' + added + ' missing sea/strait polygons.');
+}
+
+function geometryLines(geometry) {
+  if (geometry?.type === 'LineString') return [geometry.coordinates];
+  if (geometry?.type === 'MultiLineString') return geometry.coordinates;
+  return [];
+}
+
+async function fetchNaturalEarthCanals() {
+  const url = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines_scale_rank.geojson';
+  const response = await fetch(url, {headers:{'user-agent':'SlepaMapa/1.0 (https://slepa-mapa.cz)','accept':'application/geo+json, application/json'},signal:AbortSignal.timeout(180000)});
+  if (!response.ok) throw new Error('Natural Earth river/canal centerlines HTTP ' + response.status);
+  const data = await response.json();
+  const reverse = new Map();
+  for (const [canonical, values] of aliases) for (const value of values) reverse.set(value,canonical);
+  let added = 0;
+  for (const feature of data.features || []) {
+    const props = feature.properties || {};
+    if (!feature.geometry || !['River','Canal','Lake Centerline'].includes(props.featurecla)) continue;
+    const canonical = ['name','name_alt','name_en','name_de','name_fr']
+      .map(key => props[key]).filter(Boolean).map(normalize).map(name => reverse.get(name)).find(Boolean);
+    if (!canonical || !lineItems.has(canonical) || foundLines.get(canonical).length) continue;
+    const lines = geometryLines(feature.geometry).filter(line => Array.isArray(line) && line.length >= 2);
+    if (!lines.length) continue;
+    foundLines.get(canonical).push(...lines);
+    lineSources.set(canonical, 'Natural Earth 1:10m (CC0)');
+    added++;
+    console.log('Natural Earth waterway line: ' + canonical + ' (' + props.name + ')');
+  }
+  console.log('Natural Earth added ' + added + ' canal/strait line features.');
+}
+
 async function fetchOsmLines() {
   const endpoints = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
-  const lineItemsList = items.filter(item => lineItems.has(item.name));
+  const lineItemsList = items.filter(item => lineItems.has(item.name) && !foundLines.get(item.name).length && !(polygonItems.has(item.name) && found.get(item.name).length));
   const reverse = new Map();
   for (const [canonical, values] of aliases) for (const value of values) reverse.set(value,canonical);
   let cursor = 0;
@@ -136,6 +192,7 @@ async function fetchOsmLines() {
       }
       if (lines.length) {
         foundLines.get(item.name).push(...lines);
+        lineSources.set(item.name, '© OpenStreetMap contributors');
         console.log(item.name + ': ' + lines.length + ' OSM line segments.');
       } else {
         console.warn('No OSM line geometry for ' + item.name + '; configured map fallback remains available. ' + String(lastError || ''));
@@ -146,6 +203,8 @@ async function fetchOsmLines() {
 }
 
 await fetchSeaVoX();
+await fetchNaturalEarthMarine();
+await fetchNaturalEarthCanals();
 await fetchOsmLines();
 
 const features = [];
@@ -153,9 +212,9 @@ for (const item of items) {
   const polygons = found.get(item.name);
   const lines = foundLines.get(item.name);
   if (polygonItems.has(item.name) && polygons.length) {
-    features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'waterbody',source:'SeaVoX v18 / Marine Regions'},geometry:{type:'MultiPolygon',coordinates:polygons}});
+    features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'waterbody',source:polygonSources.get(item.name) || 'SeaVoX v18 / Marine Regions'},geometry:{type:'MultiPolygon',coordinates:polygons}});
   } else if (lineItems.has(item.name) && lines.length) {
-    features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'river',source:'© OpenStreetMap contributors'},geometry:lines.length===1?{type:'LineString',coordinates:lines[0]}:{type:'MultiLineString',coordinates:lines}});
+    features.push({type:'Feature',properties:{name:item.name,objectid:item.number,item_type:'river',source:lineSources.get(item.name) || '© OpenStreetMap contributors'},geometry:lines.length===1?{type:'LineString',coordinates:lines[0]}:{type:'MultiLineString',coordinates:lines}});
   } else {
     console.warn('No precise local geometry found yet: ' + item.name);
   }
@@ -163,7 +222,7 @@ for (const item of items) {
 if (!features.length) throw new Error('No matching waterway geometries were downloaded; refusing to write an empty file.');
 await fs.mkdir('geodata',{recursive:true});
 const target='geodata/europe-waterways.geojson', temporary=target+'.tmp';
-await fs.writeFile(temporary,JSON.stringify({type:'FeatureCollection',name:'European seas, straits and canals',attribution:'SeaVoX v18 (Marine Regions); © OpenStreetMap contributors',features}));
+await fs.writeFile(temporary,JSON.stringify({type:'FeatureCollection',name:'European seas, straits and canals',attribution:'SeaVoX v18 (Marine Regions); Natural Earth 1:10m (CC0); © OpenStreetMap contributors',features}));
 await fs.rename(temporary,target);
 const missing=items.filter(item=>!found.get(item.name).length&&!foundLines.get(item.name).length).map(item=>item.name);
 console.log('Saved precise local geometry for ' + features.length + '/' + items.length + ' items.');
