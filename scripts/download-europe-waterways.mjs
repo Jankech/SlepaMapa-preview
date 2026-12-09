@@ -74,7 +74,7 @@ async function fetchSeaVoX() {
 
 async function fetchOsmLines() {
   const wanted = [...lineItems].flatMap(name => [...(aliases.get(name) || [])]);
-  const regex = wanted.map(value => value.replace(/[.*+?^${}()|[\\]\\]/g, '\\value.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')')).join('|');
+  const regex = wanted.map(value => value.replaceAll('(', '\\(').replaceAll(')', '\\)')).join('|');
   const query = '[out:json][timeout:180];(' +
     'way["waterway"="canal"]["name"~"^(' + regex + ')$",i](-25,34,72,65);' +
     'way["natural"="strait"]["name"~"^(' + regex + ')$",i](-25,34,72,65);' +
