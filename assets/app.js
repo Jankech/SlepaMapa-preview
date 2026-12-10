@@ -180,7 +180,7 @@ function renderRegionFilter(config){
   const all=document.createElement('option');all.value='all';all.textContent='Všechny regiony';select.appendChild(all);
   regions.forEach(region=>{const option=document.createElement('option');option.value=region.id;option.textContent=region.name;select.appendChild(option);});
   select.value=selectedRegion;select.addEventListener('change',()=>{selectedRegion=select.value;startExercise();});
-  wrapper.append(label,select);$('exercisePanel').insertBefore(wrapper,$('taskLabel'));
+  wrapper.append(label,select);const backButton=$('backToSetup');if(backButton)backButton.insertAdjacentElement('afterend',wrapper);else $('exercisePanel').prepend(wrapper);
  }
  async function loadRegistry(){
   const forcedFile=window.SLEPAMAPA_EXERCISE_FILE||document.documentElement.dataset.exercise||'';
