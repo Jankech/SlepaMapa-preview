@@ -5897,14 +5897,14 @@
   "seoH1": "Hlavní města států USA – slepá mapa",
   "regions": [
     {
-      "id": "northeast-us",
-      "name": "Severovýchod",
+      "id": "west-us",
+      "name": "Západ",
       "map": {
         "center": [
-          -74,
-          42
+          -119,
+          43
         ],
-        "zoom": 4.5
+        "zoom": 3.1
       }
     },
     {
@@ -5912,32 +5912,43 @@
       "name": "Středozápad",
       "map": {
         "center": [
-          -92,
+          -93,
           42
         ],
-        "zoom": 4
+        "zoom": 3.5
       }
     },
     {
-      "id": "south-us",
-      "name": "Jih",
+      "id": "southwest-us",
+      "name": "Jihozápad",
       "map": {
         "center": [
-          -90,
-          32
-        ],
-        "zoom": 4
-      }
-    },
-    {
-      "id": "west-us",
-      "name": "Západ",
-      "map": {
-        "center": [
-          -116,
-          40
+          -108,
+          34
         ],
         "zoom": 3.7
+      }
+    },
+    {
+      "id": "southeast-us",
+      "name": "Jihovýchod",
+      "map": {
+        "center": [
+          -84,
+          33
+        ],
+        "zoom": 3.6
+      }
+    },
+    {
+      "id": "northeast-us",
+      "name": "Severovýchod",
+      "map": {
+        "center": [
+          -74,
+          42
+        ],
+        "zoom": 4.2
       }
     }
   ]

@@ -43,7 +43,7 @@
       "aliases": [
         "Alabama"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 2,
@@ -63,7 +63,7 @@
         "Arizona"
       ],
       "difficulty": "easy",
-      "regionId": "west-us"
+      "regionId": "southwest-us"
     },
     {
       "number": 4,
@@ -72,7 +72,7 @@
       "aliases": [
         "Arkansas"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 5,
@@ -110,7 +110,7 @@
       "aliases": [
         "Delaware"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 9,
@@ -120,7 +120,7 @@
         "Florida"
       ],
       "difficulty": "easy",
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 10,
@@ -130,7 +130,7 @@
         "Georgia"
       ],
       "difficulty": "easy",
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 11,
@@ -195,7 +195,7 @@
       "aliases": [
         "Kentucky"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 18,
@@ -204,7 +204,7 @@
       "aliases": [
         "Louisiana"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 19,
@@ -222,7 +222,7 @@
       "aliases": [
         "Maryland"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 21,
@@ -258,7 +258,7 @@
       "aliases": [
         "Mississippi"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 25,
@@ -321,7 +321,7 @@
       "aliases": [
         "New Mexico"
       ],
-      "regionId": "west-us"
+      "regionId": "southwest-us"
     },
     {
       "number": 32,
@@ -340,7 +340,7 @@
       "aliases": [
         "North Carolina"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 34,
@@ -368,7 +368,7 @@
       "aliases": [
         "Oklahoma"
       ],
-      "regionId": "south-us"
+      "regionId": "southwest-us"
     },
     {
       "number": 37,
@@ -404,7 +404,7 @@
       "aliases": [
         "South Carolina"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 41,
@@ -422,7 +422,7 @@
       "aliases": [
         "Tennessee"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 43,
@@ -432,7 +432,7 @@
         "Texas"
       ],
       "difficulty": "easy",
-      "regionId": "south-us"
+      "regionId": "southwest-us"
     },
     {
       "number": 44,
@@ -459,7 +459,7 @@
       "aliases": [
         "Virginia"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 47,
@@ -478,7 +478,7 @@
       "aliases": [
         "West Virginia"
       ],
-      "regionId": "south-us"
+      "regionId": "southeast-us"
     },
     {
       "number": 49,
@@ -501,14 +501,14 @@
   ],
   "regions": [
     {
-      "id": "northeast-us",
-      "name": "Severovýchod",
+      "id": "west-us",
+      "name": "Západ",
       "map": {
         "center": [
-          -74,
-          42
+          -119,
+          43
         ],
-        "zoom": 4.5
+        "zoom": 3.1
       }
     },
     {
@@ -516,32 +516,43 @@
       "name": "Středozápad",
       "map": {
         "center": [
-          -92,
+          -93,
           42
         ],
-        "zoom": 4
+        "zoom": 3.5
       }
     },
     {
-      "id": "south-us",
-      "name": "Jih",
+      "id": "southwest-us",
+      "name": "Jihozápad",
       "map": {
         "center": [
-          -90,
-          32
-        ],
-        "zoom": 4
-      }
-    },
-    {
-      "id": "west-us",
-      "name": "Západ",
-      "map": {
-        "center": [
-          -116,
-          40
+          -108,
+          34
         ],
         "zoom": 3.7
+      }
+    },
+    {
+      "id": "southeast-us",
+      "name": "Jihovýchod",
+      "map": {
+        "center": [
+          -84,
+          33
+        ],
+        "zoom": 3.6
+      }
+    },
+    {
+      "id": "northeast-us",
+      "name": "Severovýchod",
+      "map": {
+        "center": [
+          -74,
+          42
+        ],
+        "zoom": 4.2
       }
     }
   ]
