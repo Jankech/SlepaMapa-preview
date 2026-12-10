@@ -202,10 +202,11 @@ def build():
         for href in re.findall(r'<a\b[^>]*href=["\']([^"\']+)', html):
             if any(stale in href for stale in stale_patterns):
                 raise ValueError(f"Forbidden stale URL in generated navigation ({source}): {href}")
-            if href.startswith(("/cesko/", "/evropa/", "/afrika/", "/asie/", "/amerika/", "/svet/")):
-                if href not in urls:
+            route_href = href.split("?", 1)[0]
+            if route_href.startswith(("/cesko/", "/evropa/", "/afrika/", "/asie/", "/amerika/", "/svet/")):
+                if route_href not in urls:
                     raise ValueError(f"Exercise href is not present in exercises/index.json ({source}): {href}")
-                target_for_href = generated.get(href)
+                target_for_href = generated.get(route_href)
                 if target_for_href is None or not target_for_href.is_file():
                     raise ValueError(f"Exercise href has no physical generated index.html ({source}): {href}")
         if source != homepage_path and "catalog-category" in html:
