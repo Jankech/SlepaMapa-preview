@@ -34,7 +34,8 @@
       "aliases": [
         "Algeria"
       ],
-      "regionId": "north-africa"
+      "regionId": "north-africa",
+      "difficulty": "easy"
     },
     {
       "number": 2,
@@ -91,7 +92,8 @@
       "aliases": [
         "Cameroon"
       ],
-      "regionId": "central-africa"
+      "regionId": "central-africa",
+      "difficulty": "easy"
     },
     {
       "number": 9,
@@ -163,7 +165,8 @@
       "aliases": [
         "Egypt"
       ],
-      "regionId": "north-africa"
+      "regionId": "north-africa",
+      "difficulty": "easy"
     },
     {
       "number": 17,
@@ -196,7 +199,8 @@
       "aliases": [
         "Ethiopia"
       ],
-      "regionId": "east-africa"
+      "regionId": "east-africa",
+      "difficulty": "easy"
     },
     {
       "number": 21,
@@ -221,7 +225,8 @@
       "aliases": [
         "Ghana"
       ],
-      "regionId": "west-africa"
+      "regionId": "west-africa",
+      "difficulty": "easy"
     },
     {
       "number": 24,
@@ -245,7 +250,8 @@
       "aliases": [
         "Kenya"
       ],
-      "regionId": "east-africa"
+      "regionId": "east-africa",
+      "difficulty": "easy"
     },
     {
       "number": 27,
@@ -277,7 +283,8 @@
       "aliases": [
         "Madagascar"
       ],
-      "regionId": "east-africa"
+      "regionId": "east-africa",
+      "difficulty": "easy"
     },
     {
       "number": 31,
@@ -317,7 +324,8 @@
       "aliases": [
         "Morocco"
       ],
-      "regionId": "north-africa"
+      "regionId": "north-africa",
+      "difficulty": "easy"
     },
     {
       "number": 36,
@@ -349,7 +357,8 @@
       "aliases": [
         "Nigeria"
       ],
-      "regionId": "west-africa"
+      "regionId": "west-africa",
+      "difficulty": "easy"
     },
     {
       "number": 40,
@@ -374,7 +383,8 @@
       "aliases": [
         "Senegal"
       ],
-      "regionId": "west-africa"
+      "regionId": "west-africa",
+      "difficulty": "easy"
     },
     {
       "number": 43,
@@ -406,7 +416,8 @@
       "aliases": [
         "South Africa"
       ],
-      "regionId": "south-africa"
+      "regionId": "south-africa",
+      "difficulty": "easy"
     },
     {
       "number": 47,
@@ -431,7 +442,8 @@
         "Tanzania",
         "United Republic of Tanzania"
       ],
-      "regionId": "east-africa"
+      "regionId": "east-africa",
+      "difficulty": "easy"
     },
     {
       "number": 50,
@@ -447,7 +459,8 @@
       "aliases": [
         "Tunisia"
       ],
-      "regionId": "north-africa"
+      "regionId": "north-africa",
+      "difficulty": "easy"
     },
     {
       "number": 52,

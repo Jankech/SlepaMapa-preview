@@ -126,7 +126,8 @@
     {
       "number": 17,
       "name": "Něva",
-      "regionId": "north-europe"
+      "regionId": "north-europe",
+      "difficulty": "easy"
     },
     {
       "number": 18,

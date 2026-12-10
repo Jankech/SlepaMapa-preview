@@ -145,7 +145,8 @@
           ]
         ]
       },
-      "regionId": "north-africa"
+      "regionId": "north-africa",
+      "difficulty": "easy"
     },
     {
       "number": 2,
@@ -964,7 +965,8 @@
           ]
         ]
       },
-      "regionId": "central-africa"
+      "regionId": "central-africa",
+      "difficulty": "easy"
     },
     {
       "number": 9,
@@ -1900,7 +1902,8 @@
           ]
         ]
       },
-      "regionId": "north-africa"
+      "regionId": "north-africa",
+      "difficulty": "easy"
     },
     {
       "number": 17,
@@ -2368,7 +2371,8 @@
           ]
         ]
       },
-      "regionId": "east-africa"
+      "regionId": "east-africa",
+      "difficulty": "easy"
     },
     {
       "number": 21,
@@ -2719,7 +2723,8 @@
           ]
         ]
       },
-      "regionId": "west-africa"
+      "regionId": "west-africa",
+      "difficulty": "easy"
     },
     {
       "number": 24,
@@ -3070,7 +3075,8 @@
           ]
         ]
       },
-      "regionId": "east-africa"
+      "regionId": "east-africa",
+      "difficulty": "easy"
     },
     {
       "number": 27,
@@ -3421,7 +3427,8 @@
           ]
         ]
       },
-      "regionId": "north-africa"
+      "regionId": "north-africa",
+      "difficulty": "easy"
     },
     {
       "number": 30,
@@ -4123,7 +4130,8 @@
           ]
         ]
       },
-      "regionId": "north-africa"
+      "regionId": "north-africa",
+      "difficulty": "easy"
     },
     {
       "number": 36,
@@ -4591,7 +4599,8 @@
           ]
         ]
       },
-      "regionId": "west-africa"
+      "regionId": "west-africa",
+      "difficulty": "easy"
     },
     {
       "number": 40,
@@ -4942,7 +4951,8 @@
           ]
         ]
       },
-      "regionId": "west-africa"
+      "regionId": "west-africa",
+      "difficulty": "easy"
     },
     {
       "number": 43,
@@ -5410,7 +5420,8 @@
           ]
         ]
       },
-      "regionId": "south-africa"
+      "regionId": "south-africa",
+      "difficulty": "easy"
     },
     {
       "number": 47,
@@ -5995,7 +6006,8 @@
           ]
         ]
       },
-      "regionId": "north-africa"
+      "regionId": "north-africa",
+      "difficulty": "easy"
     },
     {
       "number": 52,
@@ -6112,7 +6124,8 @@
           ]
         ]
       },
-      "regionId": "east-africa"
+      "regionId": "east-africa",
+      "difficulty": "easy"
     },
     {
       "number": 53,

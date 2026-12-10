@@ -385,7 +385,8 @@
       "aliases": [
         "Ukraine"
       ],
-      "regionId": "east-europe"
+      "regionId": "east-europe",
+      "difficulty": "easy"
     },
     {
       "number": 44,
