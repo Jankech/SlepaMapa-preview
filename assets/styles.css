@@ -15,7 +15,7 @@ button{cursor:pointer;font-weight:650;background:#174d70;color:#fff;border:0;mar
 #riverListPanel summary{cursor:pointer;font-size:13px;font-weight:750;color:#173b57;padding:5px 2px}
 .control-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .control-buttons button{margin-top:6px}
-.exercise-timer{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:34px;margin-top:3px;padding:6px 10px;border:1px solid #dce5eb;border-radius:8px;background:#f4f7f9;color:#173b57;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.exercise-timer{grid-column:auto;display:flex;align-items:center;justify-content:center;justify-self:stretch;min-width:0;min-height:34px;margin-top:6px;padding:5px 7px;border:1px solid #dce5eb;border-radius:8px;background:#f4f7f9;color:#173b57;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
 #reset{margin-top:6px}
 .river-item{padding:6px 9px;border-radius:7px;background:#f0f4f7;font-size:13px;color:#354454;display:flex;gap:8px;align-items:center}
 .river-item .num{width:23px;color:#718091;font-size:11px}
@@ -677,3 +677,13 @@ html:has(body.create-map-page),body.create-map-page{height:auto!important;min-he
 .exercise-card-button--single{border-radius:8px;min-height:34px;padding:7px 12px}
 .exercise-card-actions .exercise-card-button span{display:inline;margin:0;color:inherit;font-size:10px;font-weight:650;line-height:1.1;opacity:.82}
 @media(max-width:390px){.exercise-card-actions{gap:5px}.exercise-card-button{padding:5px 8px;font-size:10px}.exercise-card-actions .exercise-card-button span{font-size:9px}}
+
+/* Keep region selection immediately visible in the mobile exercise panel. */
+.exercise-region-filter{position:sticky;top:-9px;z-index:30;flex-wrap:nowrap;gap:8px;margin:0 -2px 8px;padding:8px 9px;border-radius:8px;box-shadow:0 2px 7px rgba(20,45,65,.08)}
+.exercise-region-filter label{flex:0 0 auto;white-space:nowrap;font-size:12px}
+.exercise-region-filter select{min-width:0;width:100%;padding:7px 9px;font-size:13px}
+@media(max-width:760px){
+ .exercise-region-filter{align-items:center;flex-direction:row;gap:8px;top:-9px}
+ .exercise-region-filter select{flex:1;min-width:0;width:1%;padding:7px 8px}
+ .exercise-timer{font-size:11px;min-height:34px;padding:5px 6px}
+}
