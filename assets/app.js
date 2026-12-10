@@ -19,7 +19,7 @@
   return smartMapsPromise;
  }
 
- window.__slepaExerciseContext=()=>{const id=exercise?.id||$('exerciseSelect')?.value||'';const baseTitle=exercise?.appTitle||$('exerciseSelect')?.selectedOptions?.[0]?.textContent||id;const difficulty=exerciseDifficultyChoice?selectedDifficulty:'easy';const region=selectedRegion||'all';const regionName=activeRegionConfig?.name||'Všechny regiony';return {id,title:baseTitle,difficulty,region,leaderboardId:id+'::'+difficulty+'::'+region,displayTitle:baseTitle+' · '+(difficulty==='easy'?'Easy':'Hard')+' · '+regionName};};
+ window.__slepaExerciseContext=()=>{const id=exercise?.id||$('exerciseSelect')?.value||'';const baseTitle=exercise?.appTitle||$('exerciseSelect')?.selectedOptions?.[0]?.textContent||id;const difficulty=exerciseDifficultyChoice?selectedDifficulty:'all';const region=selectedRegion||'all';const regionName=activeRegionConfig?.name||'Všechny regiony';return {id,title:baseTitle,difficulty,region,leaderboardId:id+'::'+difficulty+'::'+region,displayTitle:baseTitle+(exerciseDifficultyChoice?' · '+(selectedDifficulty==='easy'?'Easy':'Hard'):'')+(region!=='all'?' · '+regionName:'')};};
  window.__slepaMapContext=()=>{if(!map)return {};const center=map.getCenter();return {center:{lng:center.lng,lat:center.lat},zoom:map.getZoom()};};$('setupVersion').textContent=APP_VERSION;$('appVersion').textContent='Slepá mapa '+APP_VERSION;
  function updateFooterClock(){const value=new Intl.DateTimeFormat('cs-CZ',{dateStyle:'short',timeStyle:'medium'}).format(new Date());['setupDateTime','footerDateTime'].forEach(id=>{const el=$(id);if(el)el.textContent=value;});}
  updateFooterClock();setInterval(updateFooterClock,30000);
@@ -168,27 +168,7 @@
   });
  }
  function exerciseUrl(file){return '/SlepaMapa-preview/exercises/'+String(file).split('/').map(encodeURIComponent).join('/');}
- function showDifficultyChooser(file,config){
-  exerciseDifficultyChoice=config.items.length>15;
-  if(!exerciseDifficultyChoice){selectedDifficulty='easy';startExercise();return;}
-  const easyCount=config.items.filter(item=>item.difficulty==='easy').length;
-  if(!easyCount){$('setupStatus').textContent='Cvičení zatím nemá připravenou úroveň Easy.';return;}
-  selectedRegion='all';activeRegionConfig=null;
-  const panel=document.createElement('section');panel.id='difficultyChooser';panel.className='difficulty-chooser';
-  const heading=document.createElement('h2');heading.textContent='Vyber obtížnost';panel.appendChild(heading);
-  const description=document.createElement('p');description.textContent='Hard obsahuje všechny položky, Easy pouze základní výběr.';panel.appendChild(description);
-  const buttons=document.createElement('div');buttons.className='difficulty-options';
-  [['easy','Easy',easyCount],['hard','Hard',config.items.length]].forEach(([value,label,count])=>{
-   const button=document.createElement('button');button.type='button';button.className='difficulty-choice';
-   const strong=document.createElement('strong');strong.textContent=label;
-   const small=document.createElement('small');small.textContent=count+' položek';
-   button.append(strong,small);button.addEventListener('click',()=>{selectedDifficulty=value;panel.remove();startExercise();});buttons.appendChild(button);
-  });
-  panel.appendChild(buttons);
-  const setup=$('setupPanel');$('difficultyChooser')?.remove();setup.insertBefore(panel,$('exerciseSelect'));
-  $('setupStatus').textContent='Vyber obtížnost a spusť cvičení.';
- }
- function renderRegionFilter(config){
+function renderRegionFilter(config){
   $('exerciseRegionFilter')?.remove();
   const regions=Array.isArray(config.regions)?config.regions:[];
   if(!regions.length){activeRegionConfig=null;selectedRegion='all';return;}
@@ -204,7 +184,7 @@
  }
  async function loadRegistry(){
   const forcedFile=window.SLEPAMAPA_EXERCISE_FILE||document.documentElement.dataset.exercise||'';
-  if(forcedFile){const select=$('exerciseSelect');const option=document.createElement('option');option.value=forcedFile;option.textContent='Aktuální cvičení';select.appendChild(option);select.value=forcedFile;selectedRegion='all';const response=await fetch(exerciseUrl(forcedFile),{cache:'no-store'});if(!response.ok)throw new Error('Nelze načíst cvičení (HTTP '+response.status+').');const config=await response.json();showDifficultyChooser(forcedFile,config);return;}
+  if(forcedFile){const select=$('exerciseSelect');const option=document.createElement('option');option.value=forcedFile;option.textContent='Aktuální cvičení';select.appendChild(option);select.value=forcedFile;selectedRegion='all';const requestedDifficulty=new URLSearchParams(location.search).get('difficulty');selectedDifficulty=requestedDifficulty==='easy'?'easy':'hard';startExercise();return;}
   const response=await fetch('/SlepaMapa-preview/exercises/index.json',{cache:'no-store'});
   if(!response.ok)throw new Error('Nelze načíst katalog cvičení (HTTP '+response.status+').');
   const registry=await response.json();exerciseRegistry=registry.exercises||[];
@@ -221,12 +201,15 @@
    const grid=document.createElement('div');grid.className='catalog-grid';
    category.items.forEach(item=>{
     const option=document.createElement('option');option.value=item.file;option.textContent=item.title;select.appendChild(option);
-    const card=document.createElement('a');card.href=item.url||('/'+String(item.category||'').toLowerCase()+'/'+(item.slug||'' )+'/');card.className='exercise-card';
+    const baseUrl=item.url||('/'+String(item.category||'').toLowerCase()+'/'+(item.slug||'')+'/');
+    const card=document.createElement('article');card.className='exercise-card';
     const title=document.createElement('strong');title.textContent=item.title;card.appendChild(title);
     const desc=document.createElement('span');desc.textContent=item.description||'Procvičování na slepé mapě.';card.appendChild(desc);
-    const meta=document.createElement('small');meta.textContent=(item.itemCount||'')+' položek · '+((Number(item.itemCount)||0)>15?'Easy / Hard':'Easy')+' · Otevřít cvičení →';card.appendChild(meta);
-    
-    grid.appendChild(card);
+    const actions=document.createElement('div');actions.className='exercise-card-actions';
+    const addAction=(difficulty,label,count,modifier)=>{const link=document.createElement('a');link.className='exercise-card-button'+(modifier?' '+modifier:'');link.href=baseUrl+(difficulty?'?difficulty='+difficulty:'');link.textContent=label;if(count){const detail=document.createElement('span');detail.textContent=count+' položek';link.appendChild(detail);}actions.appendChild(link);};
+    if(item.hasDifficultyLevels){addAction('easy','Easy',item.easyCount,'exercise-card-button--easy');addAction('hard','Hard',item.itemCount,'exercise-card-button--hard');}
+    else addAction('', 'Otevřít cvičení', '', 'exercise-card-button--single');
+    card.appendChild(actions);grid.appendChild(card);
    });
    section.appendChild(grid);catalog.appendChild(section);
   });
@@ -238,7 +221,7 @@
   }
   const forced=window.SLEPAMAPA_EXERCISE_FILE||document.documentElement.dataset.exercise||'';
   const direct=exerciseRegistry.find(item=>item.file===forced)||exerciseRegistry.find(item=>item.url===location.pathname);
-  if(direct){select.value=direct.file;startExercise();}
+  if(direct){select.value=direct.file;const requestedDifficulty=new URLSearchParams(location.search).get('difficulty');selectedDifficulty=requestedDifficulty==='easy'?'easy':'hard';startExercise();}
  }
  async function initializeExerciseLayer(config){
   const sources=config.dataSources||(config.dataSource?[config.dataSource]:[]);
@@ -617,10 +600,11 @@
    const response=await fetch(exerciseUrl(file),{cache:'no-store'});if(!response.ok)throw new Error('Nelze načíst cvičení (HTTP '+response.status+').');
    exercise=await response.json();if(!Array.isArray(exercise.items)||!exercise.items.length)throw new Error('Cvičení neobsahuje žádné položky.');
    const allItems=exercise.items;
-   exerciseDifficultyChoice=allItems.length>15;
-   if(!exerciseDifficultyChoice)selectedDifficulty='easy';
-   const difficultyItems=exerciseDifficultyChoice&&selectedDifficulty==='easy'?allItems.filter(item=>item.difficulty==='easy'):allItems;
-   if(exerciseDifficultyChoice&&selectedDifficulty==='easy'&&!difficultyItems.length)throw new Error('Pro toto cvičení zatím nejsou připravené položky Easy.');
+   const easyItems=allItems.filter(item=>item.difficulty==='easy');
+   exerciseDifficultyChoice=easyItems.length>0&&easyItems.length<allItems.length;
+   if(exerciseDifficultyChoice){if(selectedDifficulty!=='easy')selectedDifficulty='hard';}
+   else selectedDifficulty=easyItems.length===allItems.length&&easyItems.length?'easy':'hard';
+   const difficultyItems=exerciseDifficultyChoice&&selectedDifficulty==='easy'?easyItems:allItems;
    const availableRegions=Array.isArray(exercise.regions)?exercise.regions:[];
    activeRegionConfig=availableRegions.find(region=>region.id===selectedRegion)||null;
    if(selectedRegion!=='all'&&!activeRegionConfig)selectedRegion='all';

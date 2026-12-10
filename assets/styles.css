@@ -662,17 +662,18 @@ html:has(body.create-map-page),body.create-map-page{height:auto!important;min-he
 .exercise-card.has-badge{padding-top:31px}
 @media(max-width:760px){.home-highlights{grid-template-columns:1fr;gap:14px;padding:0 16px 18px}.highlight-section h2{font-size:17px}.highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.highlight-tile{min-height:44px;padding:9px;font-size:12px}.exercise-card-badges{top:7px;right:7px}.exercise-card.has-badge{padding-top:29px}}
 @media(max-width:390px){.highlight-grid{grid-template-columns:1fr}}
-
-/* Exercise difficulty and regional filters */
-.difficulty-chooser{max-width:620px;margin:18px auto;padding:20px;border:1px solid #dce5eb;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(20,50,70,.08);color:#173b57}
-.difficulty-chooser h2{margin:0 0 6px;font-size:20px}
-.difficulty-chooser p{margin:0 0 14px;color:#607487;font-size:14px;line-height:1.45}
-.difficulty-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.difficulty-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;padding:12px;border:1px solid #cbd8e2;border-radius:12px;background:#f6f9fb;color:#173b57;font:inherit;cursor:pointer}
-.difficulty-choice:hover,.difficulty-choice:focus-visible{border-color:#287aa6;background:#edf6fb}
-.difficulty-choice strong{font-size:17px}
-.difficulty-choice small{font-size:12px;color:#607487}
+/* Regional selector styling */
 .exercise-region-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 14px;padding:10px 12px;border:1px solid #dce5eb;border-radius:10px;background:#f7f9fb}
 .exercise-region-filter label{font-size:13px;font-weight:700;color:#173b57}
 .exercise-region-filter select{flex:1;min-width:170px;max-width:100%;padding:9px 11px;border:1px solid #cbd5df;border-radius:8px;background:#fff;color:#173b57;font:inherit}
 @media(max-width:520px){.difficulty-chooser{margin:12px 0;padding:16px}.exercise-region-filter{align-items:stretch;flex-direction:column;gap:6px}.exercise-region-filter select{width:100%;box-sizing:border-box}}
+
+/* Direct difficulty actions on exercise tiles */
+.exercise-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:auto;padding-top:12px}
+.exercise-card-button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:38px;padding:8px 10px;border:1px solid #cbdde1;border-radius:9px;background:#f4f9f8;color:#175d59;text-align:center;text-decoration:none;font-size:13px;font-weight:800;line-height:1.2;transition:background .15s,border-color .15s}
+.exercise-card-button:hover,.exercise-card-button:focus-visible{border-color:#62a69e;background:#e8f5f2}
+.exercise-card-button--hard{border-color:#cbd5df;background:#f5f7f9;color:#28445a}
+.exercise-card-button--hard:hover,.exercise-card-button--hard:focus-visible{border-color:#8ea8b8;background:#edf3f7}
+.exercise-card-button--single{grid-column:1/-1}
+.exercise-card-actions .exercise-card-button span{display:inline;margin:0;color:inherit;font-size:11px;font-weight:650;line-height:1.2}
+@media(max-width:390px){.exercise-card-actions{gap:6px}.exercise-card-button{padding:8px 5px;font-size:12px}}
