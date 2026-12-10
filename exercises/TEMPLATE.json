@@ -36,7 +36,9 @@
         45,
         25,
         55
-      ]
+      ],
+      "regionId": "example-region",
+      "difficulty": "easy"
     },
     {
       "number": 2,
@@ -54,6 +56,19 @@
       "params": {
         "where": "1=1",
         "outFields": "OBJECTID,NAME"
+      }
+    }
+  ],
+  "regions": [
+    {
+      "id": "example-region",
+      "name": "Ukázková oblast",
+      "map": {
+        "center": [
+          15,
+          50
+        ],
+        "zoom": 5
       }
     }
   ]

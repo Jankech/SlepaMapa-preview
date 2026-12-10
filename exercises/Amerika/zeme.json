@@ -33,14 +33,17 @@
       "name": "Antigua a Barbuda",
       "aliases": [
         "Antigua and Barbuda"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 2,
       "name": "Argentina",
       "aliases": [
         "Argentina"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "south-america"
     },
     {
       "number": 3,
@@ -48,21 +51,24 @@
       "aliases": [
         "Bahamas",
         "The Bahamas"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 4,
       "name": "Barbados",
       "aliases": [
         "Barbados"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 5,
       "name": "Belize",
       "aliases": [
         "Belize"
-      ]
+      ],
+      "regionId": "central-america"
     },
     {
       "number": 6,
@@ -70,189 +76,225 @@
       "aliases": [
         "Bolivia",
         "Plurinational State of Bolivia"
-      ]
+      ],
+      "regionId": "south-america"
     },
     {
       "number": 7,
       "name": "Brazílie",
       "aliases": [
         "Brazil"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "south-america"
     },
     {
       "number": 8,
       "name": "Kanada",
       "aliases": [
         "Canada"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "north-america"
     },
     {
       "number": 9,
       "name": "Chile",
       "aliases": [
         "Chile"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "south-america"
     },
     {
       "number": 10,
       "name": "Kolumbie",
       "aliases": [
         "Colombia"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "south-america"
     },
     {
       "number": 11,
       "name": "Kostarika",
       "aliases": [
         "Costa Rica"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "central-america"
     },
     {
       "number": 12,
       "name": "Kuba",
       "aliases": [
         "Cuba"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "north-america"
     },
     {
       "number": 13,
       "name": "Dominika",
       "aliases": [
         "Dominica"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 14,
       "name": "Dominikánská republika",
       "aliases": [
         "Dominican Republic"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 15,
       "name": "Ekvádor",
       "aliases": [
         "Ecuador"
-      ]
+      ],
+      "regionId": "south-america"
     },
     {
       "number": 16,
       "name": "Salvador",
       "aliases": [
         "El Salvador"
-      ]
+      ],
+      "regionId": "central-america"
     },
     {
       "number": 17,
       "name": "Grenada",
       "aliases": [
         "Grenada"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 18,
       "name": "Guatemala",
       "aliases": [
         "Guatemala"
-      ]
+      ],
+      "regionId": "central-america"
     },
     {
       "number": 19,
       "name": "Guyana",
       "aliases": [
         "Guyana"
-      ]
+      ],
+      "regionId": "south-america"
     },
     {
       "number": 20,
       "name": "Haiti",
       "aliases": [
         "Haiti"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 21,
       "name": "Honduras",
       "aliases": [
         "Honduras"
-      ]
+      ],
+      "regionId": "central-america"
     },
     {
       "number": 22,
       "name": "Jamajka",
       "aliases": [
         "Jamaica"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 23,
       "name": "Mexiko",
       "aliases": [
         "Mexico"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "north-america"
     },
     {
       "number": 24,
       "name": "Nikaragua",
       "aliases": [
         "Nicaragua"
-      ]
+      ],
+      "regionId": "central-america"
     },
     {
       "number": 25,
       "name": "Panama",
       "aliases": [
         "Panama"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "central-america"
     },
     {
       "number": 26,
       "name": "Paraguay",
       "aliases": [
         "Paraguay"
-      ]
+      ],
+      "regionId": "south-america"
     },
     {
       "number": 27,
       "name": "Peru",
       "aliases": [
         "Peru"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "south-america"
     },
     {
       "number": 28,
       "name": "Svatý Kryštof a Nevis",
       "aliases": [
         "Saint Kitts and Nevis"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 29,
       "name": "Svatá Lucie",
       "aliases": [
         "Saint Lucia"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 30,
       "name": "Svatý Vincenc a Grenadiny",
       "aliases": [
         "Saint Vincent and the Grenadines"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 31,
       "name": "Surinam",
       "aliases": [
         "Suriname"
-      ]
+      ],
+      "regionId": "south-america"
     },
     {
       "number": 32,
       "name": "Trinidad a Tobago",
       "aliases": [
         "Trinidad and Tobago"
-      ]
+      ],
+      "regionId": "north-america"
     },
     {
       "number": 33,
@@ -261,14 +303,17 @@
         "United States",
         "United States of America",
         "USA"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "north-america"
     },
     {
       "number": 34,
       "name": "Uruguay",
       "aliases": [
         "Uruguay"
-      ]
+      ],
+      "regionId": "south-america"
     },
     {
       "number": 35,
@@ -276,9 +321,46 @@
       "aliases": [
         "Venezuela",
         "Venezuela, Bolivarian Republic of"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "south-america"
     }
   ],
   "title": "Státy",
-  "slug": "staty"
+  "slug": "staty",
+  "regions": [
+    {
+      "id": "north-america",
+      "name": "Severní Amerika",
+      "map": {
+        "center": [
+          -100,
+          45
+        ],
+        "zoom": 3
+      }
+    },
+    {
+      "id": "central-america",
+      "name": "Střední Amerika",
+      "map": {
+        "center": [
+          -85,
+          15
+        ],
+        "zoom": 4.7
+      }
+    },
+    {
+      "id": "south-america",
+      "name": "Jižní Amerika",
+      "map": {
+        "center": [
+          -60,
+          -15
+        ],
+        "zoom": 3.2
+      }
+    }
+  ]
 }

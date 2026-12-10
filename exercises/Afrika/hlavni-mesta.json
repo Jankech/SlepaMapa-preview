@@ -144,7 +144,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-africa"
     },
     {
       "number": 2,
@@ -260,7 +261,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "central-africa"
     },
     {
       "number": 3,
@@ -376,7 +378,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 4,
@@ -492,7 +495,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-africa"
     },
     {
       "number": 5,
@@ -608,7 +612,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 6,
@@ -724,7 +729,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 7,
@@ -840,7 +846,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-africa"
     },
     {
       "number": 8,
@@ -956,7 +963,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "central-africa"
     },
     {
       "number": 9,
@@ -1072,7 +1080,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "central-africa"
     },
     {
       "number": 10,
@@ -1188,7 +1197,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "central-africa"
     },
     {
       "number": 11,
@@ -1304,7 +1314,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 12,
@@ -1420,7 +1431,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "central-africa"
     },
     {
       "number": 13,
@@ -1536,7 +1548,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "central-africa"
     },
     {
       "number": 14,
@@ -1652,7 +1665,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 15,
@@ -1768,7 +1782,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 16,
@@ -1884,7 +1899,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-africa"
     },
     {
       "number": 17,
@@ -2000,7 +2016,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "central-africa"
     },
     {
       "number": 18,
@@ -2116,7 +2133,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 19,
@@ -2232,7 +2250,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-africa"
     },
     {
       "number": 20,
@@ -2348,7 +2367,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 21,
@@ -2464,7 +2484,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "central-africa"
     },
     {
       "number": 22,
@@ -2580,7 +2601,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 23,
@@ -2696,7 +2718,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 24,
@@ -2812,7 +2835,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 25,
@@ -2928,7 +2952,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 26,
@@ -3044,7 +3069,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 27,
@@ -3160,7 +3186,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-africa"
     },
     {
       "number": 28,
@@ -3276,7 +3303,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 29,
@@ -3392,7 +3420,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-africa"
     },
     {
       "number": 30,
@@ -3508,7 +3537,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 31,
@@ -3624,7 +3654,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 32,
@@ -3740,7 +3771,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 33,
@@ -3856,7 +3888,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 34,
@@ -3972,7 +4005,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 35,
@@ -4088,7 +4122,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-africa"
     },
     {
       "number": 36,
@@ -4204,7 +4239,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-africa"
     },
     {
       "number": 37,
@@ -4320,7 +4356,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-africa"
     },
     {
       "number": 38,
@@ -4436,7 +4473,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 39,
@@ -4552,7 +4590,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 40,
@@ -4668,7 +4707,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 41,
@@ -4784,7 +4824,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "central-africa"
     },
     {
       "number": 42,
@@ -4900,7 +4941,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 43,
@@ -5016,7 +5058,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 44,
@@ -5132,7 +5175,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 45,
@@ -5248,7 +5292,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 46,
@@ -5364,7 +5409,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-africa"
     },
     {
       "number": 47,
@@ -5480,7 +5526,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 48,
@@ -5596,7 +5643,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-africa"
     },
     {
       "number": 49,
@@ -5712,7 +5760,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 50,
@@ -5828,7 +5877,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "west-africa"
     },
     {
       "number": 51,
@@ -5944,7 +5994,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-africa"
     },
     {
       "number": 52,
@@ -6060,7 +6111,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-africa"
     },
     {
       "number": 53,
@@ -6176,7 +6228,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-africa"
     },
     {
       "number": 54,
@@ -6292,9 +6345,67 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-africa"
     }
   ],
   "title": "Hlavní města",
-  "dataAttribution": "Souřadnice hlavních měst: Natural Earth / veřejné geografické zdroje."
+  "dataAttribution": "Souřadnice hlavních měst: Natural Earth / veřejné geografické zdroje.",
+  "regions": [
+    {
+      "id": "north-africa",
+      "name": "Severní Afrika",
+      "map": {
+        "center": [
+          15,
+          25
+        ],
+        "zoom": 3.5
+      }
+    },
+    {
+      "id": "west-africa",
+      "name": "Západní Afrika",
+      "map": {
+        "center": [
+          -5,
+          10
+        ],
+        "zoom": 3.6
+      }
+    },
+    {
+      "id": "central-africa",
+      "name": "Střední Afrika",
+      "map": {
+        "center": [
+          20,
+          0
+        ],
+        "zoom": 3.5
+      }
+    },
+    {
+      "id": "east-africa",
+      "name": "Východní Afrika",
+      "map": {
+        "center": [
+          38,
+          0
+        ],
+        "zoom": 3.5
+      }
+    },
+    {
+      "id": "south-africa",
+      "name": "Jižní Afrika",
+      "map": {
+        "center": [
+          25,
+          -25
+        ],
+        "zoom": 3.5
+      }
+    }
+  ]
 }

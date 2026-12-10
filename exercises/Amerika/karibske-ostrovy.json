@@ -32,35 +32,40 @@
       "name": "Kuba",
       "aliases": [
         "Cuba"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "number": 2,
       "name": "Hispaniola",
       "aliases": [
         "Hispaniola"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "number": 3,
       "name": "Jamajka",
       "aliases": [
         "Jamaica"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "number": 4,
       "name": "Portoriko",
       "aliases": [
         "Puerto Rico"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "number": 5,
       "name": "Bahamy",
       "aliases": [
         "The Bahamas"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "number": 6,
@@ -137,14 +142,16 @@
       "name": "Guadeloupe",
       "aliases": [
         "Guadeloupe"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "number": 17,
       "name": "Dominika",
       "aliases": [
         "Dominica"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "number": 18,
@@ -179,7 +186,8 @@
       "name": "Grenada",
       "aliases": [
         "Grenada"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "number": 23,
@@ -207,14 +215,16 @@
       "name": "Trinidad",
       "aliases": [
         "Trinidad"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "number": 27,
       "name": "Tobago",
       "aliases": [
         "Tobago"
-      ]
+      ],
+      "difficulty": "easy"
     }
   ],
   "seoTitle": "Karibské ostrovy – slepá mapa online | Slepá mapa",

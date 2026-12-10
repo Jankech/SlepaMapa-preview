@@ -18,111 +18,150 @@
   "items": [
     {
       "number": 11,
-      "name": "Vltava"
+      "name": "Vltava",
+      "difficulty": "easy",
+      "regionId": "bohemia"
     },
     {
       "number": 12,
-      "name": "Labe"
+      "name": "Labe",
+      "difficulty": "easy",
+      "regionId": "bohemia"
     },
     {
       "number": 13,
-      "name": "Morava"
+      "name": "Morava",
+      "difficulty": "easy",
+      "regionId": "moravia"
     },
     {
       "number": 14,
-      "name": "Ohře"
+      "name": "Ohře",
+      "difficulty": "easy",
+      "regionId": "bohemia"
     },
     {
       "number": 15,
-      "name": "Sázava"
+      "name": "Sázava",
+      "difficulty": "easy",
+      "regionId": "bohemia"
     },
     {
       "number": 16,
-      "name": "Dyje"
+      "name": "Dyje",
+      "difficulty": "easy",
+      "regionId": "moravia"
     },
     {
       "number": 17,
-      "name": "Jihlava"
+      "name": "Jihlava",
+      "difficulty": "easy",
+      "regionId": "moravia"
     },
     {
       "number": 18,
-      "name": "Svratka"
+      "name": "Svratka",
+      "difficulty": "easy",
+      "regionId": "moravia"
     },
     {
       "number": 19,
-      "name": "Jizera"
+      "name": "Jizera",
+      "difficulty": "easy",
+      "regionId": "bohemia"
     },
     {
       "number": 20,
-      "name": "Lužnice"
+      "name": "Lužnice",
+      "difficulty": "easy",
+      "regionId": "bohemia"
     },
     {
       "number": 21,
-      "name": "Berounka"
+      "name": "Berounka",
+      "difficulty": "easy",
+      "regionId": "bohemia"
     },
     {
       "number": 22,
-      "name": "Odra"
+      "name": "Odra",
+      "difficulty": "easy",
+      "regionId": "silesia"
     },
     {
       "number": 23,
-      "name": "Otava"
+      "name": "Otava",
+      "regionId": "bohemia"
     },
     {
       "number": 24,
-      "name": "Opava"
+      "name": "Opava",
+      "regionId": "silesia"
     },
     {
       "number": 25,
-      "name": "Radbuza"
+      "name": "Radbuza",
+      "regionId": "bohemia"
     },
     {
       "number": 26,
-      "name": "Chrudimka"
+      "name": "Chrudimka",
+      "regionId": "bohemia"
     },
     {
       "number": 27,
-      "name": "Úhlava"
+      "name": "Úhlava",
+      "regionId": "bohemia"
     },
     {
       "number": 28,
-      "name": "Želivka"
+      "name": "Želivka",
+      "regionId": "bohemia"
     },
     {
       "number": 29,
-      "name": "Mže"
+      "name": "Mže",
+      "regionId": "bohemia"
     },
     {
       "number": 30,
-      "name": "Tichá Orlice"
+      "name": "Tichá Orlice",
+      "regionId": "bohemia"
     },
     {
       "number": 31,
-      "name": "Střela"
+      "name": "Střela",
+      "regionId": "bohemia"
     },
     {
       "number": 32,
-      "name": "Ploučnice"
+      "name": "Ploučnice",
+      "regionId": "bohemia"
     },
     {
       "number": 33,
-      "name": "Moravice"
+      "name": "Moravice",
+      "regionId": "silesia"
     },
     {
       "number": 34,
-      "name": "Oslava"
+      "name": "Oslava",
+      "regionId": "moravia"
     },
     {
       "number": 35,
-      "name": "Svitava"
+      "name": "Svitava",
+      "regionId": "moravia"
     },
     {
       "number": 36,
-      "name": "Úslava"
+      "name": "Úslava",
+      "regionId": "bohemia"
     },
     {
       "number": 37,
-      "name": "Divoká Orlice"
+      "name": "Divoká Orlice",
+      "regionId": "bohemia"
     },
     {
       "number": 38,
@@ -135,7 +174,8 @@
         48.8,
         14.45,
         49.5
-      ]
+      ],
+      "regionId": "bohemia"
     },
     {
       "number": "38b",
@@ -148,15 +188,18 @@
         49.5,
         15.4,
         50
-      ]
+      ],
+      "regionId": "bohemia"
     },
     {
       "number": 39,
-      "name": "Malše"
+      "name": "Malše",
+      "regionId": "bohemia"
     },
     {
       "number": 40,
-      "name": "Doubrava"
+      "name": "Doubrava",
+      "regionId": "bohemia"
     },
     {
       "number": 41,
@@ -164,7 +207,8 @@
       "aliases": [
         "Cerne jezero",
         "Černé jezero"
-      ]
+      ],
+      "regionId": "bohemia"
     },
     {
       "number": 42,
@@ -172,7 +216,8 @@
       "aliases": [
         "Vodní nádrž Slapy",
         "vodni nadrz Slapy"
-      ]
+      ],
+      "regionId": "bohemia"
     },
     {
       "number": 43,
@@ -181,7 +226,8 @@
         "Orlik",
         "Vodní nádrž Orlík",
         "vodni nadrz Orlik"
-      ]
+      ],
+      "regionId": "bohemia"
     }
   ],
   "geometryType": "mixed",
@@ -215,5 +261,40 @@
     "hideWater": false
   },
   "title": "Řeky a vodní plochy",
-  "slug": "reky"
+  "slug": "reky",
+  "regions": [
+    {
+      "id": "bohemia",
+      "name": "Čechy",
+      "map": {
+        "center": [
+          15,
+          50.2
+        ],
+        "zoom": 6.1
+      }
+    },
+    {
+      "id": "moravia",
+      "name": "Morava",
+      "map": {
+        "center": [
+          17.2,
+          49.3
+        ],
+        "zoom": 6.2
+      }
+    },
+    {
+      "id": "silesia",
+      "name": "Slezsko",
+      "map": {
+        "center": [
+          18.1,
+          49.9
+        ],
+        "zoom": 7
+      }
+    }
+  ]
 }

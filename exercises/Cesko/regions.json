@@ -32,72 +32,86 @@
     {
       "number": 1,
       "name": "Hlavní město Praha",
-      "code": "CZ010"
+      "code": "CZ010",
+      "regionId": "bohemia"
     },
     {
       "number": 2,
       "name": "Středočeský kraj",
-      "code": "CZ020"
+      "code": "CZ020",
+      "regionId": "bohemia"
     },
     {
       "number": 3,
       "name": "Jihočeský kraj",
-      "code": "CZ031"
+      "code": "CZ031",
+      "regionId": "bohemia"
     },
     {
       "number": 4,
       "name": "Plzeňský kraj",
-      "code": "CZ032"
+      "code": "CZ032",
+      "regionId": "bohemia"
     },
     {
       "number": 5,
       "name": "Karlovarský kraj",
-      "code": "CZ041"
+      "code": "CZ041",
+      "regionId": "bohemia"
     },
     {
       "number": 6,
       "name": "Ústecký kraj",
-      "code": "CZ042"
+      "code": "CZ042",
+      "regionId": "bohemia"
     },
     {
       "number": 7,
       "name": "Liberecký kraj",
-      "code": "CZ051"
+      "code": "CZ051",
+      "regionId": "bohemia"
     },
     {
       "number": 8,
       "name": "Královéhradecký kraj",
-      "code": "CZ052"
+      "code": "CZ052",
+      "regionId": "bohemia"
     },
     {
       "number": 9,
       "name": "Pardubický kraj",
-      "code": "CZ053"
+      "code": "CZ053",
+      "regionId": "bohemia"
     },
     {
       "number": 10,
       "name": "Kraj Vysočina",
-      "code": "CZ063"
+      "code": "CZ063",
+      "regionId": "moravia"
     },
     {
       "number": 11,
       "name": "Jihomoravský kraj",
-      "code": "CZ064"
+      "code": "CZ064",
+      "regionId": "moravia"
     },
     {
       "number": 12,
       "name": "Olomoucký kraj",
-      "code": "CZ071"
+      "code": "CZ071",
+      "regionId": "moravia"
     },
     {
       "number": 13,
       "name": "Zlínský kraj",
-      "code": "CZ072"
+      "code": "CZ072",
+      "regionId": "moravia"
     },
     {
       "number": 14,
       "name": "Moravskoslezský kraj",
-      "code": "CZ080"
+      "code": "CZ080",
+      "regionId": "silesia"
     }
   ],
   "baseMap": {
@@ -106,5 +120,40 @@
     "hideWater": true
   },
   "title": "Kraje",
-  "slug": "kraje"
+  "slug": "kraje",
+  "regions": [
+    {
+      "id": "bohemia",
+      "name": "Čechy",
+      "map": {
+        "center": [
+          15,
+          50.2
+        ],
+        "zoom": 6.1
+      }
+    },
+    {
+      "id": "moravia",
+      "name": "Morava",
+      "map": {
+        "center": [
+          17.2,
+          49.3
+        ],
+        "zoom": 6.2
+      }
+    },
+    {
+      "id": "silesia",
+      "name": "Slezsko",
+      "map": {
+        "center": [
+          18.1,
+          49.9
+        ],
+        "zoom": 7
+      }
+    }
+  ]
 }

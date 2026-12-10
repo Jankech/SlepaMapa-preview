@@ -137,7 +137,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "north-europe"
     },
     {
       "number": 2,
@@ -249,7 +251,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "north-europe"
     },
     {
       "number": 3,
@@ -361,7 +365,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "north-europe"
     },
     {
       "number": 4,
@@ -473,7 +479,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-europe"
     },
     {
       "number": 5,
@@ -585,7 +592,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-europe"
     },
     {
       "number": 6,
@@ -697,7 +705,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-europe"
     },
     {
       "number": 7,
@@ -809,7 +818,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "south-europe"
     },
     {
       "number": 8,
@@ -921,7 +932,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "south-europe"
     },
     {
       "number": 9,
@@ -1033,7 +1046,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "south-europe"
     },
     {
       "number": 10,
@@ -1145,7 +1160,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "east-europe"
     },
     {
       "number": 11,
@@ -1257,7 +1274,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-europe"
     },
     {
       "number": 12,
@@ -1289,7 +1307,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "west-europe"
     },
     {
       "number": 13,
@@ -1321,7 +1341,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "south-europe"
     },
     {
       "number": 14,
@@ -1353,7 +1375,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "central-europe"
     },
     {
       "number": 15,
@@ -1385,7 +1409,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "central-europe"
     },
     {
       "number": 16,
@@ -1417,7 +1443,9 @@
             ]
           ]
         ]
-      }
+      },
+      "difficulty": "easy",
+      "regionId": "north-europe"
     },
     {
       "number": 17,
@@ -1449,7 +1477,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-europe"
     },
     {
       "number": 18,
@@ -1481,7 +1510,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-europe"
     },
     {
       "number": 19,
@@ -1513,7 +1543,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-europe"
     },
     {
       "number": 20,
@@ -1545,7 +1576,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-europe"
     },
     {
       "number": 21,
@@ -1577,7 +1609,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-europe"
     },
     {
       "number": 22,
@@ -1609,7 +1642,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-europe"
     },
     {
       "number": 23,
@@ -1641,7 +1675,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "south-europe"
     },
     {
       "number": 24,
@@ -1673,7 +1708,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "east-europe"
     },
     {
       "number": 25,
@@ -1705,7 +1741,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-europe"
     },
     {
       "number": 26,
@@ -1737,7 +1774,8 @@
             ]
           ]
         ]
-      }
+      },
+      "regionId": "north-europe"
     }
   ],
   "dataSource": {
@@ -1746,5 +1784,62 @@
     "nameField": "name",
     "idField": "objectid"
   },
-  "hidden": true
+  "hidden": true,
+  "regions": [
+    {
+      "id": "north-europe",
+      "name": "Severní Evropa",
+      "map": {
+        "center": [
+          15,
+          61
+        ],
+        "zoom": 3.3
+      }
+    },
+    {
+      "id": "west-europe",
+      "name": "Západní Evropa",
+      "map": {
+        "center": [
+          0,
+          50
+        ],
+        "zoom": 4
+      }
+    },
+    {
+      "id": "central-europe",
+      "name": "Střední Evropa",
+      "map": {
+        "center": [
+          15,
+          50
+        ],
+        "zoom": 4
+      }
+    },
+    {
+      "id": "east-europe",
+      "name": "Východní Evropa",
+      "map": {
+        "center": [
+          35,
+          53
+        ],
+        "zoom": 3.5
+      }
+    },
+    {
+      "id": "south-europe",
+      "name": "Jižní Evropa",
+      "map": {
+        "center": [
+          15,
+          40
+        ],
+        "zoom": 4
+      }
+    }
+  ]
 }

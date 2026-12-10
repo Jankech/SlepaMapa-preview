@@ -35,8 +35,9 @@
   }
   async function openLeaderboard(){
     const selected=$("exerciseSelect");
-    exerciseId=selected?.value||exerciseId;
-    exerciseTitle=selected?.selectedOptions?.[0]?.textContent||exerciseTitle||exerciseId;
+    const context=window.__slepaExerciseContext?.()||{};
+    exerciseId=context.leaderboardId||context.id||selected?.value||exerciseId;
+    exerciseTitle=context.displayTitle||context.title||selected?.selectedOptions?.[0]?.textContent||exerciseTitle||exerciseId;
     mode=$("modeSelect")?.value||mode;
     if(!exerciseId){alert("Nejdřív vyber cvičení.");return;}
     try{
@@ -62,8 +63,8 @@
   });
   function startRun(){
     const context=window.__slepaExerciseContext?.()||{};
-    exerciseId=context.id||$("exerciseSelect")?.value||"";
-    exerciseTitle=context.title||$("exerciseSelect")?.selectedOptions?.[0]?.textContent||exerciseId;
+    exerciseId=context.leaderboardId||context.id||$("exerciseSelect")?.value||"";
+    exerciseTitle=context.displayTitle||context.title||$("exerciseSelect")?.selectedOptions?.[0]?.textContent||exerciseId;
     mode=$("modeSelect")?.value||"find";
     startedAt=Date.now();finishedDuration=0;completed=false;
   }

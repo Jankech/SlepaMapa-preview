@@ -126,7 +126,7 @@ def build():
             continue
         group_cards = "".join(
             f'<a class="exercise-card" href="{text(x["url"])}"><strong>{text(x["title"])}</strong>'
-            f'<span>{text(x["description"])}</span><small>{text(x["itemCount"])} položek · Otevřít cvičení →</small></a>'
+            f'<span>{text(x["description"])}</span><small>{text(x["itemCount"])} položek · {"Easy / Hard" if int(x["itemCount"]) > 15 else "Easy"} · Otevřít cvičení →</small></a>'
             for x in group
         )
         cards.append(f'<section class="catalog-category"><h2 class="catalog-heading">{text(category["title"])} <small>{len(group)} cvičení</small></h2><div class="catalog-grid">{group_cards}</div></section>')

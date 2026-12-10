@@ -13,8 +13,8 @@
     const exercise = window.__slepaExerciseContext?.() || {};
     session = {
       id: crypto.randomUUID(),
-      exerciseId: select.value,
-      title: exercise.title || select.options[select.selectedIndex]?.textContent || select.value,
+      exerciseId: exercise.leaderboardId || exercise.id || select.value,
+      title: exercise.displayTitle || exercise.title || select.options[select.selectedIndex]?.textContent || select.value,
       mode: $("modeSelect")?.value || "find",
       startedAt: new Date().toISOString()
     };
@@ -51,6 +51,8 @@
     session = null;
     sending = false;
   }
+
+  window.addEventListener("slepa:exercise-started", () => { if (session) close("abandoned"); setTimeout(begin, 0); });
 
   const panel = $("exercisePanel");
   if (panel) new MutationObserver(() => {

@@ -40,7 +40,8 @@
       "aliases": [
         "Lake Ladoga",
         "Ladoga"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 2,
@@ -48,7 +49,8 @@
       "aliases": [
         "Lake Onega",
         "Onega"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 3,
@@ -56,7 +58,8 @@
       "aliases": [
         "Vanern",
         "Lake Vanern"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 4,
@@ -64,14 +67,16 @@
       "aliases": [
         "Vattern",
         "Lake Vattern"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 5,
       "name": "Saimaa",
       "aliases": [
         "Lake Saimaa"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 6,
@@ -80,7 +85,8 @@
         "Lake Peipus",
         "Peipus",
         "Peipsi"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 7,
@@ -90,7 +96,8 @@
         "Lac Léman",
         "Lac Leman",
         "Genfersee"
-      ]
+      ],
+      "regionId": "central-europe"
     },
     {
       "number": 8,
@@ -98,21 +105,24 @@
       "aliases": [
         "Lake Constance",
         "Bodensee"
-      ]
+      ],
+      "regionId": "central-europe"
     },
     {
       "number": 9,
       "name": "Balaton",
       "aliases": [
         "Lake Balaton"
-      ]
+      ],
+      "regionId": "central-europe"
     },
     {
       "number": 10,
       "name": "Loch Ness",
       "aliases": [
         "Loch Ness"
-      ]
+      ],
+      "regionId": "north-europe"
     }
   ]
 }

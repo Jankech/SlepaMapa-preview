@@ -33,56 +33,64 @@
       "name": "Albánie",
       "aliases": [
         "Albania"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 2,
       "name": "Andorra",
       "aliases": [
         "Andorra"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 3,
       "name": "Rakousko",
       "aliases": [
         "Austria"
-      ]
+      ],
+      "regionId": "central-europe"
     },
     {
       "number": 4,
       "name": "Bělorusko",
       "aliases": [
         "Belarus"
-      ]
+      ],
+      "regionId": "east-europe"
     },
     {
       "number": 5,
       "name": "Belgie",
       "aliases": [
         "Belgium"
-      ]
+      ],
+      "regionId": "west-europe"
     },
     {
       "number": 6,
       "name": "Bosna a Hercegovina",
       "aliases": [
         "Bosnia and Herzegovina"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 7,
       "name": "Bulharsko",
       "aliases": [
         "Bulgaria"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 8,
       "name": "Chorvatsko",
       "aliases": [
         "Croatia"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 9,
@@ -90,119 +98,140 @@
       "aliases": [
         "Czechia",
         "Czech Republic"
-      ]
+      ],
+      "regionId": "central-europe"
     },
     {
       "number": 10,
       "name": "Dánsko",
       "aliases": [
         "Denmark"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 11,
       "name": "Estonsko",
       "aliases": [
         "Estonia"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 12,
       "name": "Finsko",
       "aliases": [
         "Finland"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 13,
       "name": "Francie",
       "aliases": [
         "France"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "west-europe"
     },
     {
       "number": 14,
       "name": "Německo",
       "aliases": [
         "Germany"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "central-europe"
     },
     {
       "number": 15,
       "name": "Řecko",
       "aliases": [
         "Greece"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "south-europe"
     },
     {
       "number": 16,
       "name": "Maďarsko",
       "aliases": [
         "Hungary"
-      ]
+      ],
+      "regionId": "central-europe"
     },
     {
       "number": 17,
       "name": "Island",
       "aliases": [
         "Iceland"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 18,
       "name": "Irsko",
       "aliases": [
         "Ireland"
-      ]
+      ],
+      "regionId": "west-europe"
     },
     {
       "number": 19,
       "name": "Itálie",
       "aliases": [
         "Italy"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "south-europe"
     },
     {
       "number": 20,
       "name": "Kosovo",
       "aliases": [
         "Kosovo"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 21,
       "name": "Lotyšsko",
       "aliases": [
         "Latvia"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 22,
       "name": "Lichtenštejnsko",
       "aliases": [
         "Liechtenstein"
-      ]
+      ],
+      "regionId": "central-europe"
     },
     {
       "number": 23,
       "name": "Litva",
       "aliases": [
         "Lithuania"
-      ]
+      ],
+      "regionId": "north-europe"
     },
     {
       "number": 24,
       "name": "Lucembursko",
       "aliases": [
         "Luxembourg"
-      ]
+      ],
+      "regionId": "west-europe"
     },
     {
       "number": 25,
       "name": "Malta",
       "aliases": [
         "Malta"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 26,
@@ -210,63 +239,76 @@
       "aliases": [
         "Moldova",
         "Republic of Moldova"
-      ]
+      ],
+      "regionId": "east-europe"
     },
     {
       "number": 27,
       "name": "Monako",
       "aliases": [
         "Monaco"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 28,
       "name": "Černá Hora",
       "aliases": [
         "Montenegro"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 29,
       "name": "Nizozemsko",
       "aliases": [
         "Netherlands"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "west-europe"
     },
     {
       "number": 30,
       "name": "Severní Makedonie",
       "aliases": [
         "North Macedonia"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 31,
       "name": "Norsko",
       "aliases": [
         "Norway"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "north-europe"
     },
     {
       "number": 32,
       "name": "Polsko",
       "aliases": [
         "Poland"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "central-europe"
     },
     {
       "number": 33,
       "name": "Portugalsko",
       "aliases": [
         "Portugal"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "south-europe"
     },
     {
       "number": 34,
       "name": "Rumunsko",
       "aliases": [
         "Romania"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 35,
@@ -274,14 +316,16 @@
       "aliases": [
         "Russia",
         "Russian Federation"
-      ]
+      ],
+      "regionId": "east-europe"
     },
     {
       "number": 36,
       "name": "San Marino",
       "aliases": [
         "San Marino"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 37,
@@ -289,49 +333,59 @@
       "aliases": [
         "Serbia",
         "Republic of Serbia"
-      ]
+      ],
+      "regionId": "south-europe"
     },
     {
       "number": 38,
       "name": "Slovensko",
       "aliases": [
         "Slovakia"
-      ]
+      ],
+      "regionId": "central-europe"
     },
     {
       "number": 39,
       "name": "Slovinsko",
       "aliases": [
         "Slovenia"
-      ]
+      ],
+      "regionId": "central-europe"
     },
     {
       "number": 40,
       "name": "Španělsko",
       "aliases": [
         "Spain"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "south-europe"
     },
     {
       "number": 41,
       "name": "Švédsko",
       "aliases": [
         "Sweden"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "north-europe"
     },
     {
       "number": 42,
       "name": "Švýcarsko",
       "aliases": [
         "Switzerland"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "central-europe"
     },
     {
       "number": 43,
       "name": "Ukrajina",
       "aliases": [
         "Ukraine"
-      ]
+      ],
+      "regionId": "east-europe"
     },
     {
       "number": 44,
@@ -340,7 +394,9 @@
         "United Kingdom",
         "UK",
         "Great Britain"
-      ]
+      ],
+      "difficulty": "easy",
+      "regionId": "west-europe"
     },
     {
       "number": 45,
@@ -348,9 +404,67 @@
       "aliases": [
         "Vatican City",
         "Vatican"
-      ]
+      ],
+      "regionId": "south-europe"
     }
   ],
   "title": "Státy",
-  "slug": "staty"
+  "slug": "staty",
+  "regions": [
+    {
+      "id": "north-europe",
+      "name": "Severní Evropa",
+      "map": {
+        "center": [
+          15,
+          61
+        ],
+        "zoom": 3.3
+      }
+    },
+    {
+      "id": "west-europe",
+      "name": "Západní Evropa",
+      "map": {
+        "center": [
+          0,
+          50
+        ],
+        "zoom": 4
+      }
+    },
+    {
+      "id": "central-europe",
+      "name": "Střední Evropa",
+      "map": {
+        "center": [
+          15,
+          50
+        ],
+        "zoom": 4
+      }
+    },
+    {
+      "id": "east-europe",
+      "name": "Východní Evropa",
+      "map": {
+        "center": [
+          35,
+          53
+        ],
+        "zoom": 3.5
+      }
+    },
+    {
+      "id": "south-europe",
+      "name": "Jižní Evropa",
+      "map": {
+        "center": [
+          15,
+          40
+        ],
+        "zoom": 4
+      }
+    }
+  ]
 }

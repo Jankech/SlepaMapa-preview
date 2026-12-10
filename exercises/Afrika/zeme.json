@@ -33,42 +33,48 @@
       "name": "Alžírsko",
       "aliases": [
         "Algeria"
-      ]
+      ],
+      "regionId": "north-africa"
     },
     {
       "number": 2,
       "name": "Angola",
       "aliases": [
         "Angola"
-      ]
+      ],
+      "regionId": "central-africa"
     },
     {
       "number": 3,
       "name": "Benin",
       "aliases": [
         "Benin"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 4,
       "name": "Botswana",
       "aliases": [
         "Botswana"
-      ]
+      ],
+      "regionId": "south-africa"
     },
     {
       "number": 5,
       "name": "Burkina Faso",
       "aliases": [
         "Burkina Faso"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 6,
       "name": "Burundi",
       "aliases": [
         "Burundi"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 7,
@@ -76,42 +82,48 @@
       "aliases": [
         "Cabo Verde",
         "Cape Verde"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 8,
       "name": "Kamerun",
       "aliases": [
         "Cameroon"
-      ]
+      ],
+      "regionId": "central-africa"
     },
     {
       "number": 9,
       "name": "Středoafrická republika",
       "aliases": [
         "Central African Republic"
-      ]
+      ],
+      "regionId": "central-africa"
     },
     {
       "number": 10,
       "name": "Čad",
       "aliases": [
         "Chad"
-      ]
+      ],
+      "regionId": "central-africa"
     },
     {
       "number": 11,
       "name": "Komory",
       "aliases": [
         "Comoros"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 12,
       "name": "Konžská republika",
       "aliases": [
         "Republic of the Congo"
-      ]
+      ],
+      "regionId": "central-africa"
     },
     {
       "number": 13,
@@ -124,7 +136,8 @@
         "DRC",
         "Congo, The Democratic Republic of the"
       ],
-      "code": "COD"
+      "code": "COD",
+      "regionId": "central-africa"
     },
     {
       "number": 14,
@@ -133,35 +146,40 @@
         "Ivory Coast",
         "Cote d'Ivoire",
         "Côte d'Ivoire"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 15,
       "name": "Džibutsko",
       "aliases": [
         "Djibouti"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 16,
       "name": "Egypt",
       "aliases": [
         "Egypt"
-      ]
+      ],
+      "regionId": "north-africa"
     },
     {
       "number": 17,
       "name": "Rovníková Guinea",
       "aliases": [
         "Equatorial Guinea"
-      ]
+      ],
+      "regionId": "central-africa"
     },
     {
       "number": 18,
       "name": "Eritrea",
       "aliases": [
         "Eritrea"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 19,
@@ -169,21 +187,24 @@
       "aliases": [
         "Eswatini",
         "Swaziland"
-      ]
+      ],
+      "regionId": "south-africa"
     },
     {
       "number": 20,
       "name": "Etiopie",
       "aliases": [
         "Ethiopia"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 21,
       "name": "Gabon",
       "aliases": [
         "Gabon"
-      ]
+      ],
+      "regionId": "central-africa"
     },
     {
       "number": 22,
@@ -191,133 +212,152 @@
       "aliases": [
         "Gambia",
         "The Gambia"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 23,
       "name": "Ghana",
       "aliases": [
         "Ghana"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 24,
       "name": "Guinea",
       "aliases": [
         "Guinea"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 25,
       "name": "Guinea-Bissau",
       "aliases": [
         "Guinea-Bissau"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 26,
       "name": "Keňa",
       "aliases": [
         "Kenya"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 27,
       "name": "Lesotho",
       "aliases": [
         "Lesotho"
-      ]
+      ],
+      "regionId": "south-africa"
     },
     {
       "number": 28,
       "name": "Libérie",
       "aliases": [
         "Liberia"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 29,
       "name": "Libye",
       "aliases": [
         "Libya"
-      ]
+      ],
+      "regionId": "north-africa"
     },
     {
       "number": 30,
       "name": "Madagaskar",
       "aliases": [
         "Madagascar"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 31,
       "name": "Malawi",
       "aliases": [
         "Malawi"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 32,
       "name": "Mali",
       "aliases": [
         "Mali"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 33,
       "name": "Mauritánie",
       "aliases": [
         "Mauritania"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 34,
       "name": "Mauricius",
       "aliases": [
         "Mauritius"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 35,
       "name": "Maroko",
       "aliases": [
         "Morocco"
-      ]
+      ],
+      "regionId": "north-africa"
     },
     {
       "number": 36,
       "name": "Mosambik",
       "aliases": [
         "Mozambique"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 37,
       "name": "Namibie",
       "aliases": [
         "Namibia"
-      ]
+      ],
+      "regionId": "south-africa"
     },
     {
       "number": 38,
       "name": "Niger",
       "aliases": [
         "Niger"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 39,
       "name": "Nigérie",
       "aliases": [
         "Nigeria"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 40,
       "name": "Rwanda",
       "aliases": [
         "Rwanda"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 41,
@@ -325,56 +365,64 @@
       "aliases": [
         "Sao Tome and Principe",
         "São Tomé and Príncipe"
-      ]
+      ],
+      "regionId": "central-africa"
     },
     {
       "number": 42,
       "name": "Senegal",
       "aliases": [
         "Senegal"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 43,
       "name": "Seychely",
       "aliases": [
         "Seychelles"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 44,
       "name": "Sierra Leone",
       "aliases": [
         "Sierra Leone"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 45,
       "name": "Somálsko",
       "aliases": [
         "Somalia"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 46,
       "name": "Jihoafrická republika",
       "aliases": [
         "South Africa"
-      ]
+      ],
+      "regionId": "south-africa"
     },
     {
       "number": 47,
       "name": "Jižní Súdán",
       "aliases": [
         "South Sudan"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 48,
       "name": "Súdán",
       "aliases": [
         "Sudan"
-      ]
+      ],
+      "regionId": "north-africa"
     },
     {
       "number": 49,
@@ -382,44 +430,107 @@
       "aliases": [
         "Tanzania",
         "United Republic of Tanzania"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 50,
       "name": "Togo",
       "aliases": [
         "Togo"
-      ]
+      ],
+      "regionId": "west-africa"
     },
     {
       "number": 51,
       "name": "Tunisko",
       "aliases": [
         "Tunisia"
-      ]
+      ],
+      "regionId": "north-africa"
     },
     {
       "number": 52,
       "name": "Uganda",
       "aliases": [
         "Uganda"
-      ]
+      ],
+      "regionId": "east-africa"
     },
     {
       "number": 53,
       "name": "Zambie",
       "aliases": [
         "Zambia"
-      ]
+      ],
+      "regionId": "south-africa"
     },
     {
       "number": 54,
       "name": "Zimbabwe",
       "aliases": [
         "Zimbabwe"
-      ]
+      ],
+      "regionId": "south-africa"
     }
   ],
   "title": "Státy",
-  "slug": "staty"
+  "slug": "staty",
+  "regions": [
+    {
+      "id": "north-africa",
+      "name": "Severní Afrika",
+      "map": {
+        "center": [
+          15,
+          25
+        ],
+        "zoom": 3.5
+      }
+    },
+    {
+      "id": "west-africa",
+      "name": "Západní Afrika",
+      "map": {
+        "center": [
+          -5,
+          10
+        ],
+        "zoom": 3.6
+      }
+    },
+    {
+      "id": "central-africa",
+      "name": "Střední Afrika",
+      "map": {
+        "center": [
+          20,
+          0
+        ],
+        "zoom": 3.5
+      }
+    },
+    {
+      "id": "east-africa",
+      "name": "Východní Afrika",
+      "map": {
+        "center": [
+          38,
+          0
+        ],
+        "zoom": 3.5
+      }
+    },
+    {
+      "id": "south-africa",
+      "name": "Jižní Afrika",
+      "map": {
+        "center": [
+          25,
+          -25
+        ],
+        "zoom": 3.5
+      }
+    }
+  ]
 }

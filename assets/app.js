@@ -189,7 +189,7 @@
     const card=document.createElement('a');card.href=item.url||('/'+String(item.category||'').toLowerCase()+'/'+(item.slug||'' )+'/');card.className='exercise-card';
     const title=document.createElement('strong');title.textContent=item.title;card.appendChild(title);
     const desc=document.createElement('span');desc.textContent=item.description||'Procvičování na slepé mapě.';card.appendChild(desc);
-    const meta=document.createElement('small');meta.textContent=(item.itemCount||'')+' položek · Otevřít cvičení →';card.appendChild(meta);
+    const meta=document.createElement('small');meta.textContent=(item.itemCount||'')+' položek · '+((Number(item.itemCount)||0)>15?'Easy / Hard':'Easy')+' · Otevřít cvičení →';card.appendChild(meta);
     
     grid.appendChild(card);
    });

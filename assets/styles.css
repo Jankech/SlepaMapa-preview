@@ -662,3 +662,17 @@ html:has(body.create-map-page),body.create-map-page{height:auto!important;min-he
 .exercise-card.has-badge{padding-top:31px}
 @media(max-width:760px){.home-highlights{grid-template-columns:1fr;gap:14px;padding:0 16px 18px}.highlight-section h2{font-size:17px}.highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.highlight-tile{min-height:44px;padding:9px;font-size:12px}.exercise-card-badges{top:7px;right:7px}.exercise-card.has-badge{padding-top:29px}}
 @media(max-width:390px){.highlight-grid{grid-template-columns:1fr}}
+
+/* Exercise difficulty and regional filters */
+.difficulty-chooser{max-width:620px;margin:18px auto;padding:20px;border:1px solid #dce5eb;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(20,50,70,.08);color:#173b57}
+.difficulty-chooser h2{margin:0 0 6px;font-size:20px}
+.difficulty-chooser p{margin:0 0 14px;color:#607487;font-size:14px;line-height:1.45}
+.difficulty-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.difficulty-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;padding:12px;border:1px solid #cbd8e2;border-radius:12px;background:#f6f9fb;color:#173b57;font:inherit;cursor:pointer}
+.difficulty-choice:hover,.difficulty-choice:focus-visible{border-color:#287aa6;background:#edf6fb}
+.difficulty-choice strong{font-size:17px}
+.difficulty-choice small{font-size:12px;color:#607487}
+.exercise-region-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 14px;padding:10px 12px;border:1px solid #dce5eb;border-radius:10px;background:#f7f9fb}
+.exercise-region-filter label{font-size:13px;font-weight:700;color:#173b57}
+.exercise-region-filter select{flex:1;min-width:170px;max-width:100%;padding:9px 11px;border:1px solid #cbd5df;border-radius:8px;background:#fff;color:#173b57;font:inherit}
+@media(max-width:520px){.difficulty-chooser{margin:12px 0;padding:16px}.exercise-region-filter{align-items:stretch;flex-direction:column;gap:6px}.exercise-region-filter select{width:100%;box-sizing:border-box}}
