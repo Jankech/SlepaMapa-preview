@@ -1,6 +1,6 @@
 (()=> {
  const APP_VERSION='v2.1.2';const apiKey=decodeURIComponent('Nks9q7VYoJQux5c%2B2X6ZYxVhZTllaEZsBVa2B5hPTVd1xqJ6t7WBNO%2BoDJp9zo1w');
- let rivers=[];let exercise=null;let exerciseRegistry=[];let listPreviewTimer=null;let activePreview=null;
+ let rivers=[];let exercise=null;let exerciseRegistry=[];let listPreviewTimer=null;let activePreview=null;let exerciseStartedAt=null;let exerciseTimerInterval=null;
  const $=id=>document.getElementById(id);$('openExerciseSelector')?.addEventListener('click',()=>{const panel=$('exerciseSelector');if(panel){panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'center'});}});let map=null,fc=null,score=0,attempts=0,target=null,answered=false,selectedOnMap=null,mode='find',advanceTimer=null;let resultLabels=[],resultFeatures=[],tempFeatures=[],tempLabels=[],history=[],historyIndex=-1,errors=0,hintLevel=0;
  let itemByNormalizedName=new Map(),itemByCode=new Map(),featuresByName=new Map(),featureByName=new Map(),projectedPointCache=new WeakMap();
  const mapEl=$('map');let mapStatus=null;let riverState={};
@@ -25,6 +25,20 @@
  updateFooterClock();setInterval(updateFooterClock,30000);
  const setStatus=t=>{$('status').textContent=t;if(mapStatus){mapStatus.textContent=t;mapStatus.className=/Načít|Připravuji/.test(t)?'loading':'ready';}};
  const stats=()=>{$('score').textContent=score;$('attempts').textContent=attempts;$('errors').textContent=errors};
+ function updateExerciseTimer(){
+  const timer=$('exerciseTimer');if(!timer||exerciseStartedAt===null)return;
+  const elapsed=Math.max(0,Math.floor((Date.now()-exerciseStartedAt)/1000));
+  const hours=Math.floor(elapsed/3600),minutes=Math.floor((elapsed%3600)/60),seconds=elapsed%60;
+  const value=hours?`${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`:`${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+  timer.textContent='Čas '+value;
+ }
+ function startExerciseTimer(){
+  clearInterval(exerciseTimerInterval);exerciseStartedAt=Date.now();
+  let timer=$('exerciseTimer');
+  if(!timer){timer=document.createElement('div');timer.id='exerciseTimer';timer.className='exercise-timer';timer.setAttribute('role','timer');timer.setAttribute('aria-label','Čas od začátku cvičení');$('show').parentElement.appendChild(timer);}
+  updateExerciseTimer();exerciseTimerInterval=setInterval(updateExerciseTimer,1000);
+ }
+ function stopExerciseTimer(){clearInterval(exerciseTimerInterval);exerciseTimerInterval=null;exerciseStartedAt=null;}
  function showFullMap(){
   if(!map)return;
   let bounds=exercise?.map?.bounds||exercise?.mapBounds||[[12.0,48.4],[18.9,51.2]];
@@ -557,7 +571,7 @@
  $('fullPreview').addEventListener('click',previewAllItems);
  async function startExercise(){
   const file=$('exerciseSelect').value;if(!file){$('setupStatus').textContent='Nejdřív vyber cvičení.';return;}
-  mode='find';
+  mode='find';startExerciseTimer();
   // Reset immediately so the previous exercise is never shown while the next one loads.
   clearTimeout(advanceTimer);advanceTimer=null;clearTimeout(listPreviewTimer);listPreviewTimer=null;activePreview=null;
   rivers=[];exercise=null;fc=null;score=0;attempts=0;errors=0;target=null;answered=false;selectedOnMap=null;riverState={};resultFeatures=[];resultLabels=[];tempFeatures=[];tempLabels=[];history=[];historyIndex=-1;hintLevel=0;
@@ -602,11 +616,11 @@
     map.on('idle',()=>{if(exercise?.baseMap?.hideLabels||exercise?.baseMap?.hideWater)applyBaseMapSettings(exercise);});
    }
    $('feedback').textContent=mode==='identify'?'Klikni na položku na mapě. Pod mapou se zobrazí pole pro zadání jejího názvu.':'Najdi položku uvedenou nahoře a klikni na ni.';
-  }catch(e){$('setupStatus').textContent='Chyba: '+e.message;}
+  }catch(e){stopExerciseTimer();$('setupStatus').textContent='Chyba: '+e.message;}
  }
  $('startButton').addEventListener('click',startExercise);
  $('backToSetup').addEventListener('click',()=>{if(location.pathname!=='/') {location.href='/';return;}
-  $('exercisePanel').hidden=true;$('map').hidden=true;$('setupPanel').hidden=false;$('appMain').classList.add('setup');
+  stopExerciseTimer();$('exercisePanel').hidden=true;$('map').hidden=true;$('setupPanel').hidden=false;$('appMain').classList.add('setup');
   document.querySelector('header h1').textContent='Slepá mapa';document.querySelector('header p').textContent='Vyber cvičení a typ procvičování.';
   $('setupStatus').textContent='Vyber cvičení a typ procvičování.';
  });

@@ -15,6 +15,7 @@ button{cursor:pointer;font-weight:650;background:#174d70;color:#fff;border:0;mar
 #riverListPanel summary{cursor:pointer;font-size:13px;font-weight:750;color:#173b57;padding:5px 2px}
 .control-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .control-buttons button{margin-top:6px}
+.exercise-timer{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:34px;margin-top:3px;padding:6px 10px;border:1px solid #dce5eb;border-radius:8px;background:#f4f7f9;color:#173b57;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.03em}
 #reset{margin-top:6px}
 .river-item{padding:6px 9px;border-radius:7px;background:#f0f4f7;font-size:13px;color:#354454;display:flex;gap:8px;align-items:center}
 .river-item .num{width:23px;color:#718091;font-size:11px}
