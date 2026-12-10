@@ -42,7 +42,8 @@
       "code": "01",
       "aliases": [
         "Alabama"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 2,
@@ -51,7 +52,8 @@
       "aliases": [
         "Alaska"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "west-us"
     },
     {
       "number": 3,
@@ -60,7 +62,8 @@
       "aliases": [
         "Arizona"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "west-us"
     },
     {
       "number": 4,
@@ -68,7 +71,8 @@
       "code": "05",
       "aliases": [
         "Arkansas"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 5,
@@ -77,7 +81,8 @@
       "aliases": [
         "California"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "west-us"
     },
     {
       "number": 6,
@@ -86,7 +91,8 @@
       "aliases": [
         "Colorado"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "west-us"
     },
     {
       "number": 7,
@@ -94,7 +100,8 @@
       "code": "09",
       "aliases": [
         "Connecticut"
-      ]
+      ],
+      "regionId": "northeast-us"
     },
     {
       "number": 8,
@@ -102,7 +109,8 @@
       "code": "10",
       "aliases": [
         "Delaware"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 9,
@@ -111,7 +119,8 @@
       "aliases": [
         "Florida"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "south-us"
     },
     {
       "number": 10,
@@ -120,7 +129,8 @@
       "aliases": [
         "Georgia"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "south-us"
     },
     {
       "number": 11,
@@ -129,7 +139,8 @@
       "aliases": [
         "Hawaii"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "west-us"
     },
     {
       "number": 12,
@@ -137,7 +148,8 @@
       "code": "16",
       "aliases": [
         "Idaho"
-      ]
+      ],
+      "regionId": "west-us"
     },
     {
       "number": 13,
@@ -146,7 +158,8 @@
       "aliases": [
         "Illinois"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "midwest-us"
     },
     {
       "number": 14,
@@ -154,7 +167,8 @@
       "code": "18",
       "aliases": [
         "Indiana"
-      ]
+      ],
+      "regionId": "midwest-us"
     },
     {
       "number": 15,
@@ -162,7 +176,8 @@
       "code": "19",
       "aliases": [
         "Iowa"
-      ]
+      ],
+      "regionId": "midwest-us"
     },
     {
       "number": 16,
@@ -170,7 +185,8 @@
       "code": "20",
       "aliases": [
         "Kansas"
-      ]
+      ],
+      "regionId": "midwest-us"
     },
     {
       "number": 17,
@@ -178,7 +194,8 @@
       "code": "21",
       "aliases": [
         "Kentucky"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 18,
@@ -186,7 +203,8 @@
       "code": "22",
       "aliases": [
         "Louisiana"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 19,
@@ -194,7 +212,8 @@
       "code": "23",
       "aliases": [
         "Maine"
-      ]
+      ],
+      "regionId": "northeast-us"
     },
     {
       "number": 20,
@@ -202,7 +221,8 @@
       "code": "24",
       "aliases": [
         "Maryland"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 21,
@@ -210,7 +230,8 @@
       "code": "25",
       "aliases": [
         "Massachusetts"
-      ]
+      ],
+      "regionId": "northeast-us"
     },
     {
       "number": 22,
@@ -218,7 +239,8 @@
       "code": "26",
       "aliases": [
         "Michigan"
-      ]
+      ],
+      "regionId": "midwest-us"
     },
     {
       "number": 23,
@@ -226,7 +248,8 @@
       "code": "27",
       "aliases": [
         "Minnesota"
-      ]
+      ],
+      "regionId": "midwest-us"
     },
     {
       "number": 24,
@@ -234,7 +257,8 @@
       "code": "28",
       "aliases": [
         "Mississippi"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 25,
@@ -242,7 +266,8 @@
       "code": "29",
       "aliases": [
         "Missouri"
-      ]
+      ],
+      "regionId": "midwest-us"
     },
     {
       "number": 26,
@@ -250,7 +275,8 @@
       "code": "30",
       "aliases": [
         "Montana"
-      ]
+      ],
+      "regionId": "west-us"
     },
     {
       "number": 27,
@@ -258,7 +284,8 @@
       "code": "31",
       "aliases": [
         "Nebraska"
-      ]
+      ],
+      "regionId": "midwest-us"
     },
     {
       "number": 28,
@@ -266,7 +293,8 @@
       "code": "32",
       "aliases": [
         "Nevada"
-      ]
+      ],
+      "regionId": "west-us"
     },
     {
       "number": 29,
@@ -274,7 +302,8 @@
       "code": "33",
       "aliases": [
         "New Hampshire"
-      ]
+      ],
+      "regionId": "northeast-us"
     },
     {
       "number": 30,
@@ -282,7 +311,8 @@
       "code": "34",
       "aliases": [
         "New Jersey"
-      ]
+      ],
+      "regionId": "northeast-us"
     },
     {
       "number": 31,
@@ -290,7 +320,8 @@
       "code": "35",
       "aliases": [
         "New Mexico"
-      ]
+      ],
+      "regionId": "west-us"
     },
     {
       "number": 32,
@@ -299,7 +330,8 @@
       "aliases": [
         "New York"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "northeast-us"
     },
     {
       "number": 33,
@@ -307,7 +339,8 @@
       "code": "37",
       "aliases": [
         "North Carolina"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 34,
@@ -315,7 +348,8 @@
       "code": "38",
       "aliases": [
         "North Dakota"
-      ]
+      ],
+      "regionId": "midwest-us"
     },
     {
       "number": 35,
@@ -324,7 +358,8 @@
       "aliases": [
         "Ohio"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "midwest-us"
     },
     {
       "number": 36,
@@ -332,7 +367,8 @@
       "code": "40",
       "aliases": [
         "Oklahoma"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 37,
@@ -340,7 +376,8 @@
       "code": "41",
       "aliases": [
         "Oregon"
-      ]
+      ],
+      "regionId": "west-us"
     },
     {
       "number": 38,
@@ -348,7 +385,8 @@
       "code": "42",
       "aliases": [
         "Pennsylvania"
-      ]
+      ],
+      "regionId": "northeast-us"
     },
     {
       "number": 39,
@@ -356,7 +394,8 @@
       "code": "44",
       "aliases": [
         "Rhode Island"
-      ]
+      ],
+      "regionId": "northeast-us"
     },
     {
       "number": 40,
@@ -364,7 +403,8 @@
       "code": "45",
       "aliases": [
         "South Carolina"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 41,
@@ -372,7 +412,8 @@
       "code": "46",
       "aliases": [
         "South Dakota"
-      ]
+      ],
+      "regionId": "midwest-us"
     },
     {
       "number": 42,
@@ -380,7 +421,8 @@
       "code": "47",
       "aliases": [
         "Tennessee"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 43,
@@ -389,7 +431,8 @@
       "aliases": [
         "Texas"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "south-us"
     },
     {
       "number": 44,
@@ -397,7 +440,8 @@
       "code": "49",
       "aliases": [
         "Utah"
-      ]
+      ],
+      "regionId": "west-us"
     },
     {
       "number": 45,
@@ -405,7 +449,8 @@
       "code": "50",
       "aliases": [
         "Vermont"
-      ]
+      ],
+      "regionId": "northeast-us"
     },
     {
       "number": 46,
@@ -413,7 +458,8 @@
       "code": "51",
       "aliases": [
         "Virginia"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 47,
@@ -422,7 +468,8 @@
       "aliases": [
         "Washington"
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "regionId": "west-us"
     },
     {
       "number": 48,
@@ -430,7 +477,8 @@
       "code": "54",
       "aliases": [
         "West Virginia"
-      ]
+      ],
+      "regionId": "south-us"
     },
     {
       "number": 49,
@@ -438,7 +486,8 @@
       "code": "55",
       "aliases": [
         "Wisconsin"
-      ]
+      ],
+      "regionId": "midwest-us"
     },
     {
       "number": 50,
@@ -446,7 +495,54 @@
       "code": "56",
       "aliases": [
         "Wyoming"
-      ]
+      ],
+      "regionId": "west-us"
+    }
+  ],
+  "regions": [
+    {
+      "id": "northeast-us",
+      "name": "Severovýchod",
+      "map": {
+        "center": [
+          -74,
+          42
+        ],
+        "zoom": 4.5
+      }
+    },
+    {
+      "id": "midwest-us",
+      "name": "Středozápad",
+      "map": {
+        "center": [
+          -92,
+          42
+        ],
+        "zoom": 4
+      }
+    },
+    {
+      "id": "south-us",
+      "name": "Jih",
+      "map": {
+        "center": [
+          -90,
+          32
+        ],
+        "zoom": 4
+      }
+    },
+    {
+      "id": "west-us",
+      "name": "Západ",
+      "map": {
+        "center": [
+          -116,
+          40
+        ],
+        "zoom": 3.7
+      }
     }
   ]
 }

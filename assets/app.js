@@ -600,10 +600,14 @@ function renderRegionFilter(config){
    const response=await fetch(exerciseUrl(file),{cache:'no-store'});if(!response.ok)throw new Error('Nelze načíst cvičení (HTTP '+response.status+').');
    exercise=await response.json();if(!Array.isArray(exercise.items)||!exercise.items.length)throw new Error('Cvičení neobsahuje žádné položky.');
    const allItems=exercise.items;
+   // Read the URL at the point of loading, not only during catalogue navigation.
+   // This keeps the chosen level intact on direct links and region changes.
+   const routeDifficulty=new URLSearchParams(window.location.search).get('difficulty');
+   if(routeDifficulty==='easy'||routeDifficulty==='hard')selectedDifficulty=routeDifficulty;
    const easyItems=allItems.filter(item=>item.difficulty==='easy');
    exerciseDifficultyChoice=easyItems.length>0&&easyItems.length<allItems.length;
-   if(exerciseDifficultyChoice){if(selectedDifficulty!=='easy')selectedDifficulty='hard';}
-   else selectedDifficulty=easyItems.length===allItems.length&&easyItems.length?'easy':'hard';
+   if(!exerciseDifficultyChoice)selectedDifficulty=easyItems.length===allItems.length&&easyItems.length?'easy':'hard';
+   if(exerciseDifficultyChoice&&selectedDifficulty==='easy'&&!easyItems.length)throw new Error('Pro úroveň Easy nejsou připravené žádné položky.');
    const difficultyItems=exerciseDifficultyChoice&&selectedDifficulty==='easy'?easyItems:allItems;
    const availableRegions=Array.isArray(exercise.regions)?exercise.regions:[];
    activeRegionConfig=availableRegions.find(region=>region.id===selectedRegion)||null;
