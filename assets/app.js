@@ -203,6 +203,7 @@ function renderRegionFilter(config){
     const option=document.createElement('option');option.value=item.file;option.textContent=item.title;select.appendChild(option);
     const baseUrl=item.url||('/'+String(item.category||'').toLowerCase()+'/'+(item.slug||'')+'/');
     const card=document.createElement('article');card.className='exercise-card';
+    const primary=document.createElement('a');primary.className='exercise-card-primary';primary.href=baseUrl+'?difficulty=hard';primary.setAttribute('aria-label','Otevřít cvičení: '+item.title);card.appendChild(primary);
     const title=document.createElement('strong');title.textContent=item.title;card.appendChild(title);
     const desc=document.createElement('span');desc.textContent=item.description||'Procvičování na slepé mapě.';card.appendChild(desc);
     const actions=document.createElement('div');actions.className='exercise-card-actions';

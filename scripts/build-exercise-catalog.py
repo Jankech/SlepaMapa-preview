@@ -127,7 +127,9 @@ def build():
         if not group:
             continue
         group_cards = "".join(
-            f'<article class="exercise-card"><strong>{text(x["title"])}</strong>'
+            f'<article class="exercise-card">'
+            f'<a class="exercise-card-primary" href="{text(x["url"])}?difficulty=hard" aria-label="Otevřít cvičení: {text(x["title"])}"></a>'
+            f'<strong>{text(x["title"])}</strong>'
             f'<span>{text(x["description"])}</span><div class="exercise-card-actions">'
             + (
                 f'<a class="exercise-card-button exercise-card-button--easy" href="{text(x["url"])}?difficulty=easy">Easy <span>{x["easyCount"]} položek</span></a>'

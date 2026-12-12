@@ -687,3 +687,10 @@ html:has(body.create-map-page),body.create-map-page{height:auto!important;min-he
  .exercise-region-filter select{flex:1;min-width:0;width:1%;padding:7px 8px}
  .exercise-timer{font-size:11px;min-height:34px;padding:5px 6px}
 }
+
+
+/* Restore the full exercise card as a primary clickable surface while keeping level links above it. */
+.exercise-card{position:relative}
+.exercise-card-primary{position:absolute;inset:0;z-index:0;border-radius:inherit;text-decoration:none}
+.exercise-card-primary:focus-visible{outline:3px solid #287b91;outline-offset:3px}
+.exercise-card-actions{position:relative;z-index:1}
