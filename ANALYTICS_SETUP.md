@@ -1,6 +1,6 @@
 # Analytika a žebříček SlepéMapy
 
-Analytické relace neobsahují jméno ani surovou IP adresu. Worker vytvoří měsíčně rotovaný HMAC otisk IP a uloží pouze otisk u relace. Každá relace vytvoří nejvýše dva zápisy: začátek při spuštění a závěrečný souhrn při dokončení nebo opuštění. Jednotlivé odpovědi se samostatně neukládají. Přezdívka se posílá pouze při dobrovolném uložení výsledku do TOP 10 a ukládá se odděleně od analytických relací.
+Analytika nezaznamenává jména, e-maily, surové IP adresy ani jednotlivé odpovědi. Vedle relací cvičení zaznamenává také zobrazení stránek, otevření cvičení, vyhledávání v katalogu, výběr regionu/obtížnosti a chyby načítání mapy. Každý záznam události obsahuje náhodné ID aktuální karty, cestu stránky a omezená metadata. Worker může vytvořit měsíčně rotovaný HMAC otisk IP pro souhrnný počet unikátních návštěvníků; surovou IP neukládá. Hledaný text ani celá URL odkazující stránky se neukládají. Přezdívka se posílá pouze při dobrovolném uložení výsledku do TOP 10 a ukládá se odděleně od analytických relací.
 
 ## Nasazení
 1. V Cloudflare vytvoř Worker a KV namespace.
@@ -28,7 +28,7 @@ Analytické relace neobsahují jméno ani surovou IP adresu. Worker vytvoří m�
 - Otisk se mění každý měsíc; unikátní návštěvnost lze počítat jen v rámci měsíce.
 - Analytické relace neobsahují jména, e-maily ani jednotlivé odpovědi. Přezdívky jsou uloženy jen v samostatných záznamech TOP 10.
 - HMAC otisk IP je pseudonymní údaj, ne automaticky anonymní údaj. Před veřejným nasazením doplň na web informaci o analytice, účelu a době uchování.
-- Panel statistik zůstává veřejný stejně jako současný panel Přehled cvičení. Pro neveřejný přístup je potřeba autentizace, například Cloudflare Access.
+- Endpoint `/summary` vyžaduje `X-Admin-Token`; bez platného `ADMIN_TOKEN` vrací 401. Admin dashboard vyžaduje zadání stejného tokenu. Detailní analytika se neukládá do sdílené edge cache.
 
 ## Omezení
 Počítadla se posílají pouze v závěrečném souhrnu. Nedokončené relace se při opuštění označí jako abandoned. Dokončení se automaticky rozpozná u režimu Najdi položku na mapě. Dokončení se rozpoznává v obou režimech. U režimu Klikni a pojmenuj se dokončení spustí po správném pojmenování všech položek.

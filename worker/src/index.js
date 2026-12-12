@@ -10,7 +10,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (!allowed.includes(origin)) return json({ error: "Origin not allowed" }, 403, headers);
     const url = new URL(request.url);
-    const publicWrite = request.method === "POST" && ["/feedback", "/issue", "/request", "/session", "/leaderboard"].includes(url.pathname);
+    const publicWrite = request.method === "POST" && ["/feedback", "/issue", "/request", "/session", "/event", "/leaderboard"].includes(url.pathname);
     if (publicWrite) {
       const declaredLength = Number(request.headers.get("Content-Length") || 0);
       if (declaredLength > 65536) return json({ error: "Payload too large" }, 413, headers);
@@ -65,6 +65,25 @@ export default {
         console.error("New-message email notification failed:", error);
       }
       return json({ok:true,id},201,headers);
+    }
+    if (url.pathname === "/event" && request.method === "POST") {
+      let b; try { b = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, headers); }
+      const allowedEvents = new Set(["page_view","catalog_search","exercise_open","exercise_started","exercise_completed","exercise_abandoned","map_load_error","region_selected","difficulty_selected"]);
+      const eventName = typeof b?.event_name === "string" ? b.event_name : "";
+      const sessionId = typeof b?.session_id === "string" && /^[a-f0-9-]{36}$/i.test(b.session_id) ? b.session_id : "";
+      const pagePath = typeof b?.page_path === "string" && /^\/[a-zA-Z0-9/_-]{0,180}$/.test(b.page_path) ? b.page_path : "";
+      if (!allowedEvents.has(eventName) || !sessionId || !pagePath) return json({ error: "Invalid analytics event" }, 400, headers);
+      const exerciseId = typeof b.exercise_id === "string" ? b.exercise_id.slice(0,160) : "";
+      const referrerHost = typeof b.referrer_host === "string" && /^[a-z0-9.-]{1,120}$/i.test(b.referrer_host) ? b.referrer_host.toLowerCase() : "";
+      const utmSource = typeof b.utm_source === "string" && /^[a-zA-Z0-9_.-]{1,80}$/.test(b.utm_source) ? b.utm_source : "";
+      const queryLength = Number.isInteger(b.query_length) ? Math.max(0, Math.min(120, b.query_length)) : null;
+      const ip = request.headers.get("CF-Connecting-IP") || "";
+      const month = new Date().toISOString().slice(0,7);
+      const ip_hash = ip && env.IP_HASH_SECRET ? await hmacHex(env.IP_HASH_SECRET, month + ":" + ip) : null;
+      const created_at = new Date().toISOString();
+      const record = { event_name:eventName, session_id:sessionId, page_path:pagePath, exercise_id:exerciseId, referrer_host:referrerHost, utm_source:utmSource, query_length:queryLength, created_at, ip_hash, ip_hash_month:month };
+      await env.SESSIONS.put("event:" + created_at.slice(0,10) + ":" + crypto.randomUUID(), JSON.stringify(record), { expirationTtl:7776000 });
+      return json({ ok:true }, 202, headers);
     }
     if (url.pathname === "/session" && request.method === "POST") {
       let b; try { b = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, headers); }
@@ -203,8 +222,8 @@ export default {
         const p=Object.fromEntries(dateParts.formatToParts(d).map(x=>[x.type,x.value]));
         return p.year+"-"+p.month+"-"+p.day===day;
       };
-      const counts={sessions:0,leaderboard:0};
-      for(const prefix of ["session:","leaderboard:"]){
+      const counts={sessions:0,leaderboard:0,events:0};
+      for(const prefix of ["session:","leaderboard:","event:"]){
         let cursor;
         do {
           const page=await env.SESSIONS.list({prefix,cursor,limit:1000});
@@ -229,7 +248,7 @@ export default {
             if(exerciseId&&value.exercise_id!==exerciseId)continue;
             const stamp=prefix==="session:"?value.started_at:value.created_at;
             if(!matchesDate(stamp))continue;
-            counts[prefix==="session:"?"sessions":"leaderboard"]++;
+            counts[prefix==="session:"?"sessions":prefix==="event:"?"events":"leaderboard"]++;
             if(action==="delete")await env.SESSIONS.delete(item.name);
           }
           cursor=page.cursor;
@@ -238,17 +257,9 @@ export default {
       return json({ok:true,action,...counts},200,headers);
     }
     if (url.pathname === "/summary" && request.method === "GET") {
-      // Summary is read-only analytics; ADMIN_TOKEN is reserved for destructive admin actions.
-      const cache = globalThis.caches?.default;
-      const cacheKey = new Request(url.origin + "/__slepamapa_cache/summary/public", { method: "GET" });
-      if (cache) {
-        try {
-          const cached = await cache.match(cacheKey);
-          if (cached) return json(await cached.json(), 200, headers);
-        } catch (error) {
-          console.warn("Summary cache read failed:", error);
-        }
-      }
+      if (!env.ADMIN_TOKEN || !constantTimeEqual(request.headers.get("X-Admin-Token") || "", env.ADMIN_TOKEN)) return json({error:"Unauthorized"},401,headers);
+      // All detailed analytics are admin-only.
+      // Admin analytics are intentionally not cached in a shared edge cache.
       const by = new Map(), unique = new Set(), byDay = new Map(), byDayVisitors = new Map(), byDayHour = new Map(), byDayExercises = new Map();
       const currentMonth = new Date().toISOString().slice(0,7);
       const dateParts = new Intl.DateTimeFormat("en-CA", { timeZone:"Europe/Amsterdam", year:"numeric", month:"2-digit", day:"2-digit" });
@@ -301,16 +312,40 @@ export default {
         const toVisitors = map => [...map].map(([id,count])=>({id,count})).sort((a,b)=>a.id.localeCompare(b.id));
         return {date:key,count:byDay.get(key)||0,visitors:toVisitors(byDayVisitors.get(key)||new Map()),hourly:hourlyMaps.map(toVisitors),exercises:[...(byDayExercises.get(key)||new Map()).values()]};
       });
-      const summary = {sessions,completed,in_progress:inProgress,abandoned,average_duration_seconds:durationCount?Math.round(durationTotal/durationCount):0,unique_visitors_monthly:unique.size,exercises:[...by.values()],daily,time_zone:"Europe/Amsterdam"};
-      if (cache) {
-        try {
-          await cache.put(cacheKey, new Response(JSON.stringify(summary), {
-            headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=30" }
-          }));
-        } catch (error) {
-          console.warn("Summary cache write failed:", error);
+      const eventTotals = Object.create(null), pageCounts = new Map(), eventByDay = new Map();
+      let eventCursor = null;
+      do {
+        const page = await env.SESSIONS.list({prefix:"event:",cursor:eventCursor,limit:1000});
+        const values = await getJsonBatch(env.SESSIONS,page.keys.map(k=>k.name));
+        for (const key of page.keys) {
+          const event = values.get(key.name); if (!event) continue;
+          eventTotals[event.event_name] = (eventTotals[event.event_name] || 0) + 1;
+          if (event.ip_hash && event.ip_hash_month === currentMonth) unique.add(event.ip_hash);
+          const stamp = new Date(event.created_at);
+          if (!Number.isNaN(stamp.getTime())) {
+            const parts = Object.fromEntries(dateParts.formatToParts(stamp).map(p=>[p.type,p.value]));
+            const day = parts.year+"-"+parts.month+"-"+parts.day;
+            const daily = eventByDay.get(day) || {date:day,page_views:0,exercise_opens:0,searches:0,completions:0};
+            if (event.event_name === "page_view") {
+              daily.page_views++;
+              const count = pageCounts.get(event.page_path) || {page_path:event.page_path,views:0};
+              count.views++; pageCounts.set(event.page_path,count);
+            }
+            if (event.event_name === "exercise_open") daily.exercise_opens++;
+            if (event.event_name === "catalog_search") daily.searches++;
+            if (event.event_name === "exercise_completed") daily.completions++;
+            eventByDay.set(day,daily);
+          }
         }
-      }
+        eventCursor = page.cursor;
+      } while (eventCursor);
+      const eventDaily = Array.from({length:30},(_,i)=>{
+        const date = new Date(todayUtc); date.setUTCDate(date.getUTCDate()-(29-i));
+        const key = date.toISOString().slice(0,10);
+        return eventByDay.get(key) || {date:key,page_views:0,exercise_opens:0,searches:0,completions:0};
+      });
+      const topPages = [...pageCounts.values()].sort((a,b)=>b.views-a.views).slice(0,15);
+      const summary = {sessions,completed,in_progress:inProgress,abandoned,average_duration_seconds:durationCount?Math.round(durationTotal/durationCount):0,unique_visitors_monthly:unique.size,exercises:[...by.values()],daily,event_totals:eventTotals,event_daily:eventDaily,top_pages:topPages,time_zone:"Europe/Amsterdam"};
       return json(summary, 200, headers);
     }
     return json({error:"Not found"},404,headers);

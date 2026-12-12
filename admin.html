@@ -57,6 +57,9 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
  <div class="card"><span>Právě / nedokončené relace</span><strong id="progress">—</strong></div>
  <div class="card"><span>Unikátní návštěvníci tento měsíc</span><strong id="visitors">—</strong></div>
  <div class="card"><span>Průměrná délka relace</span><strong id="averageDuration">—</strong></div>
+ <div class="card"><span>Zobrazení stránek (90 dní)</span><strong id="pageViews">—</strong></div>
+ <div class="card"><span>Otevření cvičení (90 dní)</span><strong id="exerciseOpens">—</strong></div>
+ <div class="card"><span>Vyhledávání v katalogu</span><strong id="catalogSearches">—</strong></div>
 </div>
 <section>
  <h2>Aktivita v čase</h2>
@@ -65,6 +68,10 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   <div class="chart"><h3>Relace po dnech</h3><div class="chart-note">Posledních 30 dní</div><div class="bars" id="dailyChart" aria-label="Počet relací po dnech"></div><div class="chart-legend"><span id="dailyFrom">—</span><span id="dailyTo">—</span></div></div>
   <div class="chart"><h3>Relace podle hodiny</h3><div class="chart-note" id="hourlyNote">Vyber den v grafu vlevo</div><div class="bars" id="hourlyChart" aria-label="Počet relací podle hodiny"></div><div class="chart-legend"><span>00:00</span><span>23:00</span></div></div>
  </div>
+</section>
+<section>
+ <h2>Nejnavštěvovanější stránky</h2>
+ <div class="table-wrap"><table><thead><tr><th>Stránka</th><th>Zobrazení</th></tr></thead><tbody id="topPages"><tr><td colspan="2" class="muted">Načítám…</td></tr></tbody></table></div>
 </section>
 <section>
  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Statistiky podle cvičení</h2><button class="button" id="clearDayFilter" type="button" hidden>Zrušit filtr dne</button></div><p class="muted" id="dayFilterNote" hidden></p>
@@ -225,11 +232,20 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   $("status").textContent="Načítám statistiky…";$("refresh").disabled=true;
   if(!api?.isConfigured()){$("status").textContent="Chybí URL analytického Workeru v analytics-config.js."; $("refresh").disabled=false;return;}
   try{
-   const data=await api.get("/summary");
+   const token=$("adminToken").value.trim();
+   if(!token){$("status").textContent="Zadej Admin token níže a klikni na Obnovit."; $("refresh").disabled=false; return;}
+   const data=await api.get("/summary",{headers:{"X-Admin-Token":token}});
    $("sessions").textContent=number(data.sessions);
    $("completed").textContent=number(data.completed);
    $("progress").textContent=number(data.in_progress);
    $("visitors").textContent=number(data.unique_visitors_monthly);
+   const events=data.event_totals||{};
+   $("pageViews").textContent=number(events.page_view);
+   $("exerciseOpens").textContent=number(events.exercise_open);
+   $("catalogSearches").textContent=number(events.catalog_search);
+   const topPages=$("topPages");topPages.replaceChildren();
+   (data.top_pages||[]).forEach(item=>{const tr=document.createElement("tr");const path=document.createElement("td"),views=document.createElement("td");path.textContent=item.page_path;views.textContent=number(item.views);views.className="num";tr.append(path,views);topPages.appendChild(tr);});
+   if(!topPages.children.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=2;td.className="muted";td.textContent="Zatím nejsou zaznamenaná zobrazení stránek.";tr.appendChild(td);topPages.appendChild(tr);}
    const avg=Number(data.average_duration_seconds)||0;const mins=Math.floor(avg/60),secs=avg%60;$("averageDuration").textContent=avg? (mins?mins+" min ":"")+secs+" s":"—";
    const exerciseSelect=$("deleteExercise"),previousExercise=exerciseSelect.value;
    exerciseSelect.replaceChildren(new Option("Všechny testy",""));
@@ -277,15 +293,15 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
     return api.post("/delete",{action,exercise_id,date},{adminToken:token});
    };
    const preview=await call("preview");
-   if(!preview.sessions&&!preview.leaderboard){result.textContent="Pro vybraný filtr nebyly nalezeny žádné záznamy.";return;}
-   if(!confirm("Nalezeno "+number(preview.sessions)+" relací a "+number(preview.leaderboard)+" výsledků žebříčku. Trvale smazat oba typy záznamů?"))return;
+   if(!preview.sessions&&!preview.leaderboard&&!preview.events){result.textContent="Pro vybraný filtr nebyly nalezeny žádné záznamy.";return;}
+   if(!confirm("Nalezeno "+number(preview.events)+" událostí, "+number(preview.sessions)+" relací a "+number(preview.leaderboard)+" výsledků žebříčku. Trvale smazat tyto záznamy?"))return;
    const deleted=await call("delete");
-   result.textContent="Vymazáno: "+number(deleted.sessions)+" relací a "+number(deleted.leaderboard)+" výsledků žebříčku.";
+   result.textContent="Vymazáno: "+number(deleted.events)+" událostí, "+number(deleted.sessions)+" relací a "+number(deleted.leaderboard)+" výsledků žebříčku.";
    await load();
   }catch(error){result.textContent="Mazání se nepodařilo: "+error.message;}
   finally{button.disabled=false;}
  });
- $("refresh").addEventListener("click",load);$("loadLeaderboards").addEventListener("click",loadLeaderboards);loadExerciseOverview();load();
+ $("refresh").addEventListener("click",load);$("loadLeaderboards").addEventListener("click",loadLeaderboards);$("adminToken").addEventListener("change",load);loadExerciseOverview();load();
 })();
 </script>
 </body>

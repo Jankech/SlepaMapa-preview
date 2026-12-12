@@ -6,6 +6,32 @@
   let sending = false;
   const n = id => Number($(id)?.textContent || 0);
   const post = (path, data) => api.post(path, data, { keepalive: true }).catch(() => {});
+  const analyticsSessionId = crypto.randomUUID();
+  const tracked = new Set();
+  function track(eventName, extra = {}) {
+    const exercise = window.__slepaExerciseContext?.() || {};
+    post("/event", {
+      event_name:eventName,
+      session_id:analyticsSessionId,
+      page_path:location.pathname.slice(0,181) || "/",
+      exercise_id:(extra.exercise_id || exercise.id || $("exerciseSelect")?.value || "").slice(0,160),
+      referrer_host:(()=>{try{return document.referrer ? new URL(document.referrer).hostname : "";}catch{return "";}})(),
+      utm_source:(new URLSearchParams(location.search).get("utm_source") || "").slice(0,80),
+      query_length:Number.isInteger(extra.query_length)?extra.query_length:undefined
+    });
+  }
+  track("page_view");
+  document.addEventListener("click", event => {
+    const card = event.target?.closest?.(".exercise-card");
+    if (card && !tracked.has(card.href)) { tracked.add(card.href); track("exercise_open",{exercise_id:card.getAttribute("href") || ""}); }
+  });
+  const search = $("exerciseSearch");
+  let searchTimer = null;
+  search?.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => track("catalog_search",{query_length:search.value.trim().length}), 600);
+  });
+  window.addEventListener("slepa:exercise-started", () => track("exercise_started"));
 
   function begin() {
     const select = $("exerciseSelect");
@@ -34,6 +60,7 @@
     if (!session || sending) return;
     sending = true;
     const endedAt = new Date().toISOString();
+    track(status === "completed" ? "exercise_completed" : "exercise_abandoned", {exercise_id:session.exerciseId});
     post("/session", {
       session_id: session.id,
       exercise_id: session.exerciseId,
@@ -55,6 +82,15 @@
   window.addEventListener("slepa:exercise-started", () => { if (session) close("abandoned"); setTimeout(begin, 0); });
 
   const panel = $("exercisePanel");
+  const statusNode = $("status");
+  if (statusNode) new MutationObserver(() => { if (/Chyba map|Chyba mapových dat/.test(statusNode.textContent || "")) track("map_load_error"); }).observe(statusNode,{childList:true,characterData:true,subtree:true});
+  document.addEventListener("change", event => {
+    if (event.target?.id === "exerciseRegionSelect") track("region_selected");
+  });
+  document.addEventListener("click", event => {
+    const difficulty = event.target?.closest?.(".exercise-card-button");
+    if (difficulty && /easy|hard/i.test(difficulty.href || "")) track("difficulty_selected");
+  });
   if (panel) new MutationObserver(() => {
     if (!panel.hidden) begin();
   }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });

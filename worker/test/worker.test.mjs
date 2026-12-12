@@ -8,16 +8,12 @@ const request = (path, init = {}) => new Request("https://worker.test" + path, {
   headers: { Origin: ORIGIN, ...(init.headers || {}) },
 });
 
-test("GET /summary is readable without ADMIN_TOKEN", async () => {
+test("GET /summary rejects requests without ADMIN_TOKEN", async () => {
   const response = await worker.fetch(request("/summary"), {
     ALLOWED_ORIGINS: ORIGIN,
     SESSIONS: { list: async () => ({ keys: [] }) },
   });
-  assert.equal(response.status, 200);
-  const data = await response.json();
-  assert.equal(data.sessions, 0);
-  assert.equal(data.completed, 0);
-  assert.equal(data.exercises.length, 0);
+  assert.equal(response.status, 401);
 });
 
 test("GET /summary accepts the correct admin token", async () => {
@@ -30,6 +26,52 @@ test("GET /summary accepts the correct admin token", async () => {
   });
   assert.equal(response.status, 200);
   assert.equal((await response.json()).sessions, 0);
+});
+
+
+test("POST /event stores validated page-view events without raw IP or query text", async () => {
+  let stored = null;
+  const response = await worker.fetch(request("/event", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "192.0.2.9" },
+    body: JSON.stringify({
+      event_name: "page_view",
+      session_id: "00000000-0000-4000-8000-000000000001",
+      page_path: "/evropa/reky/",
+      referrer_host: "example.com",
+      utm_source: "newsletter",
+      query_length: 12,
+    }),
+  }), {
+    ALLOWED_ORIGINS: ORIGIN,
+    IP_HASH_SECRET: "test-hmac-secret",
+    SESSIONS: { put: async (key, value, options) => { stored = { key, record: JSON.parse(value), options }; } },
+  });
+  assert.equal(response.status, 202);
+  assert.equal(stored.record.event_name, "page_view");
+  assert.equal(stored.record.page_path, "/evropa/reky/");
+  assert.equal(stored.record.referrer_host, "example.com");
+  assert.equal(stored.record.ip_hash.length, 64);
+  assert.equal("ip" in stored.record, false);
+  assert.equal("query" in stored.record, false);
+  assert.equal(stored.options.expirationTtl, 7776000);
+});
+
+test("POST /event rejects unknown event names and malformed paths", async () => {
+  const base = {
+    session_id: "00000000-0000-4000-8000-000000000001",
+    page_path: "/",
+  };
+  const unknown = await worker.fetch(request("/event", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({...base,event_name:"custom_event"}),
+  }), { ALLOWED_ORIGINS: ORIGIN, SESSIONS: { put: async () => {} } });
+  assert.equal(unknown.status, 400);
+  const malformed = await worker.fetch(request("/event", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({...base,event_name:"page_view",page_path:"/path?email=private@example.com"}),
+  }), { ALLOWED_ORIGINS: ORIGIN, SESSIONS: { put: async () => {} } });
+  assert.equal(malformed.status, 400);
 });
 
 test("public writes are rate limited with an HMAC key", async () => {
@@ -111,8 +153,9 @@ test("GET /summary includes average session duration and per-day exercise stats"
     ip_hash: "visitor-hash",
     ip_hash_month: new Date().toISOString().slice(0,7),
   };
-  const response = await worker.fetch(request("/summary"), {
+  const response = await worker.fetch(request("/summary", { headers: { "X-Admin-Token": "correct-secret" } }), {
     ALLOWED_ORIGINS: ORIGIN,
+    ADMIN_TOKEN: "correct-secret",
     SESSIONS: {
       list: async ({ prefix }) => prefix === "session:" ? ({ keys: [{ name: "session:" + record.session_id }] }) : ({ keys: [] }),
       get: async (keys) => new Map(keys.map(key => [key, key === "session:" + record.session_id ? record : null]).filter(([, value]) => value)),
