@@ -77,7 +77,6 @@ main.setup aside{width:min(1120px,100%);height:auto;margin:0 auto;padding:0;bord
  }
  aside>.label:first-child{margin-top:1px}
  .label{margin:8px 0 4px}
- #target>div{font-size:16px!important}
  .control-buttons button{padding:9px 8px;font-size:13px}
  .stats{margin:7px 0;gap:6px}
  .stat{padding:5px 7px;font-size:11px}
@@ -699,3 +698,21 @@ html:has(body.create-map-page),body.create-map-page{height:auto!important;min-he
 #setupStatus{box-sizing:border-box;margin:12px 0!important;padding:0 16px!important}
 .home-highlights{padding-top:16px}
 #retryButton{display:block;width:calc(100% - 32px);max-width:320px;min-height:48px;margin:0 16px 16px}
+
+/* Exercise panel: question first, secondary controls below */
+#taskLabel{margin:0 0 2px;text-transform:none;letter-spacing:0}
+#target{margin-bottom:8px}
+#feedback:empty,#status:empty,#instructions{display:none}
+#exercisePanel .stats{align-items:center;gap:14px;margin:8px 0}
+#exercisePanel .stat{flex:none;display:flex;gap:4px;padding:0;background:none;font-size:12px}
+#exercisePanel .stat strong{display:inline;font-size:13px}
+#exercisePanel .exercise-timer{margin:0 0 0 auto;min-height:0;padding:0;border:0;background:none}
+#exerciseRegionFilter{margin:8px 0}
+@media(max-width:760px){
+ body:not(.identify-keyboard) main:not(.setup) aside{height:32dvh;min-height:250px;max-height:300px}
+ body:not(.identify-keyboard) main:not(.setup) aside:has(#answerRow){height:42dvh;max-height:390px}
+ #exercisePanel .control-buttons{display:flex;gap:6px}
+ #exercisePanel .control-buttons button{flex:1}
+ #exercisePanel #back{order:-1}
+}
+@media(min-width:761px){#exercisePanel #back{grid-column:1/-1}}

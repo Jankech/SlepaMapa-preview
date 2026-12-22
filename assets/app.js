@@ -23,7 +23,7 @@
  window.__slepaMapContext=()=>{if(!map)return {};const center=map.getCenter();return {center:{lng:center.lng,lat:center.lat},zoom:map.getZoom()};};$('setupVersion').textContent=APP_VERSION;$('appVersion').textContent='Slepá mapa '+APP_VERSION;
  function updateFooterClock(){const value=new Intl.DateTimeFormat('cs-CZ',{dateStyle:'short',timeStyle:'medium'}).format(new Date());['setupDateTime','footerDateTime'].forEach(id=>{const el=$(id);if(el)el.textContent=value;});}
  updateFooterClock();setInterval(updateFooterClock,30000);
- const setStatus=t=>{$('status').textContent=t;if(mapStatus){mapStatus.textContent=t;mapStatus.className=/Načít|Připravuji/.test(t)?'loading':'ready';}};
+ const setStatus=t=>{$('status').textContent=t;if(mapStatus){mapStatus.hidden=!t;mapStatus.textContent=t;mapStatus.className=/Načít|Připravuji/.test(t)?'loading':'ready';}};
  const stats=()=>{$('score').textContent=score;$('attempts').textContent=attempts;$('errors').textContent=errors};
  function updateExerciseTimer(){
   const timer=$('exerciseTimer');if(!timer||exerciseStartedAt===null)return;
@@ -35,10 +35,16 @@
  function startExerciseTimer(){
   clearInterval(exerciseTimerInterval);exerciseStartedAt=Date.now();
   let timer=$('exerciseTimer');
-  if(!timer){timer=document.createElement('div');timer.id='exerciseTimer';timer.className='exercise-timer';timer.setAttribute('role','timer');timer.setAttribute('aria-label','Čas od začátku cvičení');$('show').parentElement.appendChild(timer);}
+  if(!timer){timer=document.createElement('div');timer.id='exerciseTimer';timer.className='exercise-timer';timer.setAttribute('role','timer');timer.setAttribute('aria-label','Čas od začátku cvičení');$('exercisePanel').querySelector('.stats').appendChild(timer);}
   updateExerciseTimer();exerciseTimerInterval=setInterval(updateExerciseTimer,1000);
  }
  function stopExerciseTimer(){clearInterval(exerciseTimerInterval);exerciseTimerInterval=null;exerciseStartedAt=null;}
+ // On phones the panel covers the bottom of the map, so fit the area above it.
+ function fitPadding(padding){
+  if(typeof padding!=='number'||!window.matchMedia('(max-width:760px)').matches)return padding;
+  const panel=$('exercisePanel')?.closest('aside');
+  return {top:padding,left:padding,right:padding,bottom:padding+Math.round(panel?.getBoundingClientRect().height||0)};
+ }
  function showFullMap(){
   if(!map)return;
   if(activeRegionConfig?.map?.center){const center=activeRegionConfig.map.center;map.easeTo({center:{lng:center[0],lat:center[1]},zoom:activeRegionConfig.map.zoom??4,duration:650});return;}
@@ -52,7 +58,7 @@
     bounds=[[extent.west,extent.south],[extent.east,extent.north]];
    }
   }
-  const padding=exercise?.zoomToTarget?48:(exercise?.map?.padding??35);
+  const padding=fitPadding(exercise?.zoomToTarget?48:(exercise?.map?.padding??35));
   map.resize();
   requestAnimationFrame(()=>{if(map){map.resize();const options={padding,duration:650};if(exercise?.zoomToTarget)options.maxZoom=5.5;map.fitBounds(bounds,options);}});
  }
@@ -63,7 +69,7 @@
    history.push(name);historyIndex=history.length-1;
   }
   renderTask();
-  $('feedback').textContent='Najdi položku: '+target+'.';
+  $('feedback').textContent='';
   showFullMap();
  }
  function clearTemporary(){
@@ -93,10 +99,10 @@
   showFullMap();
  }
  function renderTask(){
-  $('target').innerHTML='<div style="font-size:18px;font-weight:750;color:#173b57"></div>';
+  $('target').innerHTML='<div style="font-size:26px;line-height:1.15;font-weight:800;color:#173b57"></div>';
   $('target').firstElementChild.textContent=target||'Všechny položky jsou hotové!';
   $('answerArea').innerHTML='';
-  $('taskLabel').textContent=mode==='identify'?'Pojmenuj vybranou položku':'Položka k nalezení';
+  $('taskLabel').textContent=mode==='identify'?'Pojmenuj vybranou položku':'Najdi na mapě';
   $('instructions').textContent=mode==='identify'?'Klikni na libovolnou položku na mapě. Potom napiš její název.':'Najdi na mapě položku uvedenou nahoře a klikni na ni.';
   $('show').hidden=mode==='identify';
   $('next').textContent=mode==='identify'?'Zrušit výběr':'Další náhodná';
@@ -180,7 +186,7 @@ function renderRegionFilter(config){
   const all=document.createElement('option');all.value='all';all.textContent='Všechny regiony';select.appendChild(all);
   regions.forEach(region=>{const option=document.createElement('option');option.value=region.id;option.textContent=region.name;select.appendChild(option);});
   select.value=selectedRegion;select.addEventListener('change',()=>{selectedRegion=select.value;startExercise();});
-  wrapper.append(label,select);const backButton=$('backToSetup');if(backButton)backButton.insertAdjacentElement('afterend',wrapper);else $('exercisePanel').prepend(wrapper);
+  wrapper.append(label,select);$('riverListPanel').before(wrapper);
  }
  async function loadRegistry(){
   const forcedFile=window.SLEPAMAPA_EXERCISE_FILE||document.documentElement.dataset.exercise||'';
@@ -325,8 +331,8 @@ function renderRegionFilter(config){
   map.setPaintProperty('river-temp-fill-layer','fill-opacity',polygon?0.5:mixed?0.48:0);
   map.setFilter('river-temp-line-layer',polygon?polygonFilter:lineFilter);
   ['river-result-lines','river-result-labels','river-temp-line','river-temp-label'].forEach(id=>map.getSource(id)?.setData({type:'FeatureCollection',features:[]}));
-  const preciseCount=new Set(features.filter(f=>!f.properties?.approximate).map(f=>f.properties.name)).size;const approximateCount=new Set(features.filter(f=>f.properties?.approximate).map(f=>f.properties.name)).size;setStatus('Načteno '+preciseCount+' přesných z '+rivers.length+' položek.'+(approximateCount?' '+approximateCount+' s náhradní geometrií.':''));
-  if(activeRegionConfig?.map?.center){const center=activeRegionConfig.map.center;map.easeTo({center:{lng:center[0],lat:center[1]},zoom:activeRegionConfig.map.zoom??4,duration:650});}else map.fitBounds(config.map?.bounds||config.mapBounds||[[12.0,48.4],[18.9,51.2]],{padding:config.map?.padding??35});
+  const preciseCount=new Set(features.filter(f=>!f.properties?.approximate).map(f=>f.properties.name)).size;const approximateCount=new Set(features.filter(f=>f.properties?.approximate).map(f=>f.properties.name)).size;setStatus(preciseCount===rivers.length&&!approximateCount?'':'Načteno '+preciseCount+' přesných z '+rivers.length+' položek.'+(approximateCount?' '+approximateCount+' s náhradní geometrií.':''));
+  if(activeRegionConfig?.map?.center){const center=activeRegionConfig.map.center;map.easeTo({center:{lng:center[0],lat:center[1]},zoom:activeRegionConfig.map.zoom??4,duration:650});}else map.fitBounds(config.map?.bounds||config.mapBounds||[[12.0,48.4],[18.9,51.2]],{padding:fitPadding(config.map?.padding??35)});
   randomTarget();
  }
  function applyBaseMapSettings(config){
@@ -653,7 +659,7 @@ function renderRegionFilter(config){
     map.on('styledata',()=>{if(exercise)applyBaseMapSettings(exercise);});
     map.on('idle',()=>{if(exercise?.baseMap?.hideLabels||exercise?.baseMap?.hideWater)applyBaseMapSettings(exercise);});
    }
-   $('feedback').textContent=mode==='identify'?'Klikni na položku na mapě. Pod mapou se zobrazí pole pro zadání jejího názvu.':'Najdi položku uvedenou nahoře a klikni na ni.';
+   $('feedback').textContent=mode==='identify'?'Klikni na položku na mapě. Pod mapou se zobrazí pole pro zadání jejího názvu.':'';
   }catch(e){stopExerciseTimer();$('setupStatus').textContent='Chyba: '+e.message;
    const retry=document.createElement('button');retry.id='retryButton';retry.type='button';retry.textContent='Zkusit znovu';retry.addEventListener('click',startExercise);$('setupStatus').after(retry);}
  }
