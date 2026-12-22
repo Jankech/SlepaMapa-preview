@@ -254,7 +254,28 @@ export default {
           cursor=page.cursor;
         } while(cursor);
       }
+      if (action === "delete") await env.SESSIONS.delete("popular:top");
       return json({ok:true,action,...counts},200,headers);
+    }
+    if (url.pathname === "/popular" && request.method === "GET") {
+      // Public: returns only the ranking, never counts or visitor data.
+      // Cached in KV so homepage visits do not rescan every session.
+      let ids = await env.SESSIONS.get("popular:top", "json");
+      if (!Array.isArray(ids)) {
+        const since = Date.now() - 30 * 86400000, counts = new Map();
+        let cursor;
+        do {
+          const page = await env.SESSIONS.list({prefix:"session:",cursor,limit:1000});
+          const values = await getJsonBatch(env.SESSIONS,page.keys.map(k=>k.name));
+          for (const value of values.values()) {
+            if (value?.exercise_id && Date.parse(value.started_at) >= since) counts.set(value.exercise_id,(counts.get(value.exercise_id)||0)+1);
+          }
+          cursor = page.cursor;
+        } while (cursor);
+        ids = [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,6).map(([id])=>id);
+        await env.SESSIONS.put("popular:top",JSON.stringify(ids),{expirationTtl:21600});
+      }
+      return json({ids},200,headers);
     }
     if (url.pathname === "/summary" && request.method === "GET") {
       if (!env.ADMIN_TOKEN || !constantTimeEqual(request.headers.get("X-Admin-Token") || "", env.ADMIN_TOKEN)) return json({error:"Unauthorized"},401,headers);

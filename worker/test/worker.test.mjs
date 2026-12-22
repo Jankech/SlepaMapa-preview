@@ -312,3 +312,24 @@ test("feedback email is optional and invalid email addresses are rejected", asyn
   assert.equal(invalidResponse.status, 400);
   assert.equal((await invalidResponse.json()).error, "Invalid email address");
 });
+
+test("GET /popular is public and returns only recent exercise IDs, most used first", async () => {
+  const recent = new Date().toISOString();
+  const data = new Map([
+    ["session:1", { exercise_id: "rivers", started_at: recent }],
+    ["session:2", { exercise_id: "regions", started_at: recent }],
+    ["session:3", { exercise_id: "regions", started_at: recent }],
+    ["session:4", { exercise_id: "old", started_at: "2000-01-01T00:00:00Z" }],
+  ]);
+  let cached = null;
+  const env = { ALLOWED_ORIGINS: ORIGIN, SESSIONS: {
+    get: async key => Array.isArray(key) ? new Map(key.map(name => [name, data.get(name)])) : cached,
+    list: async () => ({ keys: [...data.keys()].map(name => ({ name })) }),
+    put: async (key, value) => { cached = JSON.parse(value); },
+  } };
+  const response = await worker.fetch(request("/popular"), env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ids: ["regions", "rivers"] });
+  data.clear();
+  assert.deepEqual(await (await worker.fetch(request("/popular"), env)).json(), { ids: ["regions", "rivers"] });
+});

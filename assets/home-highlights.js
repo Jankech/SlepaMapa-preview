@@ -38,22 +38,20 @@
         .sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,6);
       newestList.replaceChildren(...newest.map(makeTile));
       newestList.closest("section").hidden = !newest.length;
-      const summary = window.SlepaMapaApi?.isConfigured()
-        ? await window.SlepaMapaApi.get("/summary")
+      // A failed ranking must not take the "new" badges down with it.
+      const popular = window.SlepaMapaApi?.isConfigured()
+        ? await window.SlepaMapaApi.get("/popular").catch(() => null)
         : null;
-      const counts = new Map();
-      for (const day of summary?.daily || []) for (const exercise of day.exercises || []) {
-        counts.set(exercise.exercise_id, (counts.get(exercise.exercise_id) || 0) + (Number(exercise.sessions) || 0));
-      }
-      const hot = [...counts.entries()].map(([id,sessions]) => ({item:byFile.get(id),sessions}))
-        .filter(row => row.item && row.sessions > 0)
-        .sort((a,b) => b.sessions-a.sessions || a.item.title.localeCompare(b.item.title,"cs")).slice(0,6);
+      const byId = new Map(items.map(item => [item.id, item]));
+      const hot = (popular?.ids || []).map(id => ({item: byId.get(id) || byFile.get(id)}))
+        .filter(row => row.item);
       popularList.replaceChildren(...hot.map(row => makeTile(row.item)));
       popularList.closest("section").hidden = !hot.length;
       const hotIds = new Set(hot.map(row => row.item.file));
       const newIds = new Set(newest.map(item => item.file));
       document.querySelectorAll("#exerciseCatalog .exercise-card").forEach(card => {
-        const path = new URL(card.href, window.location.origin).pathname;
+        const link = card.href || card.querySelector("a[href]")?.href;
+        const path = new URL(link || "/", window.location.origin).pathname;
         const item = items.find(entry => entry.url === path);
         if (!item) return;
         if (hotIds.has(item.file)) addBadge(card,"HOT","hot");
