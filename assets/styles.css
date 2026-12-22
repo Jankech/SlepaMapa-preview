@@ -711,8 +711,37 @@ html:has(body.create-map-page),body.create-map-page{height:auto!important;min-he
 @media(max-width:760px){
  body:not(.identify-keyboard) main:not(.setup) aside{height:32dvh;min-height:250px;max-height:300px}
  body:not(.identify-keyboard) main:not(.setup) aside:has(#answerRow){height:42dvh;max-height:390px}
- #exercisePanel .control-buttons{display:flex;gap:6px}
- #exercisePanel .control-buttons button{flex:1}
- #exercisePanel #back{order:-1}
 }
-@media(min-width:761px){#exercisePanel #back{grid-column:1/-1}}
+#exercisePanel .control-buttons{display:flex;gap:6px}
+#exercisePanel .control-buttons button{flex:1;min-width:0}
+#exercisePanel #back{order:-1}
+@media(min-width:761px){
+ #exercisePanel .control-buttons button{font-size:13px;line-height:1.25;padding:8px 6px}
+ /* Short homepage intro so the catalog is visible without scrolling */
+ #setupPanel .hero-copy.compact-hero{min-height:0;padding:24px clamp(18px,4vw,48px)!important}
+ #setupPanel .compact-hero .eyebrow,#setupPanel .compact-hero .hero-highlights,#setupPanel .compact-hero h2 br,#setupPanel .compact-hero:after{display:none}
+ #setupPanel .compact-hero h2{font-size:34px;margin:0 0 6px}
+ #setupPanel .compact-hero>p{max-width:none;font-size:15px}
+ #setupPanel .home-highlights{padding-top:12px;padding-bottom:8px}
+ #setupPanel .highlight-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #setupPanel .highlight-tile{min-height:38px;padding:6px 10px}
+ #setupPanel .catalog-toolbar{padding-top:14px!important;padding-bottom:10px!important}
+ #setupPanel .catalog-toolbar .eyebrow,#setupPanel .catalog-toolbar p{display:none}
+ .request-hero{padding:22px 32px}
+ .request-hero .eyebrow{display:none}
+ .request-hero h1{font-size:30px;margin:0 0 8px}
+ body.request-map-page .request-hero p{max-width:none;font-size:14px}
+}
+/* Region links in the header instead of the menu button on wide screens */
+@media(min-width:1100px){
+ .home-header>.menu-toggle{display:none!important}
+ .home-header>nav.app-menu,.home-header>nav.app-menu[hidden]{display:flex!important;position:static;flex-direction:row;align-items:center;gap:4px;width:auto;max-height:none;margin:0;padding:0;overflow:visible;background:none;border:0;box-shadow:none}
+ .home-header .app-menu-categories{display:flex;flex-direction:row;gap:4px;margin:0;padding:0;border:0}
+ .home-header .app-menu a{width:auto;margin:0;padding:8px 10px;border:0;background:none;color:#fff;font-size:14px;font-weight:650;white-space:nowrap}
+ .home-header .app-menu a:hover{background:rgba(255,255,255,.12)}
+ .home-header .app-menu a[href="/"],.home-header .app-menu a[href="#popularExercises"]{display:none}
+}
+@media(min-width:761px){
+ #setupPanel .compact-hero h2 em{margin-left:.25em}
+ #setupPanel .landing-controls{margin:0!important;padding:0 clamp(18px,3vw,42px) 10px!important;border:0;background:none;box-shadow:none}
+}
