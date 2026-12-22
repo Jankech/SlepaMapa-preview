@@ -155,6 +155,9 @@ def build():
     exercise_template = exercise_template.replace('<script src="/assets/home-highlights.js" defer></script>', "")
     exercise_template = re.sub(r'<details class="exercise-selector" id="exerciseSelector"[^>]*>.*?</details>', '<div id="exerciseCatalog" aria-live="polite"></div>', exercise_template, count=1, flags=re.S)
     exercise_template = re.sub(r'<section class="popular-exercises">.*?</section>', "", exercise_template, count=1, flags=re.S)
+    # Exercise pages show the map, not the homepage slogan.
+    exercise_template = set_meta(exercise_template, r'<div class="hero-copy compact-hero">.*?<div class="hero-highlights">.*?</div></div>\s*', "")
+    exercise_template = set_meta(exercise_template, r'(?<=id="setupStatus" role="status">)[^<]*', "Načítám mapu…")
     for item in items:
         page = exercise_template
         if item["category"] == "Slovensko":

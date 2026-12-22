@@ -214,7 +214,7 @@ function renderRegionFilter(config){
    });
    section.appendChild(grid);catalog.appendChild(section);
   });
-  $('setupStatus').textContent='Vyber kategorii a cvičení. Celkem '+exerciseRegistry.length+' cvičení.';
+  $('setupStatus').textContent=window.SLEPAMAPA_EXERCISE_FILE?'Načítám mapu…':'Vyberte oblast a cvičení. Celkem '+exerciseRegistry.length+' cvičení.';
   const legacy=location.hash.match(/^#\/([^/]+)\/([^/?]+)/);
   if(legacy){
    const oldItem=exerciseRegistry.find(item=>item.file.toLowerCase()===((legacy[1]+'/'+legacy[2])+'.json').toLowerCase());
@@ -589,8 +589,9 @@ function renderRegionFilter(config){
  $('reset').addEventListener('click',()=>{clearTimeout(advanceTimer);advanceTimer=null;score=0;attempts=0;errors=0;riverState={};resultLabels=[];resultFeatures=[];tempFeatures=[];tempLabels=[];selectedOnMap=null;hintLevel=0;history=[];historyIndex=-1;map?.getSource('river-result-lines')?.setData({type:'FeatureCollection',features:[]});map?.getSource('river-result-labels')?.setData({type:'FeatureCollection',features:[]});clearTemporary();stats();renderRiverList();if(mode==='find')randomTarget();else renderTask();});
  $('fullPreview').addEventListener('click',previewAllItems);
  async function startExercise(){
-  const file=$('exerciseSelect').value;if(!file){$('setupStatus').textContent='Nejdřív vyber cvičení.';return;}
+  const file=$('exerciseSelect').value;if(!file){$('setupStatus').textContent='Nejdřív vyberte cvičení.';return;}
   mode='find';startExerciseTimer();
+  $('retryButton')?.remove();if(window.SLEPAMAPA_EXERCISE_FILE)$('setupStatus').textContent='Načítám mapu…';
   // Reset immediately so the previous exercise is never shown while the next one loads.
   clearTimeout(advanceTimer);advanceTimer=null;clearTimeout(listPreviewTimer);listPreviewTimer=null;activePreview=null;
   rivers=[];exercise=null;fc=null;score=0;attempts=0;errors=0;target=null;answered=false;selectedOnMap=null;riverState={};resultFeatures=[];resultLabels=[];tempFeatures=[];tempLabels=[];history=[];historyIndex=-1;hintLevel=0;
@@ -653,13 +654,14 @@ function renderRegionFilter(config){
     map.on('idle',()=>{if(exercise?.baseMap?.hideLabels||exercise?.baseMap?.hideWater)applyBaseMapSettings(exercise);});
    }
    $('feedback').textContent=mode==='identify'?'Klikni na položku na mapě. Pod mapou se zobrazí pole pro zadání jejího názvu.':'Najdi položku uvedenou nahoře a klikni na ni.';
-  }catch(e){stopExerciseTimer();$('setupStatus').textContent='Chyba: '+e.message;}
+  }catch(e){stopExerciseTimer();$('setupStatus').textContent='Chyba: '+e.message;
+   const retry=document.createElement('button');retry.id='retryButton';retry.type='button';retry.textContent='Zkusit znovu';retry.addEventListener('click',startExercise);$('setupStatus').after(retry);}
  }
  $('startButton').addEventListener('click',startExercise);
  $('backToSetup').addEventListener('click',()=>{if(location.pathname!=='/') {location.href='/';return;}
   stopExerciseTimer();$('exercisePanel').hidden=true;$('map').hidden=true;$('setupPanel').hidden=false;$('appMain').classList.add('setup');
-  document.querySelector('header h1').textContent='Slepá mapa';document.querySelector('header p').textContent='Vyber cvičení a typ procvičování.';
-  $('setupStatus').textContent='Vyber cvičení a typ procvičování.';
+  document.querySelector('header h1').textContent='Slepá mapa';document.querySelector('header p').textContent='Vyberte cvičení a typ procvičování.';
+  $('setupStatus').textContent='Vyberte cvičení a typ procvičování.';
  });
  loadRegistry().catch(e=>$('setupStatus').textContent='Chyba: '+e.message);
 })();

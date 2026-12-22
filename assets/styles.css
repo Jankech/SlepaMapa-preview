@@ -694,3 +694,8 @@ html:has(body.create-map-page),body.create-map-page{height:auto!important;min-he
 .exercise-card-primary{position:absolute;inset:0;z-index:0;border-radius:inherit;text-decoration:none}
 .exercise-card-primary:focus-visible{outline:3px solid #287b91;outline-offset:3px}
 .exercise-card-actions{position:relative;z-index:1}
+
+/* Status message and retry below the landing hero */
+#setupStatus{box-sizing:border-box;margin:12px 0!important;padding:0 16px!important}
+.home-highlights{padding-top:16px}
+#retryButton{display:block;width:calc(100% - 32px);max-width:320px;min-height:48px;margin:0 16px 16px}
