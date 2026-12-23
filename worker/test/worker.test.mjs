@@ -345,3 +345,21 @@ test("GET /popular is public and returns only recent exercise IDs, most used fir
   data.clear();
   assert.deepEqual(await (await worker.fetch(request("/popular"), env)).json(), { ids: ["regions", "rivers"] });
 });
+
+test("exercise variants count as one exercise in /popular and /delete", async () => {
+  const now = new Date().toISOString();
+  const data = new Map([
+    ["session:1", { exercise_id: "regions::easy::all", started_at: now }],
+    ["session:2", { exercise_id: "regions::hard::all", started_at: now }],
+    ["session:3", { exercise_id: "rivers::all::all", started_at: now }],
+  ]);
+  const env = { ALLOWED_ORIGINS: ORIGIN, SESSIONS: {
+    list: async ({ prefix }) => ({ keys: [...data.keys()].filter(k => k.startsWith(prefix)).map(name => ({ name })) }),
+    get: async keys => Array.isArray(keys) ? new Map(keys.map(k => [k, data.get(k)])) : null,
+    put: async () => {},
+  } };
+  const popular = await (await worker.fetch(request("/popular"), env)).json();
+  assert.deepEqual(popular.ids, ["regions", "rivers"]);
+  const preview = await (await worker.fetch(request("/delete", { method: "POST", body: JSON.stringify({ action: "preview", exercise_id: "regions" }) }), env)).json();
+  assert.equal(preview.sessions, 2);
+});

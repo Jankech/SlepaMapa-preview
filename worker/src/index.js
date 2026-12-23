@@ -221,6 +221,8 @@ export default {
         const p=Object.fromEntries(dateParts.formatToParts(d).map(x=>[x.type,x.value]));
         return p.year+"-"+p.month+"-"+p.day===day;
       };
+      // Picking an exercise covers all its difficulty and region variants.
+      const matchesExercise=id=>!exerciseId||id===exerciseId||baseExerciseId(id)===exerciseId;
       const counts={sessions:0,leaderboard:0,events:0};
       for(const prefix of ["session:","leaderboard:","event:"]){
         let cursor;
@@ -232,7 +234,7 @@ export default {
               const indexed = values.get(item.name);
               if (action === "delete" && Array.isArray(indexed)) {
                 const retained = indexed.filter(value =>
-                  (exerciseId && value.exercise_id !== exerciseId) ||
+                  !matchesExercise(value.exercise_id) ||
                   (day && !matchesDate(value.created_at))
                 );
                 if (retained.length !== indexed.length) {
@@ -244,7 +246,7 @@ export default {
             }
             const value=values.get(item.name);
             if(!value)continue;
-            if(exerciseId&&value.exercise_id!==exerciseId)continue;
+            if(!matchesExercise(value.exercise_id))continue;
             const stamp=prefix==="session:"?value.started_at:value.created_at;
             if(!matchesDate(stamp))continue;
             counts[prefix==="session:"?"sessions":prefix==="event:"?"events":"leaderboard"]++;
@@ -253,13 +255,13 @@ export default {
           cursor=page.cursor;
         } while(cursor);
       }
-      if (action === "delete") await env.SESSIONS.delete("popular:top");
+      if (action === "delete") await env.SESSIONS.delete("popular:top:v2");
       return json({ok:true,action,...counts},200,headers);
     }
     if (url.pathname === "/popular" && request.method === "GET") {
       // Public: returns only the ranking, never counts or visitor data.
       // Cached in KV so homepage visits do not rescan every session.
-      let ids = await env.SESSIONS.get("popular:top", "json");
+      let ids = await env.SESSIONS.get("popular:top:v2", "json");
       if (!Array.isArray(ids)) {
         const since = Date.now() - 30 * 86400000, counts = new Map();
         let cursor;
@@ -267,17 +269,17 @@ export default {
           const page = await env.SESSIONS.list({prefix:"session:",cursor,limit:1000});
           const values = await getJsonBatch(env.SESSIONS,page.keys.map(k=>k.name));
           for (const value of values.values()) {
-            if (value?.exercise_id && Date.parse(value.started_at) >= since) counts.set(value.exercise_id,(counts.get(value.exercise_id)||0)+1);
+            if (value?.exercise_id && Date.parse(value.started_at) >= since) { const id = baseExerciseId(value.exercise_id); counts.set(id,(counts.get(id)||0)+1); }
           }
           cursor = page.cursor;
         } while (cursor);
         ids = [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,6).map(([id])=>id);
-        await env.SESSIONS.put("popular:top",JSON.stringify(ids),{expirationTtl:21600});
+        await env.SESSIONS.put("popular:top:v2",JSON.stringify(ids),{expirationTtl:21600});
       }
       return json({ids},200,headers);
     }
     if (url.pathname === "/summary" && request.method === "GET") {
-      // All detailed analytics are admin-only.
+      // Read-only statistics are public by the owner's choice; only deletion needs the token.
       // Admin analytics are intentionally not cached in a shared edge cache.
       const by = new Map(), unique = new Set(), byDay = new Map(), byDayVisitors = new Map(), byDayHour = new Map(), byDayExercises = new Map();
       const currentMonth = new Date().toISOString().slice(0,7);
@@ -305,15 +307,16 @@ export default {
             dayExercise.attempts+=Number(v.attempts)||0;
             dayExercise.errors+=Number(v.errors)||0;
             dayExercises.set(v.exercise_id,dayExercise);
-            if (v.ip_hash) {
+            {
+              const visitor = v.ip_hash || "unknown";
               if (!byDayVisitors.has(day)) byDayVisitors.set(day,new Map());
               const dailyVisitors=byDayVisitors.get(day);
-              dailyVisitors.set(v.ip_hash,(dailyVisitors.get(v.ip_hash)||0)+1);
+              dailyVisitors.set(visitor,(dailyVisitors.get(visitor)||0)+1);
               if (!byDayHour.has(day)) byDayHour.set(day,Array.from({length:24},()=>new Map()));
               const hour = Number(hourParts.format(started));
               if (hour>=0 && hour<24) {
                 const counts=byDayHour.get(day)[hour];
-                counts.set(v.ip_hash,(counts.get(v.ip_hash)||0)+1);
+                counts.set(visitor,(counts.get(visitor)||0)+1);
               }
             }
           }
@@ -374,6 +377,7 @@ export default {
     }
   }
 };
+function baseExerciseId(id){return String(id??"").split("::")[0];}
 function dateInAmsterdam(date){
   const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
   const values=Object.fromEntries(parts.map(part=>[part.type,part.value]));

@@ -1,0 +1,16 @@
+/* "Request a map" page in the atlas style. Scoped to body.request-map-page. */
+@font-face{font-family:"Atlas Display";src:url("/SlepaMapa-preview/assets/fonts/archivo-black.woff") format("woff");font-display:swap}
+body.request-map-page{background:#fff!important;color:#12294a}
+body.request-map-page .home-header{background:#cfeaf8!important;border-bottom:2px solid #12294a!important;box-shadow:none!important}
+body.request-map-page .home-header a,body.request-map-page .home-header strong,body.request-map-page .home-header small{color:#12294a!important}
+body.request-map-page .home-header strong{font:400 20px "Atlas Display",system-ui,sans-serif}
+body.request-map-page .home-header small{display:none}
+body.request-map-page .request-back{color:#12294a}
+body.request-map-page .request-hero{background:#cfeaf8!important;color:#12294a!important;border-radius:18px;box-shadow:none}
+body.request-map-page .request-hero *{color:#12294a!important}
+body.request-map-page .request-hero .eyebrow{display:none}
+body.request-map-page .request-hero h1,body.request-map-page h2{font-family:"Atlas Display",system-ui,sans-serif;font-weight:400;color:#12294a}
+body.request-map-page .request-panel{border:0!important;border-top:2px solid #12294a!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding-left:0;padding-right:0}
+body.request-map-page .request-form input,body.request-map-page .request-form select,body.request-map-page .request-form textarea{border:2px solid #12294a!important;border-radius:14px!important;font-size:16px;color:#12294a}
+body.request-map-page .request-submit button{background:#ffd23f!important;color:#12294a!important;border:2px solid #12294a!important;border-radius:999px!important;min-height:46px}
+body.request-map-page :focus-visible{outline:3px solid #12294a;outline-offset:2px}
