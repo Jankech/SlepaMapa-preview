@@ -1,15 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-<title id="title">Slepá mapa – globus se zvětšovacím sklem</title>
-<defs><linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#36a9e8"/><stop offset="1" stop-color="#07558a"/></linearGradient></defs>
-<circle cx="55" cy="55" r="46" fill="url(#ocean)" stroke="#d8efff" stroke-width="3"/>
-<g fill="#fff">
-<path d="M25 25l9-8 9 2 4 7-5 5-1 8-7 3-4 9-7-2-3-9-6-4 4-8z"/>
-<path d="M49 48l8-5 8 3 4 8-5 7-1 11-7 13-6-4-2-12-5-8z"/>
-<path d="M73 23l8-5 10 4 5 8-6 7-8-2-4 8-7-3-3-9z"/>
-<path d="M82 58l8-5 8 4 2 8-8 5-5 9-8-4 1-9z"/>
+<title id="title">Slepá mapa</title>
+<clipPath id="tile"><rect x="6" y="6" width="116" height="116" rx="26"/></clipPath>
+<g clip-path="url(#tile)" stroke="#12294a" stroke-width="7" stroke-linejoin="round">
+<path fill="#ffd23f" d="M0 0H74L66 20L76 36L58 50L60 66L40 60L24 72L0 66Z"/>
+<path fill="#ff7a5c" d="M74 0H128V58L106 54L92 66L76 58L60 66L58 50L76 36L66 20Z"/>
+<path fill="#2fa866" d="M0 66L24 72L40 60L60 66L52 84L64 100L56 128H0Z"/>
+<path fill="#fff" d="M60 66L76 58L92 66L106 54L128 58V128H56L64 100L52 84Z"/>
 </g>
-<circle cx="77" cy="70" r="25" fill="#eaf7ff" stroke="#173b57" stroke-width="7"/>
-<circle cx="77" cy="70" r="18" fill="none" stroke="#4aa9d8" stroke-width="2"/>
-<path d="M95 88l21 22" fill="none" stroke="#173b57" stroke-width="11" stroke-linecap="round"/>
-<path d="M95 88l21 22" fill="none" stroke="#4aa9d8" stroke-width="3" stroke-linecap="round"/>
+<rect x="6" y="6" width="116" height="116" rx="26" fill="none" stroke="#12294a" stroke-width="8"/>
+<path d="M80 80c1-14 25-13 24 1 0 9-12 9-12 18" fill="none" stroke="#12294a" stroke-width="9" stroke-linecap="round"/>
+<circle cx="92" cy="108" r="6" fill="#12294a"/>
 </svg>
