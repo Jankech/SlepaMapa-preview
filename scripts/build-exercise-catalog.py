@@ -157,8 +157,9 @@ def build():
     exercise_template = re.sub(r'<section class="popular-exercises">.*?</section>', "", exercise_template, count=1, flags=re.S)
     # Exercise pages show the map, not the homepage slogan.
     exercise_template = set_meta(exercise_template, r'<!-- HOME_HERO_START -->.*?<!-- HOME_HERO_END -->\s*', "")
-    exercise_template = exercise_template.replace('<body class="home">', '<body>', 1)
-    for asset in ('<link rel="stylesheet" href="/assets/home.css">\n', '<script src="/assets/home-map.js" defer></script>\n', '<script src="/assets/home.js" defer></script>\n'):
+    exercise_template = exercise_template.replace('<body class="home">', '<body class="exercise">', 1)
+    exercise_template = exercise_template.replace('/assets/home.css', '/assets/exercise.css', 1)
+    for asset in ('<script src="/assets/home-map.js" defer></script>\n', '<script src="/assets/home.js" defer></script>\n'):
         exercise_template = exercise_template.replace(asset, "", 1)
     exercise_template = set_meta(exercise_template, r'(?<=id="setupStatus" role="status">)[^<]*', "Načítám mapu…")
     for item in items:
