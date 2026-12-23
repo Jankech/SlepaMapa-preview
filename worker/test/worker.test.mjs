@@ -8,15 +8,15 @@ const request = (path, init = {}) => new Request("https://worker.test" + path, {
   headers: { Origin: ORIGIN, ...(init.headers || {}) },
 });
 
-test("GET /summary rejects requests without ADMIN_TOKEN", async () => {
+test("GET /summary is available without ADMIN_TOKEN", async () => {
   const response = await worker.fetch(request("/summary"), {
     ALLOWED_ORIGINS: ORIGIN,
     SESSIONS: { list: async () => ({ keys: [] }) },
   });
-  assert.equal(response.status, 401);
+  assert.equal(response.status, 200);
 });
 
-test("GET /summary accepts the correct admin token", async () => {
+test("GET /summary accepts requests without an admin token", async () => {
   const response = await worker.fetch(request("/summary", {
     headers: { "X-Admin-Token": "correct-secret" },
   }), {
@@ -119,11 +119,23 @@ test("public writes remain available if the rate-limit HMAC secret is missing", 
   assert.equal(called, false);
 });
 
-test("POST /delete rejects requests without ADMIN_TOKEN", async () => {
+test("POST /delete preview is available without ADMIN_TOKEN", async () => {
   const response = await worker.fetch(request("/delete", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ action: "preview" }),
+    body: JSON.stringify({ action: "preview", exercise_id: "sample-exercise" }),
+  }), {
+    ALLOWED_ORIGINS: ORIGIN,
+    SESSIONS: { list: async () => ({ keys: [] }) },
+  });
+  assert.equal(response.status, 200);
+});
+
+test("POST /delete rejects destructive requests without ADMIN_TOKEN", async () => {
+  const response = await worker.fetch(request("/delete", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "delete", exercise_id: "sample-exercise" }),
   }), {
     ALLOWED_ORIGINS: ORIGIN,
     SESSIONS: { list: async () => ({ keys: [] }) },
@@ -170,13 +182,13 @@ test("GET /summary includes average session duration and per-day exercise stats"
   assert.equal(today.exercises[0].attempts, 12);
 });
 
-test("GET /admin/leaderboards requires the admin token", async () => {
+test("GET /admin/leaderboards is available without the admin token", async () => {
   const response = await worker.fetch(request("/admin/leaderboards"), {
     ALLOWED_ORIGINS: ORIGIN,
     ADMIN_TOKEN: "correct-secret",
     SESSIONS: { list: async () => ({ keys: [] }) },
   });
-  assert.equal(response.status, 401);
+  assert.equal(response.status, 200);
 });
 
 test("GET /admin/leaderboards groups stored TOP 10 results by exercise and mode", async () => {

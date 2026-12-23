@@ -100,7 +100,6 @@ export default {
       return json({ok:true},200,headers);
     }
     if (url.pathname === "/admin/leaderboards" && request.method === "GET") {
-      if (!env.ADMIN_TOKEN || !constantTimeEqual(request.headers.get("X-Admin-Token") || "", env.ADMIN_TOKEN)) return json({error:"Unauthorized"},401,headers);
       const keys=[]; let cursor;
       do {
         const page=await env.SESSIONS.list({prefix:"leaderboard:",cursor,limit:1000});
@@ -208,12 +207,12 @@ export default {
       return json({accepted:true,entry,entries:top},200,headers);
     }
     if (url.pathname === "/delete" && request.method === "POST") {
-      if (!env.ADMIN_TOKEN || !constantTimeEqual(request.headers.get("X-Admin-Token") || "", env.ADMIN_TOKEN)) return json({error:"Unauthorized"},401,headers);
       let b; try { b=await request.json(); } catch { return json({error:"Invalid JSON"},400,headers); }
       const exerciseId=typeof b?.exercise_id==="string"?b.exercise_id:"";
       const day=typeof b?.date==="string"?b.date:"";
       const action=b?.action;
       if (!["preview","delete"].includes(action) || (!exerciseId&&!day) || (exerciseId.length>160) || (day&&!/^\d{4}-\d{2}-\d{2}$/.test(day))) return json({error:"Choose a test or a date"},400,headers);
+      if (action === "delete" && (!env.ADMIN_TOKEN || !constantTimeEqual(request.headers.get("X-Admin-Token") || "", env.ADMIN_TOKEN))) return json({error:"Unauthorized"},401,headers);
       const dateParts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit"});
       const matchesDate=value=>{
         if(!day)return true;
@@ -278,7 +277,6 @@ export default {
       return json({ids},200,headers);
     }
     if (url.pathname === "/summary" && request.method === "GET") {
-      if (!env.ADMIN_TOKEN || !constantTimeEqual(request.headers.get("X-Admin-Token") || "", env.ADMIN_TOKEN)) return json({error:"Unauthorized"},401,headers);
       // All detailed analytics are admin-only.
       // Admin analytics are intentionally not cached in a shared edge cache.
       const by = new Map(), unique = new Set(), byDay = new Map(), byDayVisitors = new Map(), byDayHour = new Map(), byDayExercises = new Map();

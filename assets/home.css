@@ -1,0 +1,83 @@
+/* Homepage: a blind map that colours itself in. Scoped to body.home. */
+@font-face{font-family:"Atlas Display";src:url("/SlepaMapa-preview/assets/fonts/archivo-black.woff") format("woff");font-display:swap}
+body.home{--sea:#cfeaf8;--ink:#12294a;--sun:#ffd23f;--paper:#fff;--line:#d6e2ec;background:var(--paper);color:var(--ink)}
+body.home .home-header{background:var(--sea)!important;color:var(--ink);border:0;box-shadow:none}
+body.home .home-header a,body.home .home-header strong{color:var(--ink)!important}
+body.home .home-header small{display:none}
+body.home .home-brand strong{font-family:"Atlas Display",system-ui,sans-serif;font-weight:400;font-size:20px}
+body.home .menu-toggle{border-color:#12294a55!important}
+body.home .menu-toggle span{background:var(--ink)!important}
+body.home .app-menu:not([hidden]){background:var(--paper)}
+body.home #setupPanel{background:var(--paper)!important;padding:0!important}
+
+body.home .quiz{background:var(--sea);padding:8px 16px 22px;display:grid;gap:12px;grid-template-areas:"ask" "map" "controls"}
+body.home .quiz[hidden]{display:none}
+body.home .quiz-ask{grid-area:ask}
+body.home .quiz-question{font:400 clamp(30px,8.4vw,60px)/1.04 "Atlas Display",system-ui,sans-serif;margin:0 0 6px;color:var(--ink);text-wrap:balance;min-height:2.08em;display:flex;align-items:flex-end;letter-spacing:-.01em}
+body.home .quiz-message{margin:0;font-size:16px;min-height:1.4em}
+body.home .quiz-map{grid-area:map;width:100%;height:auto;max-height:58vh;overflow:visible}
+body.home .quiz-map path{fill:var(--paper);stroke:var(--ink);stroke-width:1.3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .25s}
+@media(hover:hover){body.home .quiz-map path:not(.is-found):hover{fill:#e9f6fd}}
+body.home .quiz-map path:focus-visible{outline:none;stroke-width:4px}
+body.home .quiz-map path.is-found{fill:var(--found);cursor:default}
+body.home .quiz-map path.is-hint{fill:var(--sun)}
+body.home .quiz-map path.is-wrong{animation:quiz-wrong .7s}
+@keyframes quiz-wrong{0%,60%{fill:#f0563f}100%{fill:#fff}}
+body.home .quiz-controls{grid-area:controls;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+body.home .quiz-controls button{width:auto;min-height:44px;margin:0;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:700;font-size:15px}
+body.home .quiz-controls button[aria-pressed="true"]{background:var(--ink);color:#fff}
+body.home .quiz-controls button[hidden]{display:none}
+body.home .quiz-controls .quiz-again{background:var(--sun)}
+body.home .quiz-score{margin-left:auto;font:400 22px "Atlas Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+
+body.home #setupStatus{display:none}
+body.home .landing-controls{display:none!important}
+body.home .exercise-selector{border:0!important;background:none!important;box-shadow:none!important;margin:0!important;padding:0!important}
+body.home .exercise-selector>summary{display:none}
+body.home .catalog-sticky{position:static!important;background:none!important;box-shadow:none!important;border:0!important}
+body.home .catalog-toolbar{display:flex!important;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:28px 16px 12px!important;width:100%;max-width:1116px;margin:0 auto!important;box-sizing:border-box}
+body.home .catalog-toolbar .eyebrow,body.home .catalog-toolbar p{display:none}
+body.home .catalog-toolbar h2{font:400 30px/1.1 "Atlas Display",system-ui,sans-serif;margin:0;color:var(--ink)}
+body.home .catalog-search{flex:1 1 260px;max-width:420px;margin:0}
+body.home .catalog-search input{width:100%;min-height:48px;border:2px solid var(--ink)!important;border-radius:999px!important;padding:0 18px!important;font-size:16px}
+body.home .category-nav{display:none!important}
+body.home #exerciseCatalog{max-width:1116px;margin:0 auto;padding:0 16px 16px;display:block}
+body.home .catalog-category{margin:0 0 8px;padding:18px 0 0}
+body.home .catalog-category[hidden],body.home .exercise-card[hidden]{display:none!important}
+body.home .catalog-heading{display:flex;align-items:center;gap:12px;margin:0 0 6px;padding:0 0 8px;border-bottom:3px solid var(--ink);font:400 24px "Atlas Display",system-ui,sans-serif;color:var(--ink)}
+body.home .catalog-heading:after,body.home .catalog-heading:before{display:none!important}
+body.home .catalog-heading small{display:none}
+body.home .area-shape{order:-1;width:44px;height:36px;flex:none;fill:#2fa866;stroke:#2fa866;stroke-width:.6}
+body.home .area-shape .grid{fill:none;stroke:#fff;stroke-width:6}
+body.home .catalog-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))!important;gap:0 28px!important;background:none!important;border:0!important}
+body.home .exercise-card{position:relative;display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:10px;min-height:60px!important;padding:8px 4px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important}
+body.home .exercise-card:before,body.home .exercise-card:after{display:none!important}
+body.home .exercise-card strong{font-size:17px;margin:0!important;color:var(--ink)}
+body.home .exercise-card>span:not(.exercise-card-badge){display:none!important}
+body.home .exercise-card-badge{position:static!important;order:0;margin-right:auto;box-shadow:none!important;background:none!important}
+body.home .exercise-card strong:only-of-type{margin-right:auto!important}
+body.home .exercise-card:has(.exercise-card-badge) strong{margin-right:0!important}
+body.home .exercise-card-actions{display:flex!important;flex-wrap:nowrap!important;gap:6px;margin:0!important;padding:0!important;width:auto!important}
+body.home .exercise-card-button{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto!important;min-width:0!important;min-height:40px;margin:0!important;padding:0 14px!important;border:2px solid var(--ink)!important;border-radius:999px!important;background:var(--paper)!important;color:var(--ink)!important;font-size:14px!important;font-weight:700;white-space:nowrap}
+body.home .exercise-card-button--hard{background:var(--ink)!important;color:#fff!important}
+body.home .exercise-card-button span{display:inline!important;font-weight:500;color:inherit!important;background:none!important;padding:0!important}
+body.home .exercise-card-button--single{background:var(--sun)!important}
+
+body.home .home-highlights{max-width:1180px;margin:0 auto;padding:18px 16px 0;background:none;display:grid;gap:14px}
+body.home .highlight-section[hidden]{display:none}
+body.home .highlight-section h2{font-size:15px;margin:0 0 8px;color:var(--ink)}
+body.home .highlight-grid{display:flex!important;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 2px 6px}
+body.home .highlight-tile{flex:none;width:auto!important;min-height:44px;display:flex;align-items:center;border:0!important;border-radius:999px!important;background:var(--sea)!important;box-shadow:none!important;padding:0 16px!important;white-space:nowrap;color:var(--ink)!important}
+body.home .landing-footer{border-top:1px solid var(--line);margin-top:20px}
+body.home .landing-footer time{display:none}
+
+@media(min-width:900px){
+ body.home .quiz{grid-template-columns:minmax(300px,1fr) minmax(0,1.6fr);grid-template-rows:auto auto;grid-template-areas:"ask map" "controls map";align-content:center;column-gap:32px;padding:12px max(32px,calc((100% - 1180px)/2)) 28px}
+ body.home .quiz-ask{align-self:end}
+ body.home .quiz-controls{align-self:start}
+ body.home .quiz-score{margin-left:8px}
+ body.home .quiz-question{min-height:3.12em}
+ body.home .quiz-map{max-height:min(56vh,520px)}
+}
+@media(prefers-reduced-motion:reduce){body.home .quiz-map path{transition:none}body.home .quiz-map path.is-wrong{animation:none;fill:#f0563f}}
+@media(max-width:480px){body.home .quiz-controls{gap:6px}body.home .quiz-controls button{padding:0 11px;font-size:14px}body.home .quiz-score{font-size:19px}}

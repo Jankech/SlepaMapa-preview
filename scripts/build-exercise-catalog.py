@@ -132,10 +132,10 @@ def build():
             f'<strong>{text(x["title"])}</strong>'
             f'<span>{text(x["description"])}</span><div class="exercise-card-actions">'
             + (
-                f'<a class="exercise-card-button exercise-card-button--easy" href="{text(x["url"])}?difficulty=easy">Easy <span>{x["easyCount"]} položek</span></a>'
-                f'<a class="exercise-card-button exercise-card-button--hard" href="{text(x["url"])}?difficulty=hard">Hard <span>{x["itemCount"]} položek</span></a>'
+                f'<a class="exercise-card-button exercise-card-button--easy" href="{text(x["url"])}?difficulty=easy">Lehké <span>{x["easyCount"]}</span></a>'
+                f'<a class="exercise-card-button exercise-card-button--hard" href="{text(x["url"])}?difficulty=hard">Vše <span>{x["itemCount"]}</span></a>'
                 if x["hasDifficultyLevels"] else
-                f'<a class="exercise-card-button exercise-card-button--single" href="{text(x["url"])}">Otevřít cvičení →</a>'
+                f'<a class="exercise-card-button exercise-card-button--single" href="{text(x["url"])}">Hrát</a>'
             )
             + '</div></article>'
             for x in group
@@ -156,7 +156,10 @@ def build():
     exercise_template = re.sub(r'<details class="exercise-selector" id="exerciseSelector"[^>]*>.*?</details>', '<div id="exerciseCatalog" aria-live="polite"></div>', exercise_template, count=1, flags=re.S)
     exercise_template = re.sub(r'<section class="popular-exercises">.*?</section>', "", exercise_template, count=1, flags=re.S)
     # Exercise pages show the map, not the homepage slogan.
-    exercise_template = set_meta(exercise_template, r'<div class="hero-copy compact-hero">.*?<div class="hero-highlights">.*?</div></div>\s*', "")
+    exercise_template = set_meta(exercise_template, r'<!-- HOME_HERO_START -->.*?<!-- HOME_HERO_END -->\s*', "")
+    exercise_template = exercise_template.replace('<body class="home">', '<body>', 1)
+    for asset in ('<link rel="stylesheet" href="/assets/home.css">\n', '<script src="/assets/home-map.js" defer></script>\n', '<script src="/assets/home.js" defer></script>\n'):
+        exercise_template = exercise_template.replace(asset, "", 1)
     exercise_template = set_meta(exercise_template, r'(?<=id="setupStatus" role="status">)[^<]*', "Načítám mapu…")
     for item in items:
         page = exercise_template

@@ -13,13 +13,22 @@
 <meta property="og:site_name" content="Slepá mapa">
 
 <link rel="stylesheet" href="/SlepaMapa-preview/assets/styles.css">
+<link rel="stylesheet" href="/SlepaMapa-preview/assets/home.css">
 </head>
-<body>
+<body class="home">
 <header class="home-header"><a class="home-brand" href="/" aria-label="Slepá mapa – úvod"><img src="/SlepaMapa-preview/favicon.svg" alt="" class="brand-logo"><span><strong>Slepá mapa</strong><small>Interaktivní zeměpis</small></span></a><button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="appMenu" aria-label="Otevřít navigaci"><span></span><span></span><span></span></button><nav class="app-menu" id="appMenu" aria-label="Hlavní navigace" hidden><a href="/">Domů</a><a href="/SlepaMapa-preview/pozadej-o-mapu/">Požádej o mapu zdarma</a><div class="app-menu-categories" id="appMenuCategories"></div><a href="#popularExercises">Oblíbená cvičení</a></nav></header>
 <main id="appMain" class="setup">
 <aside>
  <section id="setupPanel" class="landing">
-  <div class="hero-copy compact-hero"><span class="eyebrow">ZEMĚPIS, KTERÝ SI ZAPAMATUJETE</span><h2>Poznej svět.<br><em>Zapamatuj si ho.</em></h2><p>Procvičujte státy, města, řeky i regiony přímo na interaktivní slepé mapě. Vyberte si oblast a začněte – bez registrace.</p><div class="hero-highlights"><span>✓ Zdarma</span><span>✓ Bez registrace</span><span>✓ Mobil i počítač</span></div></div>
+  <!-- HOME_HERO_START -->
+  <div class="quiz" id="quiz" hidden>
+   <div class="quiz-ask"><h1 class="quiz-question" aria-live="polite">Slepá mapa Česka a Slovenska</h1><p class="quiz-message" role="status"></p></div>
+   <svg class="quiz-map" role="group" aria-label="Slepá mapa krajů"></svg>
+   <div class="quiz-controls"><button type="button" data-set="cz">Česko</button><button type="button" data-set="sk">Slovensko</button><button type="button" class="quiz-hint">Ukaž mi</button><button type="button" class="quiz-again" hidden>Hrát znovu</button><span class="quiz-score"></span></div>
+  </div>
+  <!-- HOME_HERO_END -->
+  <div class="landing-controls"><div class="landing-status" id="setupStatus" role="status">Vyberte oblast a cvičení</div></div>
+  <details class="exercise-selector" id="exerciseSelector" open><summary>Všechna cvičení</summary><div class="catalog-sticky"><div class="catalog-toolbar"><div><span class="eyebrow">KATALOG CVIČENÍ</span><h2>Vyber si mapu</h2><p>Všechna cvičení přehledně na jednom místě. Kliknutím na kartu rovnou otevřete mapu.</p></div><label class="catalog-search"><span class="visually-hidden">Hledat cvičení</span><input id="exerciseSearch" type="search" placeholder="Hledat státy, řeky, města…" autocomplete="off"></label></div><nav class="category-nav" id="categoryNav" aria-label="Přejít na oblast"></nav></div><div id="exerciseCatalog" aria-live="polite"></div><p class="catalog-empty" id="catalogEmpty" hidden>Tomuto hledání neodpovídá žádné cvičení.</p></details>
   <!-- HOME_HIGHLIGHTS_START -->
   <div class="home-highlights">
    <section class="highlight-section" id="popularExercises" hidden>
@@ -32,8 +41,6 @@
    </section>
   </div>
   <!-- HOME_HIGHLIGHTS_END -->
-  <div class="landing-controls"><div class="landing-status" id="setupStatus" role="status">Vyberte oblast a cvičení</div></div>
-  <details class="exercise-selector" id="exerciseSelector" open><summary>Všechna cvičení</summary><div class="catalog-sticky"><div class="catalog-toolbar"><div><span class="eyebrow">KATALOG CVIČENÍ</span><h2>Co chcete procvičit?</h2><p>Všechna cvičení přehledně na jednom místě. Kliknutím na kartu rovnou otevřete mapu.</p></div><label class="catalog-search"><span class="visually-hidden">Hledat cvičení</span><input id="exerciseSearch" type="search" placeholder="Hledat státy, řeky, města…" autocomplete="off"></label></div><nav class="category-nav" id="categoryNav" aria-label="Přejít na oblast"></nav></div><div id="exerciseCatalog" aria-live="polite"></div><p class="catalog-empty" id="catalogEmpty" hidden>Tomuto hledání neodpovídá žádné cvičení.</p></details>
   <select id="exerciseSelect" aria-label="Vybrané cvičení" hidden></select>
   <button id="startButton" hidden>Spustit cvičení</button>
   <div class="landing-footer"><span>Slepá mapa <strong id="setupVersion">v2.1.2</strong></span><a class="text-button" href="/SlepaMapa-preview/pozadej-o-mapu/">＋ Požádat o novou mapu zdarma</a><time id="setupDateTime"></time></div>
@@ -68,6 +75,8 @@
 </main>
 <script src="/SlepaMapa-preview/assets/app.js" defer></script>
 <script src="/SlepaMapa-preview/assets/catalog.js" defer></script>
+<script src="/SlepaMapa-preview/assets/home-map.js" defer></script>
+<script src="/SlepaMapa-preview/assets/home.js" defer></script>
 <script src="/SlepaMapa-preview/analytics-config.js" defer></script>
 <script src="/SlepaMapa-preview/api.js" defer></script>
 <script src="/SlepaMapa-preview/assets/home-highlights.js" defer></script>

@@ -40,23 +40,17 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:650px){body{padding:16px 10px 32px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.card strong{font-size:24px}section{padding:12px}h1{font-size:22px}}
 
 #leaderboardGroups table{min-width:520px}#leaderboardGroups tbody tr{cursor:pointer}#leaderboardGroups tbody tr:hover{background:#f3f7fa}#leaderboardGroups tbody tr:focus-within{outline:2px solid #3985ad}#leaderboardDetail{border-top:1px solid #e8edf1;padding-top:14px}#leaderboardDetail h3{margin:0 0 10px;color:#173b57;font-size:16px}#leaderboardDetail .detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}@media(max-width:600px){#leaderboardGroups table{font-size:12px}#leaderboardGroups th,#leaderboardGroups td{padding:9px 6px}}
-.login{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.login label{width:100%;font-size:12px;color:#647282}.login input{flex:1;min-width:0;max-width:360px;font:inherit;padding:9px;border:1px solid #cbd6df;border-radius:8px}
-body.locked .cards,body.locked section,body.locked #refresh,body.locked .login~.cards{display:none}body:not(.locked) .login{display:none}
 @media(max-width:650px){.cards{gap:8px}.card{padding:9px 10px}.card strong{font-size:19px;margin-top:2px}.card span{font-size:11px}}
 </style>
 </head>
-<body class="locked">
+<body>
 <main>
 <header>
  <div><h1>Administrace Slepé mapy</h1><p>Analytika používání cvičení</p></div>
  <div style="display:flex;gap:8px"><button class="button" id="refresh">Obnovit</button><a href="./">Zpět do aplikace</a></div>
 </header>
-<form id="login" class="login">
- <label for="adminToken">Admin token</label>
- <input id="adminToken" type="password" autocomplete="current-password" placeholder="Cloudflare ADMIN_TOKEN" required>
- <button class="button" type="submit">Přihlásit</button>
-</form>
-<div id="status" role="status">Zadej Admin token a klikni na Přihlásit.</div>
+
+<div id="status" role="status">Načítám statistiky…</div>
 
 <div class="cards">
  <div class="card"><span>Celkem relací</span><strong id="sessions">—</strong></div>
@@ -99,7 +93,7 @@ body.locked .cards,body.locked section,body.locked #refresh,body.locked .login~.
   <h2 style="margin:0">Žebříček</h2>
   <button class="button" id="loadLeaderboards" type="button">Načíst žebříček</button>
  </div>
- <p class="muted">Přehled uložených TOP 10 podle cvičení. </p>
+ <p class="muted">Přehled uložených TOP 10 podle cvičení.</p>
  <div id="leaderboardGroups" class="table-wrap muted" role="status">Klikni na „Načíst žebříček“.</div>
  <div id="leaderboardDetail" style="margin-top:16px" hidden></div>
 </section>
@@ -109,6 +103,7 @@ body.locked .cards,body.locked section,body.locked #refresh,body.locked .login~.
  <div class="cleanup-controls">
   <label>Cvičení / test<select id="deleteExercise"><option value="">Všechny testy</option></select></label>
   <label>Den (čas Nizozemsko)<input id="deleteDate" type="date"></label>
+  <label>Admin token<input id="adminToken" type="password" autocomplete="off" placeholder="Cloudflare ADMIN_TOKEN"></label>
   <button class="button danger" id="deleteHistory">Vymazat vybrané záznamy</button>
  </div>
  <div class="cleanup-result" id="deleteResult" role="status"></div>
@@ -188,12 +183,11 @@ body.locked .cards,body.locked section,body.locked #refresh,body.locked .login~.
  const dateTime=value=>{const date=new Date(value||"");return Number.isNaN(date.getTime())?"—":new Intl.DateTimeFormat("cs-CZ",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Amsterdam"}).format(date);};
  const duration=value=>{const seconds=Math.max(0,Number(value)||0),minutes=Math.floor(seconds/60),rest=seconds%60;return minutes?minutes+" min "+rest+" s":rest+" s";};
  async function loadLeaderboards(){
-  const host=$("leaderboardGroups"),detail=$("leaderboardDetail"),token=$("adminToken").value.trim(),button=$("loadLeaderboards");
+  const host=$("leaderboardGroups"),detail=$("leaderboardDetail"),button=$("loadLeaderboards");
   detail.hidden=true;detail.replaceChildren();
-  if(!token){host.textContent="Nejprve se přihlas Admin tokenem.";return;}
   button.disabled=true;host.textContent="Načítám žebříčky…";
   try{
-   const data=await api.get("/admin/leaderboards",{headers:{"X-Admin-Token":token}});
+   const data=await api.get("/admin/leaderboards");
    const groups=Array.isArray(data.groups)?data.groups:[];
    if(!groups.length){host.textContent="Zatím nejsou uložené žádné výsledky žebříčku.";return;}
    groups.sort((x,y)=>String(y.latest_at||"").localeCompare(String(x.latest_at||"")));
@@ -205,7 +199,7 @@ body.locked .cards,body.locked section,body.locked #refresh,body.locked .login~.
     const tr=document.createElement("tr");tr.tabIndex=0;tr.setAttribute("role","button");tr.setAttribute("aria-label","Otevřít žebříček "+(group.exercise_title||group.exercise_id));
     const values=[group.exercise_title||group.exercise_id,group.mode==="identify"?"Klikni a pojmenuj":"Klikni a najdi",number(group.count),dateTime(group.latest_at)];
     values.forEach((value,index)=>{const td=document.createElement("td");td.textContent=value;if(index===2)td.className="num";tr.appendChild(td);});
-    const open=()=>showLeaderboard(group,token,detail);
+    const open=()=>showLeaderboard(group,detail);
     tr.addEventListener("click",open);tr.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});
     tbody.appendChild(tr);
    });
@@ -213,7 +207,7 @@ body.locked .cards,body.locked section,body.locked #refresh,body.locked .login~.
   }catch(error){host.textContent=(error.message.includes("401")||error.message.includes("Unauthorized"))?"Admin token není správný nebo vypršel.":"Žebříček se nepodařilo načíst: "+error.message;}
   finally{button.disabled=false;}
  }
- async function showLeaderboard(group,token,host){
+ async function showLeaderboard(group,host){
   host.hidden=false;host.replaceChildren();
   const heading=document.createElement("div");heading.className="detail-head";
   const title=document.createElement("h3");title.textContent=(group.exercise_title||group.exercise_id)+" · "+(group.mode==="identify"?"Klikni a pojmenuj":"Klikni a najdi");
@@ -238,10 +232,7 @@ body.locked .cards,body.locked section,body.locked #refresh,body.locked .login~.
   $("status").textContent="Načítám statistiky…";$("refresh").disabled=true;
   if(!api?.isConfigured()){$("status").textContent="Chybí URL analytického Workeru v analytics-config.js."; $("refresh").disabled=false;return;}
   try{
-   const token=$("adminToken").value.trim();
-   if(!token){$("status").textContent="Zadej Admin token a klikni na Přihlásit."; $("refresh").disabled=false; return;}
-   const data=await api.get("/summary",{headers:{"X-Admin-Token":token}});
-   document.body.classList.remove("locked");
+   const data=await api.get("/summary");
    $("sessions").textContent=number(data.sessions);
    $("completed").textContent=number(data.completed);
    $("progress").textContent=number(data.in_progress);
@@ -284,7 +275,7 @@ body.locked .cards,body.locked section,body.locked #refresh,body.locked .login~.
    const hint=document.createElement("p");hint.className="muted";hint.textContent="Klikni na sloupec konkrétního dne a zobrazí se hodinový rozpad."; $("hourlyChart").appendChild(hint);
    applyDayFilter();
    $("status").textContent="Aktualizováno: "+new Intl.DateTimeFormat("cs-CZ",{dateStyle:"medium",timeStyle:"short"}).format(new Date());
-  }catch(error){$("status").textContent=error.message.includes("Unauthorized")?"Admin token není správný.":"Statistiky se nepodařilo načíst ("+error.message+"). Ověř dostupnost analytického Workeru.";}
+  }catch(error){$("status").textContent="Statistiky se nepodařilo načíst ("+error.message+"). Ověř dostupnost analytického Workeru.";}
   finally{$("refresh").disabled=false;}
  }
  $("deleteHistory").addEventListener("click",async()=>{
@@ -297,7 +288,7 @@ body.locked .cards,body.locked section,body.locked #refresh,body.locked .login~.
   const button=$("deleteHistory");button.disabled=true;result.textContent="Počítám záznamy…";
   try{
    const call=async action=>{
-    return api.post("/delete",{action,exercise_id,date},{adminToken:token});
+    return api.post("/delete",{action,exercise_id,date},action==="delete"?{adminToken:token}:{});
    };
    const preview=await call("preview");
    if(!preview.sessions&&!preview.leaderboard&&!preview.events){result.textContent="Pro vybraný filtr nebyly nalezeny žádné záznamy.";return;}
@@ -308,7 +299,7 @@ body.locked .cards,body.locked section,body.locked #refresh,body.locked .login~.
   }catch(error){result.textContent="Mazání se nepodařilo: "+error.message;}
   finally{button.disabled=false;}
  });
- $("refresh").addEventListener("click",load);$("loadLeaderboards").addEventListener("click",loadLeaderboards);$("login").addEventListener("submit",event=>{event.preventDefault();load();});loadExerciseOverview();load();
+ $("refresh").addEventListener("click",load);$("loadLeaderboards").addEventListener("click",loadLeaderboards);$("adminToken").addEventListener("change",load);loadExerciseOverview();load();
 })();
 </script>
 </body>
