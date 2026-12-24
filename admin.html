@@ -128,7 +128,8 @@ tr.extra{display:none}table.all tr.extra{display:table-row}
   <h2 style="margin:0">Žebříček</h2>
   <button class="button" id="loadLeaderboards" type="button">Obnovit žebříček</button>
  </div>
- <p class="muted">Přehled uložených TOP 10 podle cvičení.</p>
+ <p class="muted">Přehled uložených TOP 10 podle cvičení. Jednotlivý výsledek lze odstranit pomocí Admin tokenu.</p>
+ <label style="display:flex;flex-direction:column;gap:5px;max-width:320px;margin:0 0 12px;font-size:12px;color:#647282">Admin token pro mazání výsledků<input id="leaderboardAdminToken" type="password" autocomplete="off" placeholder="Cloudflare ADMIN_TOKEN" style="font:inherit;padding:9px;border:1px solid #cbd6df;border-radius:8px;min-height:40px"></label>
  <div id="leaderboardGroups" class="table-wrap muted" role="status">Načítám…</div>
  <div id="leaderboardDetail" style="margin-top:16px" hidden></div>
 </section>
@@ -295,10 +296,29 @@ tr.extra{display:none}table.all tr.extra{display:table-row}
    host.replaceChildren(heading);
    if(!entries.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Pro toto cvičení nejsou aktuálně uložené výsledky.";host.appendChild(empty);return;}
    const table=document.createElement("table"),thead=document.createElement("thead"),tr=document.createElement("tr");
-   ["#","Přezdívka","Chyby","Čas","Uloženo"].forEach(label=>{const th=document.createElement("th");th.textContent=label;tr.appendChild(th);});
+   ["#","Přezdívka","Chyby","Čas","Uloženo",""].forEach(label=>{const th=document.createElement("th");th.textContent=label;tr.appendChild(th);});
    thead.appendChild(tr);table.appendChild(thead);
    const tbody=document.createElement("tbody");
-   entries.forEach((entry,index)=>{const row=document.createElement("tr");[index+1,entry.name,number(entry.errors),duration(entry.duration_seconds),dateTime(entry.created_at)].forEach((value,i)=>{const td=document.createElement("td");td.textContent=String(value??"—");if(i===0||i===2||i===3)td.className="num";row.appendChild(td);});tbody.appendChild(row);});
+   entries.forEach((entry,index)=>{
+    const row=document.createElement("tr");
+    [index+1,entry.name,number(entry.errors),duration(entry.duration_seconds),dateTime(entry.created_at)].forEach((value,i)=>{const td=document.createElement("td");td.textContent=String(value??"—");if(i===0||i===2||i===3)td.className="num";row.appendChild(td);});
+    const actionCell=document.createElement("td"),remove=document.createElement("button");
+    remove.type="button";remove.className="button danger";remove.textContent="Smazat";remove.style.padding="5px 10px";remove.style.minHeight="32px";
+    remove.addEventListener("click",async()=>{
+     const token=$("leaderboardAdminToken").value.trim();
+     if(!token){alert("Nejprve zadej Admin token.");$("leaderboardAdminToken").focus();return;}
+     if(!confirm("Opravdu smazat výsledek hráče "+entry.name+"? Tuto akci nelze vrátit."))return;
+     remove.disabled=true;
+     try{
+      await api.post("/delete",{action:"delete_entry",exercise_id:group.exercise_id,mode:group.mode,entry_id:entry.id},{adminToken:token});
+      await loadLeaderboards();
+      const refreshed=(await api.get("/leaderboard?"+new URLSearchParams({exercise_id:group.exercise_id,mode:group.mode}).toString())).entries||[];
+      if(refreshed.length)await showLeaderboard(group,host);
+      else{host.hidden=false;host.replaceChildren();const message=document.createElement("p");message.className="muted";message.textContent="V tomto žebříčku už nejsou žádné výsledky.";host.appendChild(message);}
+     }catch(error){alert("Výsledek se nepodařilo smazat: "+error.message);remove.disabled=false;}
+    });
+    actionCell.appendChild(remove);row.appendChild(actionCell);tbody.appendChild(row);
+   });
    table.appendChild(tbody);const wrap=document.createElement("div");wrap.className="table-wrap";wrap.appendChild(table);host.appendChild(wrap);
   }catch(error){host.replaceChildren(heading);const message=document.createElement("p");message.className="muted";message.textContent="Výsledky se nepodařilo načíst: "+error.message;host.appendChild(message);}
  }

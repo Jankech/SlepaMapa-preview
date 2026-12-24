@@ -8,9 +8,110 @@ const request = (path, init = {}) => new Request("https://worker.test" + path, {
   headers: { Origin: ORIGIN, ...(init.headers || {}) },
 });
 
+test("leaderboard submissions require a server-issued session and reject zero-second scores", async () => {
+  const values = new Map();
+  const env = {
+    ALLOWED_ORIGINS: ORIGIN,
+    LEADERBOARD_RATE_LIMITER: { limit: async () => ({ success: true }) },
+    SESSIONS: {
+      put: async (key, value) => values.set(key, JSON.parse(value)),
+      get: async (key) => values.get(key) ?? null,
+      delete: async (key) => values.delete(key),
+      list: async () => ({ keys: [], list_complete: true }),
+    },
+  };
+  const started = await worker.fetch(request("/leaderboard/start", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ exercise_id: "sample", mode: "find" }),
+  }), env);
+  assert.equal(started.status, 201);
+  const { session_token } = await started.json();
+  values.get("leaderboard-session:" + session_token).started_at = Date.now() - 3000;
+  const rejected = await worker.fetch(request("/leaderboard", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "Student", exercise_id: "sample", exercise_title: "Sample", mode: "find", errors: 0, duration_seconds: 0, session_token }),
+  }), env);
+  assert.equal(rejected.status, 400);
+});
+
+test("leaderboard submission validates the server-issued session, duration, and nickname", async () => {
+  const values = new Map();
+  const env = {
+    ALLOWED_ORIGINS: ORIGIN,
+    LEADERBOARD_RATE_LIMITER: { limit: async () => ({ success: true }) },
+    SESSIONS: {
+      put: async (key, value) => values.set(key, JSON.parse(value)),
+      get: async (key) => values.get(key) ?? null,
+      delete: async (key) => values.delete(key),
+      list: async () => ({ keys: [], list_complete: true }),
+    },
+  };
+  const started = await worker.fetch(request("/leaderboard/start", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ exercise_id: "sample", mode: "find" }),
+  }), env);
+  const { session_token } = await started.json();
+  values.get("leaderboard-session:" + session_token).started_at = Date.now() - 5000;
+  const invalidName = await worker.fetch(request("/leaderboard", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "kurva", exercise_id: "sample", exercise_title: "Sample", mode: "find", errors: 0, duration_seconds: 5, session_token }),
+  }), env);
+  assert.equal(invalidName.status, 400);
+  const accepted = await worker.fetch(request("/leaderboard", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "Student", exercise_id: "sample", exercise_title: "Sample", mode: "find", errors: 0, duration_seconds: 5, session_token }),
+  }), env);
+  assert.equal(accepted.status, 200);
+  assert.equal((await accepted.json()).accepted, true);
+  assert.equal(values.has("leaderboard-session:" + session_token), false);
+});
+
+test("admin read endpoints have a dedicated rate limiter", async () => {
+  let observed = "";
+  const response = await worker.fetch(request("/summary", {
+    headers: { "CF-Connecting-IP": "192.0.2.55" },
+  }), {
+    ALLOWED_ORIGINS: ORIGIN,
+    ADMIN_READ_RATE_LIMITER: { limit: async ({ key }) => { observed = key; return { success: false }; } },
+    SESSIONS: { list: async () => { throw new Error("heavy query must not run after rate limit"); } },
+  });
+  assert.equal(response.status, 429);
+  assert.equal(observed, "/summary:192.0.2.55");
+  assert.equal(response.headers.get("Retry-After"), "60");
+});
+
+test("admin read rate limiting does not affect public leaderboard reads", async () => {
+  const response = await worker.fetch(request("/leaderboard?exercise_id=sample&mode=find"), {
+    ALLOWED_ORIGINS: ORIGIN,
+    ADMIN_READ_RATE_LIMITER: { limit: async () => ({ success: false }) },
+    SESSIONS: { get: async () => [] },
+  });
+  assert.equal(response.status, 200);
+});
+
+test("admin summary remains available if its optional rate limiter is not configured", async () => {
+  const response = await worker.fetch(request("/summary"), {
+    ALLOWED_ORIGINS: ORIGIN,
+    SESSIONS: { list: async () => ({ keys: [] }) },
+  });
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).sessions, 0);
+});
+
+test("admin summary remains available if its optional rate limiter throws", async () => {
+  const response = await worker.fetch(request("/summary"), {
+    ALLOWED_ORIGINS: ORIGIN,
+    ADMIN_READ_RATE_LIMITER: { limit: async () => { throw new Error("simulated limiter outage"); } },
+    SESSIONS: { list: async () => ({ keys: [] }) },
+  });
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).sessions, 0);
+});
+
 test("GET /summary is available without ADMIN_TOKEN", async () => {
   const response = await worker.fetch(request("/summary"), {
     ALLOWED_ORIGINS: ORIGIN,
+    ADMIN_READ_RATE_LIMITER: { limit: async () => ({ success: true }) },
     SESSIONS: { list: async () => ({ keys: [] }) },
   });
   assert.equal(response.status, 200);
@@ -22,6 +123,7 @@ test("GET /summary accepts requests without an admin token", async () => {
   }), {
     ALLOWED_ORIGINS: ORIGIN,
     ADMIN_TOKEN: "correct-secret",
+    ADMIN_READ_RATE_LIMITER: { limit: async () => ({ success: true }) },
     SESSIONS: { list: async () => ({ keys: [] }) },
   });
   assert.equal(response.status, 200);
@@ -168,6 +270,7 @@ test("GET /summary includes average session duration and per-day exercise stats"
   const response = await worker.fetch(request("/summary", { headers: { "X-Admin-Token": "correct-secret" } }), {
     ALLOWED_ORIGINS: ORIGIN,
     ADMIN_TOKEN: "correct-secret",
+    ADMIN_READ_RATE_LIMITER: { limit: async () => ({ success: true }) },
     SESSIONS: {
       list: async ({ prefix }) => prefix === "session:" ? ({ keys: [{ name: "session:" + record.session_id }] }) : ({ keys: [] }),
       get: async (keys) => new Map(keys.map(key => [key, key === "session:" + record.session_id ? record : null]).filter(([, value]) => value)),
@@ -186,6 +289,7 @@ test("GET /admin/leaderboards is available without the admin token", async () =>
   const response = await worker.fetch(request("/admin/leaderboards"), {
     ALLOWED_ORIGINS: ORIGIN,
     ADMIN_TOKEN: "correct-secret",
+    ADMIN_READ_RATE_LIMITER: { limit: async () => ({ success: true }) },
     SESSIONS: { list: async () => ({ keys: [] }) },
   });
   assert.equal(response.status, 200);
@@ -206,6 +310,7 @@ test("GET /admin/leaderboards groups stored TOP 10 results by exercise and mode"
   }), {
     ALLOWED_ORIGINS: ORIGIN,
     ADMIN_TOKEN: "correct-secret",
+    ADMIN_READ_RATE_LIMITER: { limit: async () => ({ success: true }) },
     SESSIONS: {
       list: async () => ({ keys: Object.keys(records).map(name => ({ name })) }),
       get: async keys => new Map(keys.map(key => [key, records[key]]).filter(([, value]) => value)),

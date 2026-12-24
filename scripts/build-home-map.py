@@ -74,8 +74,93 @@ def silhouette(name, box=None):
     shapes, height = project(load(name), 100, .7, 2.5, box)
     return {"height": height, "d": "".join(d for _, d in shapes)}
 
+def clip(ring, west, south, east, north):
+    """Cut a ring to a longitude/latitude box (Sutherland-Hodgman)."""
+    points = [p[:2] for p in ring]
+    for axis, limit, keep_above in ((0, west, True), (0, east, False), (1, south, True), (1, north, False)):
+        inside = lambda p: p[axis] >= limit if keep_above else p[axis] <= limit
+        result = []
+        for a, b in zip(points[-1:] + points[:-1], points):
+            if inside(a) != inside(b):
+                t = (limit - a[axis]) / (b[axis] - a[axis])
+                result.append([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])])
+            if inside(b):
+                result.append(b)
+        points = result
+        if not points:
+            return []
+    return points + points[:1]
+
+# Czech names; only these are asked, the rest of Europe is too small to tap on a phone.
+EUROPE = {
+    "Czechia": "Česko", "Slovakia": "Slovensko", "Poland": "Polsko", "Germany": "Německo", "Austria": "Rakousko",
+    "Hungary": "Maďarsko", "France": "Francie", "Spain": "Španělsko", "Portugal": "Portugalsko", "Italy": "Itálie",
+    "Switzerland": "Švýcarsko", "United Kingdom": "Spojené království", "Ireland": "Irsko", "Norway": "Norsko",
+    "Sweden": "Švédsko", "Finland": "Finsko", "Iceland": "Island", "Denmark": "Dánsko", "Netherlands": "Nizozemsko",
+    "Belgium": "Belgie", "Greece": "Řecko", "Romania": "Rumunsko", "Bulgaria": "Bulharsko", "Ukraine": "Ukrajina",
+    "Belarus": "Bělorusko", "Lithuania": "Litva", "Latvia": "Lotyšsko", "Estonia": "Estonsko", "Croatia": "Chorvatsko",
+    "Republic of Serbia": "Srbsko", "Russia": "Rusko",
+}
+EUROPE_BOX = (-25, 34, 45, 72)
+
+def europe_quiz():
+    features = []
+    for feature in load("evropa-countries"):
+        parts = [c for c in (clip(r, *EUROPE_BOX) for r in rings(feature["geometry"])) if c]
+        if parts:
+            features.append({"properties": feature["properties"], "geometry": {"type": "MultiPolygon", "coordinates": [[p] for p in parts]}})
+    shapes, height = project(features, 1000, 1.8, 4)
+    return {"height": height, "regions": [{"name": EUROPE.get(p["name"], ""), "d": d} for p, d in shapes if d]}
+
+# Rough hand-drawn outlines: the site's data has no Australia, Oceania, Greenland or Antarctica.
+def outline(text):
+    ring = [[float(v) for v in point.split()] for point in text.split(",")]
+    return ring + ring[:1]
+
+AUSTRALIA = [outline(t) for t in (
+    "114 -22,122 -18,126 -14,130 -15,132 -11,137 -12,136 -15,140 -18,142 -11,146 -19,153 -26,150 -37,145 -39,140 -38,135 -35,129 -32,123 -34,115 -35,113 -26",
+    "145 -41,148 -41,147 -43,145 -43",
+    "131 -1,138 -2,147 -6,151 -10,143 -9,138 -8,133 -4",
+    "173 -35,178 -38,175 -41,173 -39",
+    "173 -41,174 -42,171 -44,168 -46,167 -45,171 -42",
+)]
+GREENLAND = [outline("-73 78,-60 82,-32 84,-18 81,-20 70,-32 68,-42 61,-48 61,-54 67,-52 70,-58 76")]
+ANTARCTICA = [outline("-180 -84,-150 -77,-100 -73,-75 -72,-62 -64,-57 -64,-61 -70,-40 -78,-10 -70,30 -69,60 -67,90 -66,120 -66,150 -69,170 -72,180 -78,180 -86,-180 -86")]
+SOUTH_AMERICA = {"Argentina", "Bolivia", "Brazil", "Chile", "Colombia", "Ecuador", "Guyana", "Paraguay", "Peru", "Suriname", "Uruguay", "Venezuela"}
+NOT_EUROPE = {"Turkey", "Kazakhstan", "Cyprus", "Armenia", "Azerbaijan", "Georgia", "Russia"}
+
+def world_quiz():
+    groups = {name: [] for name in ("Severní Amerika", "Jižní Amerika", "Evropa", "Afrika", "Asie", "Austrálie a Oceánie", "Antarktida")}
+    for feature in load("evropa-countries"):
+        name = feature["properties"]["name"]
+        for ring in rings(feature["geometry"]):
+            if name == "Russia":
+                groups["Evropa"].append(clip(ring, -25, 34, 60, 85))
+                groups["Asie"] += [clip(ring, 60, 34, 180, 85), clip(ring, -180, 34, -25, 85)]
+            elif name not in NOT_EUROPE:
+                cx, cy = sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring)
+                if -25 <= cx <= 45 and 34 <= cy <= 82:
+                    groups["Evropa"].append(ring)
+                elif name == "France" and -60 < cx < -50:
+                    groups["Jižní Amerika"].append(ring)
+    for feature in load("asie-countries"):
+        groups["Asie"] += rings(feature["geometry"])
+    for feature in load("afrika-countries"):
+        groups["Afrika"] += rings(feature["geometry"])
+    for feature in load("amerika-countries"):
+        key = "Jižní Amerika" if feature["properties"]["name"] in SOUTH_AMERICA else "Severní Amerika"
+        groups[key] += rings(feature["geometry"])
+    groups["Severní Amerika"] += GREENLAND
+    groups["Austrálie a Oceánie"] += AUSTRALIA
+    groups["Antarktida"] += ANTARCTICA
+    features = [{"properties": {"name": n}, "geometry": {"type": "MultiPolygon", "coordinates": [[r] for r in group if r]}} for n, group in groups.items()]
+    shapes, height = project(features, 1000, 1.2, 4)
+    return {"height": height, "merged": True, "regions": [{"name": p["name"], "d": d} for p, d in shapes]}
+
 data = {
     "quiz": {
+        "eu": europe_quiz(),
+        "world": world_quiz(),
         "cz": quiz("cesko-regions-1", "NAZEV_NUTS", 1.6),
         "sk": quiz("slovakia-regions", "name", 1.6),
     },

@@ -16,12 +16,17 @@ body.home .quiz-ask{grid-area:ask}
 body.home .quiz-question{font:400 clamp(30px,8.4vw,60px)/1.04 "Atlas Display",system-ui,sans-serif;margin:0 0 6px;color:var(--ink);text-wrap:balance;min-height:2.08em;display:flex;align-items:flex-end;letter-spacing:-.01em}
 body.home .quiz-message{margin:0;font-size:16px;min-height:1.4em}
 body.home .quiz-map{grid-area:map;width:100%;height:auto;max-height:58vh;overflow:visible}
-body.home .quiz-map path{fill:var(--paper);stroke:var(--ink);stroke-width:1.3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .25s}
-@media(hover:hover){body.home .quiz-map path:not(.is-found):hover{fill:#e9f6fd}}
-body.home .quiz-map path:focus-visible{outline:none;stroke-width:4px}
-body.home .quiz-map path.is-found{fill:var(--found);cursor:default}
-body.home .quiz-map path.is-hint{fill:var(--sun)}
-body.home .quiz-map path.is-wrong{animation:quiz-wrong .7s}
+body.home .quiz-map .fill{fill:var(--paper);stroke:var(--ink);stroke-width:1.3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .25s}
+@media(hover:hover){body.home .quiz-map .region:not(.is-found):hover .fill{fill:#e9f6fd}}
+body.home .quiz-map .region{cursor:pointer}body.home .quiz-map .region:focus{outline:none}
+body.home .quiz-map .region:focus-visible .fill{stroke:#1d6fb8;stroke-width:4px}
+body.home .quiz-map .region.is-found{cursor:default}body.home .quiz-map .is-found .fill{fill:var(--found)}
+body.home .quiz-map .is-hint .fill{fill:var(--sun)}
+body.home .quiz-map .is-wrong .fill{animation:quiz-wrong .7s}
+body.home .quiz-map .edge{fill:none;stroke:var(--ink);stroke-width:2.8px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+body.home .quiz-map .fill.merged{stroke:var(--paper);stroke-width:.9px}
+body.home .quiz-map .region:not(.is-found):hover .merged{stroke:#e9f6fd}
+body.home .quiz-map .is-found .merged{stroke:var(--found)}body.home .quiz-map .is-hint .merged{stroke:var(--sun)}
 @keyframes quiz-wrong{0%,60%{fill:#f0563f}100%{fill:#fff}}
 body.home .quiz-controls{grid-area:controls;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 body.home .quiz-controls button{width:auto;min-height:44px;margin:0;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:700;font-size:15px}
@@ -79,5 +84,10 @@ body.home .landing-footer time{display:none}
  body.home .quiz-question{min-height:3.12em}
  body.home .quiz-map{max-height:min(56vh,520px)}
 }
-@media(prefers-reduced-motion:reduce){body.home .quiz-map path{transition:none}body.home .quiz-map path.is-wrong{animation:none;fill:#f0563f}}
+@media(prefers-reduced-motion:reduce){body.home .quiz-map .fill{transition:none}body.home .quiz-map .is-wrong .fill{animation:none;fill:#f0563f}}
 @media(max-width:480px){body.home .quiz-controls{gap:6px}body.home .quiz-controls button{padding:0 11px;font-size:14px}body.home .quiz-score{font-size:19px}}
+/* Four rounds to choose from: keep them on one row, the helpers below. */
+body.home .quiz-break{flex-basis:100%;height:0}
+body.home .quiz-controls button[data-set]{flex:1 1 auto;padding:0 8px}
+body.home .quiz-score{margin-left:auto}
+@media(min-width:900px){body.home .quiz-controls button[data-set]{flex:0 0 auto;padding:0 14px}}

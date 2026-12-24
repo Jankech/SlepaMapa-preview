@@ -10,7 +10,16 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (!allowed.includes(origin)) return json({ error: "Origin not allowed" }, 403, headers);
     const url = new URL(request.url);
-    const publicWrite = request.method === "POST" && ["/feedback", "/issue", "/request", "/session", "/event", "/leaderboard"].includes(url.pathname);
+    const invalidateAdminCache = async name => {
+      const cache = globalThis.caches?.default;
+      if (!cache) return;
+      try {
+        await cache.delete(new Request(url.origin + "/__slepamapa_cache/admin/" + name, { method: "GET" }));
+      } catch (error) {
+        console.warn("Admin cache invalidation failed:", error);
+      }
+    };
+    const publicWrite = request.method === "POST" && ["/feedback", "/issue", "/request", "/session", "/event", "/leaderboard", "/SlepaMapa-preview/leaderboard/start"].includes(url.pathname);
     if (publicWrite) {
       const declaredLength = Number(request.headers.get("Content-Length") || 0);
       if (declaredLength > 65536) return json({ error: "Payload too large" }, 413, headers);
@@ -30,6 +39,41 @@ export default {
       } else {
         // Keep writes available if the optional Cloudflare rate-limit binding is not provisioned.
         console.warn("Write rate limiting is not configured; accepting public write without rate limiting.");
+      }
+    }
+    const leaderboardWrite = request.method === "POST" && ["/SlepaMapa-preview/leaderboard/start", "/leaderboard"].includes(url.pathname);
+    if (leaderboardWrite) {
+      if (!env.LEADERBOARD_RATE_LIMITER || typeof env.LEADERBOARD_RATE_LIMITER.limit !== "function") {
+        console.error("Leaderboard rate limiter is not configured.");
+        return json({ error: "Leaderboard submissions temporarily unavailable" }, 503, headers);
+      }
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      try {
+        const rate = await env.LEADERBOARD_RATE_LIMITER.limit({ key: url.pathname + ":" + ip });
+        if (!rate.success) return json({ error: "Too many leaderboard requests" }, 429, { ...headers, "Retry-After": "60" });
+      } catch (error) {
+        console.error("Leaderboard rate limiter failed:", error);
+        return json({ error: "Leaderboard submissions temporarily unavailable" }, 503, headers);
+      }
+    }
+    // Expensive read-only administration endpoints are rate limited separately
+    // from public writes, so this protection cannot change gameplay or public APIs.
+    const adminRead = request.method === "GET" && ["/summary", "/admin/leaderboards"].includes(url.pathname);
+    if (adminRead) {
+      // Statistics are intentionally public read-only data. Keep the abuse
+      // protection when available, but never make the dashboard unavailable
+      // because an optional rate-limit binding is missing or temporarily down.
+      const limiter = env.ADMIN_READ_RATE_LIMITER;
+      if (!limiter || typeof limiter.limit !== "function") {
+        console.warn("Admin read rate limiter is unavailable; allowing read-only request.");
+      } else {
+        const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+        try {
+          const rate = await limiter.limit({ key: url.pathname + ":" + ip });
+          if (!rate.success) return json({ error: "Admin read rate limit exceeded" }, 429, { ...headers, "Retry-After": "60" });
+        } catch (error) {
+          console.error("Admin read rate limiter failed; allowing read-only request:", error);
+        }
       }
     }
     if (["/feedback", "/issue", "/request"].includes(url.pathname) && request.method === "POST") {
@@ -100,6 +144,14 @@ export default {
       return json({ok:true},200,headers);
     }
     if (url.pathname === "/admin/leaderboards" && request.method === "GET") {
+      const cache = globalThis.caches?.default;
+      const cacheKey = new Request(url.origin + "/__slepamapa_cache/admin/leaderboards", { method: "GET" });
+      if (cache) {
+        try {
+          const cached = await cache.match(cacheKey);
+          if (cached) return json(await cached.json(), 200, headers);
+        } catch (error) { console.warn("Admin leaderboard cache read failed:", error); }
+      }
       const keys=[]; let cursor;
       do {
         const page=await env.SESSIONS.list({prefix:"leaderboard:",cursor,limit:1000});
@@ -119,7 +171,15 @@ export default {
         groups.push({exercise_id:exerciseId,exercise_title:sample?.exercise_title||exerciseId,mode:match[2],count:entries.length,latest_at:latest});
       }
       groups.sort((a,b)=>String(b.latest_at).localeCompare(String(a.latest_at)));
-      return json({groups},200,headers);
+      const result = { groups };
+      if (cache) {
+        try {
+          await cache.put(cacheKey, new Response(JSON.stringify(result), {
+            headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=30" }
+          }));
+        } catch (error) { console.warn("Admin leaderboard cache write failed:", error); }
+      }
+      return json(result,200,headers);
     }
     if (url.pathname === "/leaderboard" && request.method === "GET") {
       const exerciseId=url.searchParams.get("exercise_id")||"", mode=url.searchParams.get("mode")||"";
@@ -164,11 +224,38 @@ export default {
       }
       return json(result,200,headers);
     }
+    if (url.pathname === "/SlepaMapa-preview/leaderboard/start" && request.method === "POST") {
+      let b; try { b = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, headers); }
+      const exerciseId = typeof b?.exercise_id === "string" ? b.exercise_id.trim() : "";
+      const mode = b?.mode;
+      if (!exerciseId || exerciseId.length > 160 || !["find", "identify"].includes(mode)) {
+        return json({ error: "Invalid leaderboard session" }, 400, headers);
+      }
+      const sessionToken = crypto.randomUUID();
+      const startedAt = Date.now();
+      await env.SESSIONS.put("leaderboard-session:" + sessionToken, JSON.stringify({
+        exercise_id: exerciseId, mode, started_at: startedAt
+      }), { expirationTtl: 1800 });
+      return json({ session_token: sessionToken }, 201, headers);
+    }
     if (url.pathname === "/leaderboard" && request.method === "POST") {
       let b; try { b=await request.json(); } catch { return json({error:"Invalid JSON"},400,headers); }
-      const name=typeof b?.name==="string"?b.name.trim().replace(/\s+/g," ").slice(0,16):"";
-      const valid=b&&name.length>=1&&typeof b.exercise_id==="string"&&b.exercise_id.length>0&&b.exercise_id.length<=160&&typeof b.exercise_title==="string"&&b.exercise_title.length<=160&&["find","identify"].includes(b.mode)&&Number.isInteger(b.errors)&&b.errors>=0&&b.errors<=100000&&Number.isInteger(b.duration_seconds)&&b.duration_seconds>=0&&b.duration_seconds<=864000;
+      const name=typeof b?.name==="string"?b.name.normalize("NFKC").trim().replace(/\s+/g," "):"";
+      const safeName=/^[\p{L}\p{N} _.-]{1,16}$/u.test(name);
+      const blockedName=/(?:^|[^\p{L}\p{N}])(?:kurva|p[ií]ča|kokot|jebat|fuck|shit|cunt|nigger|hitler|nazi)(?:$|[^\p{L}\p{N}])/iu.test(name);
+      const valid=b&&safeName&&!blockedName&&typeof b.exercise_id==="string"&&b.exercise_id.length>0&&b.exercise_id.length<=160&&typeof b.exercise_title==="string"&&b.exercise_title.length<=160&&["find","identify"].includes(b.mode)&&Number.isInteger(b.errors)&&b.errors>=0&&b.errors<=100000&&Number.isInteger(b.duration_seconds)&&b.duration_seconds>=3&&b.duration_seconds<=864000&&typeof b.session_token==="string"&&/^[a-f0-9-]{36}$/i.test(b.session_token);
       if(!valid) return json({error:"Invalid leaderboard entry"},400,headers);
+      const sessionKey = "leaderboard-session:" + b.session_token;
+      const session = await env.SESSIONS.get(sessionKey, "json");
+      if (!session || session.exercise_id !== b.exercise_id || session.mode !== b.mode) {
+        return json({error:"Leaderboard session is invalid or expired"},400,headers);
+      }
+      const elapsedSeconds = Math.floor((Date.now() - Number(session.started_at)) / 1000);
+      if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 3 || elapsedSeconds > 21600 ||
+          Math.abs(elapsedSeconds - b.duration_seconds) > 20) {
+        return json({error:"Leaderboard duration could not be verified"},400,headers);
+      }
+      await env.SESSIONS.delete(sessionKey);
       const id=crypto.randomUUID(), created_at=new Date().toISOString();
       const entry={id,name,exercise_id:b.exercise_id,exercise_title:b.exercise_title,mode:b.mode,errors:b.errors,duration_seconds:b.duration_seconds,created_at};
       const prefix="leaderboard:"+encodeURIComponent(b.exercise_id)+":"+b.mode+":";
@@ -204,6 +291,8 @@ export default {
         const cacheKey = new Request(new URL(request.url).origin + "/__slepamapa_cache/leaderboard/" + encodeURIComponent(b.exercise_id) + "/" + b.mode, { method: "GET" });
         try { await cache.delete(cacheKey); } catch (error) { console.warn("Leaderboard cache invalidation failed:", error); }
       }
+      await invalidateAdminCache("leaderboards");
+      await invalidateAdminCache("summary");
       return json({accepted:true,entry,entries:top},200,headers);
     }
     if (url.pathname === "/delete" && request.method === "POST") {
@@ -211,6 +300,31 @@ export default {
       const exerciseId=typeof b?.exercise_id==="string"?b.exercise_id:"";
       const day=typeof b?.date==="string"?b.date:"";
       const action=b?.action;
+      if (action === "delete_entry") {
+        if (!env.ADMIN_TOKEN || !constantTimeEqual(request.headers.get("X-Admin-Token") || "", env.ADMIN_TOKEN)) return json({error:"Unauthorized"},401,headers);
+        const entryId=typeof b?.entry_id==="string"?b.entry_id:"";
+        const mode=b?.mode;
+        if (!exerciseId || exerciseId.length>160 || !entryId || entryId.length>64 || !["find","identify"].includes(mode)) return json({error:"Invalid leaderboard entry"},400,headers);
+        const prefix="leaderboard:"+encodeURIComponent(exerciseId)+":"+mode+":";
+        const indexKey=prefix+"__top10";
+        const entries=await env.SESSIONS.get(indexKey,"json");
+        if(!Array.isArray(entries)) return json({error:"Leaderboard entry not found"},404,headers);
+        const retained=entries.filter(item=>item?.id!==entryId);
+        if(retained.length===entries.length) return json({error:"Leaderboard entry not found"},404,headers);
+        await env.SESSIONS.delete(prefix+entryId);
+        if(retained.length) await env.SESSIONS.put(indexKey,JSON.stringify(retained),{expirationTtl:15552000});
+        else await env.SESSIONS.delete(indexKey);
+        const removed=entries.find(item=>item?.id===entryId);
+        if(removed?.created_at) await env.SESSIONS.delete("leaderboard-event:"+dateInAmsterdam(new Date(removed.created_at))+":"+entryId);
+        const cache=globalThis.caches?.default;
+        if(cache) {
+          const cacheKey=new Request(url.origin+"/__slepamapa_cache/leaderboard/"+encodeURIComponent(exerciseId)+"/"+mode,{method:"GET"});
+          try { await cache.delete(cacheKey); } catch(error) { console.warn("Leaderboard cache invalidation failed:",error); }
+        }
+        await invalidateAdminCache("leaderboards");
+        await invalidateAdminCache("summary");
+        return json({ok:true,deleted:1},200,headers);
+      }
       if (!["preview","delete"].includes(action) || (!exerciseId&&!day) || (exerciseId.length>160) || (day&&!/^\d{4}-\d{2}-\d{2}$/.test(day))) return json({error:"Choose a test or a date"},400,headers);
       if (action === "delete" && (!env.ADMIN_TOKEN || !constantTimeEqual(request.headers.get("X-Admin-Token") || "", env.ADMIN_TOKEN))) return json({error:"Unauthorized"},401,headers);
       const dateParts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit"});
@@ -255,7 +369,11 @@ export default {
           cursor=page.cursor;
         } while(cursor);
       }
-      if (action === "delete") await env.SESSIONS.delete("popular:top:v2");
+      if (action === "delete") {
+        await env.SESSIONS.delete("popular:top:v2");
+        await invalidateAdminCache("leaderboards");
+        await invalidateAdminCache("summary");
+      }
       return json({ok:true,action,...counts},200,headers);
     }
     if (url.pathname === "/popular" && request.method === "GET") {
@@ -279,8 +397,16 @@ export default {
       return json({ids},200,headers);
     }
     if (url.pathname === "/summary" && request.method === "GET") {
+      const cache = globalThis.caches?.default;
+      const cacheKey = new Request(url.origin + "/__slepamapa_cache/admin/summary", { method: "GET" });
+      if (cache) {
+        try {
+          const cached = await cache.match(cacheKey);
+          if (cached) return json(await cached.json(), 200, headers);
+        } catch (error) { console.warn("Admin summary cache read failed:", error); }
+      }
       // Read-only statistics are public by the owner's choice; only deletion needs the token.
-      // Admin analytics are intentionally not cached in a shared edge cache.
+      // The short-lived edge cache limits repeated full-KV scans.
       const by = new Map(), unique = new Set(), byDay = new Map(), byDayVisitors = new Map(), byDayHour = new Map(), byDayExercises = new Map();
       const currentMonth = new Date().toISOString().slice(0,7);
       const dateParts = new Intl.DateTimeFormat("en-CA", { timeZone:"Europe/Amsterdam", year:"numeric", month:"2-digit", day:"2-digit" });
@@ -368,6 +494,13 @@ export default {
       });
       const topPages = [...pageCounts.values()].sort((a,b)=>b.views-a.views).slice(0,15);
       const summary = {sessions,completed,in_progress:inProgress,abandoned,average_duration_seconds:durationCount?Math.round(durationTotal/durationCount):0,unique_visitors_monthly:unique.size,exercises:[...by.values()],daily,event_totals:eventTotals,event_daily:eventDaily,top_pages:topPages,time_zone:"Europe/Amsterdam"};
+      if (cache) {
+        try {
+          await cache.put(cacheKey, new Response(JSON.stringify(summary), {
+            headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" }
+          }));
+        } catch (error) { console.warn("Admin summary cache write failed:", error); }
+      }
       return json(summary, 200, headers);
     }
     return json({error:"Not found"},404,headers);

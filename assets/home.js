@@ -11,7 +11,8 @@
   const hint = root.querySelector('.quiz-hint');
   const again = root.querySelector('.quiz-again');
   const tabs = [...root.querySelectorAll('[data-set]')];
-  let regions = [], queue = [], done = 0, clean = 0, missed = false, locked = false, timer = 0;
+  const ASKED = 12;
+  let regions = [], queue = [], total = 0, done = 0, clean = 0, missed = false, locked = false, timer = 0;
 
   const shuffle = list => {
     for (let i = list.length - 1; i > 0; i--) {
@@ -29,7 +30,7 @@
     again.hidden = !!current;
     if (!current) {
       question.textContent = 'Celá mapa je tvoje!';
-      message.textContent = `Napoprvé správně: ${clean} z ${regions.length}.`;
+      message.textContent = `Napoprvé správně: ${clean} z ${total}.`;
       return;
     }
     question.textContent = `Kde je ${current.name}?`;
@@ -43,7 +44,7 @@
       region.path.classList.remove('is-wrong');
       void region.path.getBoundingClientRect();
       region.path.classList.add('is-wrong');
-      message.textContent = `Tohle je ${region.name}. Zkus to znovu.`;
+      message.textContent = region.name ? `Tohle je ${region.name}. Zkus to znovu.` : 'Tady to není. Zkus to znovu.';
       return;
     }
     locked = true;
@@ -55,7 +56,7 @@
     done++;
     if (!missed) clean++;
     message.textContent = `Správně, ${region.name}.`;
-    score.textContent = `${done} / ${regions.length}`;
+    score.textContent = `${done} / ${total}`;
     timer = setTimeout(ask, 700);
   }
 
@@ -66,10 +67,21 @@
     svg.replaceChildren();
     // Draw the largest shapes first, so enclaves such as Praha stay on top.
     regions = [...set.regions].sort((a, b) => b.d.length - a.d.length).map((entry, i) => {
-      const path = document.createElementNS(NS, 'path');
+      const shape = document.createElementNS(NS, 'path');
+      shape.setAttribute('d', entry.d);
+      const path = document.createElementNS(NS, 'g');
+      path.setAttribute('class', 'region');
+      // A continent is many countries: outline them underneath so only the coast shows.
+      if (set.merged) {
+        const edge = shape.cloneNode();
+        edge.setAttribute('class', 'edge');
+        path.appendChild(edge);
+        shape.setAttribute('class', 'fill merged');
+      } else {
+        shape.setAttribute('class', 'fill');
+      }
+      path.appendChild(shape);
       const region = { name: entry.name, path, found: false };
-      path.setAttribute('d', entry.d);
-      path.setAttribute('fill-rule', 'evenodd');
       path.setAttribute('role', 'button');
       path.setAttribute('tabindex', '0');
       path.setAttribute('aria-label', `Oblast ${i + 1}`);
@@ -84,9 +96,11 @@
     // Praha is enclosed by Středočeský kraj and must be painted after it.
     const praha = regions.find(r => r.name.includes('Praha'));
     if (praha) svg.appendChild(praha.path);
-    queue = shuffle([...regions]);
+    queue = shuffle(regions.filter(r => r.name));
+    if (key === 'eu') queue = queue.slice(0, ASKED);
+    total = queue.length;
     done = clean = 0;
-    score.textContent = `0 / ${regions.length}`;
+    score.textContent = `0 / ${total}`;
     message.textContent = 'Klepni do mapy.';
     tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.set === key)));
     root.dataset.current = key;

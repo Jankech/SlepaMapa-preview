@@ -2,7 +2,7 @@
   const api=window.SlepaMapaApi;
   if(!api?.isConfigured())return;
   const $=id=>document.getElementById(id);
-  let startedAt=0, finishedDuration=0, exerciseId="", exerciseTitle="", mode="find", completed=false;
+  let startedAt=0, finishedDuration=0, exerciseId="", exerciseTitle="", mode="find", completed=false, leaderboardSessionPromise=null;
   const number=id=>Number($(id)?.textContent||0);
   const format=s=>{const m=Math.floor(s/60),sec=s%60;return m+":"+String(sec).padStart(2,"0");};
   const compare=(a,b)=>a.errors-b.errors||a.duration_seconds-b.duration_seconds;
@@ -21,7 +21,7 @@
         const name=input.value.trim().replace(/\s+/g," ").slice(0,16);if(!name){input.focus();return;}
         save.disabled=true;save.textContent="Ukládám…";
         try{
-          const data=await api.post("/leaderboard",{name,exercise_id:exerciseId,exercise_title:exerciseTitle,mode,errors:number("errors"),duration_seconds:finishedDuration});show(data.entries,false);
+          const sessionToken=await leaderboardSessionPromise;if(!sessionToken)throw new Error("Leaderboard session unavailable");const data=await api.post("/leaderboard",{name,exercise_id:exerciseId,exercise_title:exerciseTitle,mode,errors:number("errors"),duration_seconds:finishedDuration,session_token:sessionToken});show(data.entries,false);
         }catch(e){save.disabled=false;save.textContent="Zkusit znovu";const msg=document.createElement("p");msg.textContent="Výsledek se nepodařilo uložit. Zkus to znovu.";card.appendChild(msg);}
       };card.appendChild(save);input.focus();
     }else{
@@ -62,11 +62,13 @@
     if(button){event.preventDefault();openLeaderboard();}
   });
   function startRun(){
+    if(startedAt&&!completed)return;
     const context=window.__slepaExerciseContext?.()||{};
     exerciseId=context.leaderboardId||context.id||$("exerciseSelect")?.value||"";
     exerciseTitle=context.displayTitle||context.title||$("exerciseSelect")?.selectedOptions?.[0]?.textContent||exerciseId;
     mode=$("modeSelect")?.value||"find";
     startedAt=Date.now();finishedDuration=0;completed=false;
+    leaderboardSessionPromise=api.post("/SlepaMapa-preview/leaderboard/start",{exercise_id:exerciseId,mode}).then(data=>data.session_token).catch(()=>null);
   }
   const exercisePanel=$("exercisePanel");
   if(exercisePanel){
@@ -82,6 +84,6 @@
   }).observe(count,{childList:true,characterData:true,subtree:true});
   const feedback=$("feedback");
   if(feedback)new MutationObserver(()=>{if(/Výborně! Všechny položky/.test(feedback.textContent||""))finish();}).observe(feedback,{childList:true,characterData:true,subtree:true});
-  $("reset")?.addEventListener("click",()=>{completed=false;startedAt=Date.now();finishedDuration=0;});
+  $("reset")?.addEventListener("click",()=>{completed=false;startedAt=Date.now();finishedDuration=0;leaderboardSessionPromise=api.post("/SlepaMapa-preview/leaderboard/start",{exercise_id:exerciseId,mode}).then(data=>data.session_token).catch(()=>null);});
   $("backToSetup")?.addEventListener("click",()=>{startedAt=0;completed=true;});
 })();
